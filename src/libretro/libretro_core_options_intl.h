@@ -18154,7 +18154,7 @@ struct retro_core_options_v2 options_ga = {
 #define CEMU_VK_ACCURATE_BARRIERS_INFO_0_GL NULL
 #define CEMU_RUMBLE_STRENGTH_LABEL_GL NULL
 #define CEMU_RUMBLE_STRENGTH_INFO_0_GL NULL
-#define OPTION_VAL_10_GL NULL
+#define OPTION_VAL_10_GL "10 %"
 #define OPTION_VAL_20_GL NULL
 #define OPTION_VAL_30_GL NULL
 #define OPTION_VAL_40_GL NULL
@@ -18166,11 +18166,11 @@ struct retro_core_options_v2 options_ga = {
 #define OPTION_VAL_100_GL NULL
 #define CEMU_STICK_DEADZONE_P1_LABEL_GL NULL
 #define CEMU_STICK_DEADZONE_P1_INFO_0_GL NULL
-#define OPTION_VAL_5_GL NULL
+#define OPTION_VAL_5_GL "5 %"
 #define OPTION_VAL_15_GL NULL
-#define OPTION_VAL_25_GL NULL
+#define OPTION_VAL_25_GL "25 %"
 #define OPTION_VAL_35_GL NULL
-#define OPTION_VAL_45_GL NULL
+#define OPTION_VAL_45_GL "45 %"
 #define CEMU_STICK_DEADZONE_P2_LABEL_GL NULL
 #define CEMU_STICK_DEADZONE_P2_INFO_0_GL NULL
 #define CEMU_GAMEPAD_MOTION_LABEL_GL NULL
@@ -40071,16 +40071,16 @@ struct retro_core_options_v2 options_val = {
 #define CEMU_RENDER_AHEAD_INFO_0_VN "Cho phép Cemu bắt đầu Dựng hình khung hình tiếp theo trong khi RetroArch hiển thị khung hình trước đó, giống như Cemu độc lập. Hình ảnh mượt hơn khi thời gian Dựng hình chiếm phần lớn thời gian của mỗi khung hình, nhưng độ trễ Điều khiển tăng thêm một khung hình."
 #define CEMU_AUDIO_THREAD_LABEL_VN "Luồng âm thanh (Cần khởi động lại)"
 #define CEMU_AUDIO_THREAD_INFO_0_VN "Bật: RetroArch xử lý âm thanh trên luồng riêng, còn âm thanh của Wii U chạy theo nhịp đồng hồ như trong Cemu độc lập, nhờ đó âm thanh không bị ngắt quãng khi một khung hình bị trễ (đang tải, biên dịch bộ đổ bóng). Khi đó, tính năng Đồng bộ âm thanh của RetroArch không còn điều tiết nhịp xử lý khung hình; Đồng bộ dọc sẽ đảm nhiệm việc này, còn số liệu thống kê âm thanh của RetroArch sẽ để trống. Tắt: Âm thanh được chuyển giao cùng với từng khung hình."
-#define CEMU_BC1_16BIT_LABEL_VN "Giảm bộ nhớ kết cấu BC1 (Cần khởi động lại)"
-#define CEMU_BC1_16BIT_INFO_0_VN "Giảm một nửa dung lượng mà kết cấu BC1 chiếm dụng trên GPU không thể lấy mẫu BC, đổi lại mất một bit màu xanh lá. Không có tác dụng trên GPU hỗ trợ BC."
+#define CEMU_BC1_16BIT_LABEL_VN "Giảm bộ nhớ họa tiết BC1 (Cần khởi động lại)"
+#define CEMU_BC1_16BIT_INFO_0_VN "Giảm một nửa dung lượng mà họa tiết BC1 chiếm dụng trên GPU không thể lấy mẫu BC, đổi lại mất một bit màu xanh lá. Không có tác dụng trên GPU hỗ trợ BC."
 #define CEMU_SHOW_GAME_FPS_LABEL_VN "Hiển thị FPS của trò chơi"
 #define CEMU_SHOW_GAME_FPS_INFO_0_VN "Hiển thị tốc độ khung hình mà trò chơi dựng được trên màn hình hiển thị thông tin của RetroArch, cập nhật mỗi giây."
 #define CEMU_LOG_TO_FILE_LABEL_VN "Ghi nhật ký Cemu vào log.txt"
 #define CEMU_LOG_FILESYSTEM_LABEL_VN "Ghi quyền truy cập tệp nhật ký (gỡ lỗi)"
 #define CEMU_LOG_THREAD_SYNC_LABEL_VN "Ghi đồng bộ hóa luồng vào tệp nhật ký (gỡ lỗi)"
 #define CEMU_LOG_SYSTEM_API_LABEL_VN "Ghi các lệnh gọi API hệ thống vào tệp nhật ký (gỡ lỗi)"
-#define CEMU_LOG_TEXTURE_MEMORY_LABEL_VN "Ghi bộ nhớ kết cấu vào tệp nhật ký (gỡ lỗi)"
-#define CEMU_LOG_TEXTURE_MEMORY_INFO_0_VN "Báo cáo lượng bộ nhớ kết cấu thuộc loại BC đã phải giải nén vì GPU này không thể lấy mẫu loại dữ liệu đó."
+#define CEMU_LOG_TEXTURE_MEMORY_LABEL_VN "Ghi bộ nhớ họa tiết vào tệp nhật ký (gỡ lỗi)"
+#define CEMU_LOG_TEXTURE_MEMORY_INFO_0_VN "Báo cáo lượng bộ nhớ họa tiết thuộc loại BC đã phải giải nén vì GPU này không thể lấy mẫu loại dữ liệu đó."
 #define CEMU_LOG_INPUT_API_LABEL_VN "Ghi các lệnh gọi API tay cầm vào tệp nhật ký (gỡ lỗi)"
 #define CEMU_LOG_INPUT_API_INFO_0_VN "Ghi lại mọi lệnh gọi tay cầm mà trò chơi thực hiện - trò chơi kiểm tra những tay cầm nào và hệ thống đã phản hồi như thế nào. Tạo rất nhiều dữ liệu; chỉ nên bật trong vài giây mỗi lần."
 #define CEMU_LOG_AUDIO_LABEL_VN "Ghi nhật ký âm thanh và nhịp khung hình (gỡ lỗi)"
