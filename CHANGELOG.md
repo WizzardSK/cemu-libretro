@@ -2,6 +2,10 @@
 
 What changed in the libretro core of this fork, newest first. Changes that come with a merge of upstream Cemu are in upstream's own history; a merge is noted here with the upstream version it brought in.
 
+## December 2026
+
+- GamePad presses reach games that wait for a press: VPADRead handed the game the buttons held, but not which were just pressed or released, nor the sticks as direction buttons and button repeat, as standalone Cemu's VPADController does. Text that moves on with A (Animal Crossing amiibo Festival's welcome) never did, and menus did not follow the sticks.
+
 ## November 2026
 
 - Linux: the memory a game used is freed when it closes, and the rest when the core is unloaded. The console's RAM, the recompiler's lookup table and the code it recompiled stayed in memory until the frontend exited, so a frontend that keeps running between games, such as Kodi, kept about 500 MB more for every Twilight Princess HD session.
