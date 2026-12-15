@@ -18,6 +18,9 @@ void nnNfp_setTouchDuration(uint32 milliseconds);
 // current account's Mii as owner (true) or with an empty owner (false, as
 // standalone Cemu does).
 void nnNfp_setOwnerFallback(bool enabled);
+// Takes the touched amiibo off the reader now, as lifting a figure would:
+// the title's deactivate event is signalled. False when none was on it.
+bool nnNfp_removeAmiibo();
 bool nnNfp_touchNfcTagFromFile(const fs::path& filePath, uint32* nfcError);
 
 #define NFP_STATE_NONE			(0)

@@ -2,6 +2,13 @@
 
 What changed in the libretro core of this fork, newest first. Changes that come with a merge of upstream Cemu are in upstream's own history; a merge is noted here with the upstream version it brought in.
 
+## December 2026
+
+- Each game remembers the amiibo it was last tapped with (`system/Cemu/amiibo_last.txt`): when the game starts it is the selected amiibo again and a Disc Control entry, ready for Tap Amiibo, its button or Insert, without picking it again. It is not tapped by itself.
+- New option Amiibo > Remove Amiibo takes the amiibo off the GamePad, as lifting the figure would, for games that wait for that; Disc Control's Eject does the same. Amiibo Hold Time has Until Removed, which leaves it on until then (or the next tap).
+- Amiibo folders on a large SD card no longer hold up a game's start: only `.bin` files of an amiibo's size (532 to 572 bytes) count, so other systems' disc images are not taken for amiibo; Amiibo Folder looks at most 4 folders deep and for at most 3 seconds, and skips `Android` and hidden folders.
+- Merged the original core's translation updates.
+
 ## November 2026
 
 - GamePad presses reach games that wait for a press: the core handed the game which buttons were held, but never which were just pressed or released, and never the sticks as direction buttons, as standalone does. Text that moves on with A (Animal Crossing amiibo Festival's welcome) did not, and menus did not move with the stick.

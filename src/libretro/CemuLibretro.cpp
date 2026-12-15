@@ -2878,6 +2878,27 @@ static void libretro_invalidate_amiibo_scan()
 	s_amiibo_scanned_folder_key.clear();
 }
 
+// An amiibo dump: a .bin of an NTAG215's size (540 bytes; 532 without the
+// signature, 572 with extra pages). Other systems' disc images are .bin too,
+// and on an SD card full of games they would fill every list.
+static bool libretro_is_amiibo_file(const fs::directory_entry& entry)
+{
+	std::error_code ec;
+	if (!entry.is_regular_file(ec))
+		return false;
+	if (!libretro_iequals(_pathToUtf8(entry.path().extension()).c_str(), ".bin"))
+		return false;
+	const uintmax_t size = entry.file_size(ec);
+	return !ec && size >= 532 && size <= 572;
+}
+
+// How deep Amiibo Folder looks below a location (deep enough for
+// Animal Crossing/Amiibo Cards/Series 1), and for how long at most: a
+// location that is a whole SD card full of games is not walked to the bottom
+// while the game waits to start. A tester's SD card took 152 s unbounded.
+static constexpr int kAmiiboMaxFolderDepth = 4;
+static constexpr auto kAmiiboMaxFolderWalk = std::chrono::seconds(3);
+
 // The folders of the chosen location, the .bin files of the chosen folder and
 // how they split into lists, for the options being published.
 static void libretro_scan_amiibo()
@@ -2917,11 +2938,24 @@ static void libretro_scan_amiibo()
 		s_amiibo_scanned_folder_key.clear();
 		s_amiibo_folders.assign(1, ".");
 		std::vector<std::string> subfolders;
+		const auto walkStarted = std::chrono::steady_clock::now();
 		for (auto it = fs::recursive_directory_iterator(root, fs::directory_options::skip_permission_denied, ec);
 			!ec && it != fs::recursive_directory_iterator(); it.increment(ec))
 		{
+			if (std::chrono::steady_clock::now() - walkStarted > kAmiiboMaxFolderWalk)
+			{
+				libretro_log(RETRO_LOG_WARN, "amiibo: stopped looking for folders in %s after %lld s; pick a folder nearer the amiibo as the location\n",
+					s_amiibo_location.c_str(), (long long)std::chrono::duration_cast<std::chrono::seconds>(kAmiiboMaxFolderWalk).count());
+				break;
+			}
 			std::error_code entryEc;
 			if (!it->is_directory(entryEc))
+				continue;
+			const std::string dirName = _pathToUtf8(it->path().filename());
+			const bool skipped = dirName.starts_with(".") || libretro_iequals(dirName.c_str(), "Android");
+			if (skipped || it.depth() + 1 >= kAmiiboMaxFolderDepth)
+				it.disable_recursion_pending();
+			if (skipped)
 				continue;
 			// Only folders that hold amiibo themselves: one that only holds other
 			// folders (Animal Crossing/ above Animal Crossing/Cards/Series 1) would
@@ -2931,8 +2965,7 @@ static void libretro_scan_amiibo()
 			for (auto file = fs::directory_iterator(it->path(), fs::directory_options::skip_permission_denied, listEc);
 				!listEc && file != fs::directory_iterator(); file.increment(listEc))
 			{
-				std::error_code fileEc;
-				if (file->is_regular_file(fileEc) && libretro_iequals(_pathToUtf8(file->path().extension()).c_str(), ".bin"))
+				if (libretro_is_amiibo_file(*file))
 				{
 					hasAmiibo = true;
 					break;
@@ -2969,11 +3002,7 @@ static void libretro_scan_amiibo()
 		for (auto it = fs::directory_iterator(folderPath, fs::directory_options::skip_permission_denied, ec);
 			!ec && it != fs::directory_iterator(); it.increment(ec))
 		{
-			std::error_code entryEc;
-			if (!it->is_regular_file(entryEc))
-				continue;
-			const std::string ext = _pathToUtf8(it->path().extension());
-			if (!libretro_iequals(ext.c_str(), ".bin"))
+			if (!libretro_is_amiibo_file(*it))
 				continue;
 			s_amiibo_folder_files.push_back(_pathToUtf8(it->path().filename()));
 		}
@@ -3104,8 +3133,92 @@ static fs::path libretro_amiibo_writable_path(const fs::path& original)
 	return copy;
 }
 
+// The amiibo last tapped in each title, kept in system/Cemu/amiibo_last.txt
+// as "<title id> <path>" lines, so the next time the title starts it is the
+// selected amiibo again: Tap Amiibo, its button or Disc Control's Insert
+// tap it without picking it once more.
+static fs::path libretro_amiibo_last_file()
+{
+	return ActiveSettings::GetUserDataPath() / "amiibo_last.txt";
+}
+
+static std::map<uint64, std::string> libretro_read_amiibo_last()
+{
+	std::map<uint64, std::string> entries;
+	std::ifstream in(libretro_amiibo_last_file());
+	std::string line;
+	while (in && std::getline(in, line))
+	{
+		while (!line.empty() && (line.back() == '\r' || line.back() == '\n'))
+			line.pop_back();
+		const size_t space = line.find(' ');
+		if (space == std::string::npos || space + 1 >= line.size())
+			continue;
+		const uint64 titleId = strtoull(line.substr(0, space).c_str(), nullptr, 16);
+		if (titleId != 0)
+			entries[titleId] = line.substr(space + 1);
+	}
+	return entries;
+}
+
+static void libretro_remember_amiibo(const std::string& path)
+{
+	const uint64 titleId = CafeSystem::GetForegroundTitleId();
+	if (titleId == 0)
+		return;
+	auto entries = libretro_read_amiibo_last();
+	if (entries[titleId] == path)
+		return;
+	entries[titleId] = path;
+	std::ofstream out(libretro_amiibo_last_file(), std::ios::trunc);
+	for (const auto& [id, entryPath] : entries)
+		out << fmt::format("{:016x} {}\n", id, entryPath);
+	if (!out)
+		libretro_log(RETRO_LOG_WARN, "amiibo: could not write %s\n", _pathToUtf8(libretro_amiibo_last_file()).c_str());
+}
+
+static void libretro_add_amiibo_disc(const std::string& path);
+
+// Once per game load, when the title runs: its remembered amiibo becomes the
+// selected one and a Disc Control entry. Not tapped: the game decides when it
+// wants one.
+static bool s_amiibo_last_restored = false;
+
+static void libretro_restore_last_amiibo()
+{
+	if (s_amiibo_last_restored || !CafeSystem::IsTitleRunning())
+		return;
+	s_amiibo_last_restored = true;
+	const uint64 titleId = CafeSystem::GetForegroundTitleId();
+	const auto entries = libretro_read_amiibo_last();
+	const auto it = entries.find(titleId);
+	if (it == entries.end())
+		return;
+	std::error_code ec;
+	if (!fs::is_regular_file(_utf8ToPath(it->second), ec))
+	{
+		libretro_log(RETRO_LOG_INFO, "amiibo: last amiibo of this game, %s, is not there now\n", it->second.c_str());
+		return;
+	}
+	s_amiibo_selected = it->second;
+	libretro_add_amiibo_disc(it->second);
+	libretro_log(RETRO_LOG_INFO, "amiibo: %s is selected again for this game\n", it->second.c_str());
+	libretro_show_message(RETRO_LOG_INFO, 4000, fmt::format("Amiibo ready: {} (Tap Amiibo or Disc Control to tap it)",
+		_pathToUtf8(_utf8ToPath(it->second).stem())));
+}
+
+// Lifts the amiibo off the GamePad; a tap still waiting is dropped too.
+static void libretro_remove_amiibo(bool announce = true)
+{
+	s_amiibo_tap_pending.clear();
+	const bool wasOn = nnNfp_isInitialized() && nnNfp_removeAmiibo();
+	if (announce)
+		libretro_show_message(RETRO_LOG_INFO, 2000, wasOn ? "Amiibo removed" : "No amiibo on the GamePad");
+}
+
 static void libretro_process_amiibo_tap()
 {
+	libretro_restore_last_amiibo();
 	if (s_amiibo_tap_pending.empty())
 		return;
 	if (!CafeSystem::IsTitleRunning())
@@ -3135,6 +3248,7 @@ static void libretro_process_amiibo_tap()
 		return;
 	}
 	libretro_log(RETRO_LOG_INFO, "amiibo: tapped %s (game's amiibo reader %s)\n", _pathToUtf8(path).c_str(), nnNfp_isInitialized() ? "running" : "not started");
+	libretro_remember_amiibo(_pathToUtf8(path));
 	libretro_show_message(RETRO_LOG_INFO, 3000, fmt::format("Amiibo tapped: {}", name));
 }
 
@@ -3243,8 +3357,19 @@ static void libretro_apply_amiibo_options()
 
 	if (const char* v = libretro_get_option_value("cemu_amiibo_hold_time"); v && *v)
 	{
-		const double seconds = std::clamp(atof(v), 0.5, 60.0);
-		nnNfp_setTouchDuration((uint32)(seconds * 1000.0));
+		// "until_removed": on the reader until Remove Amiibo, Disc Control's
+		// Eject, or the next tap, as a figure left on the GamePad.
+		if (!strcmp(v, "until_removed"))
+			nnNfp_setTouchDuration(0xFFFFFFFFu);
+		else
+			nnNfp_setTouchDuration((uint32)(std::clamp(atof(v), 0.5, 60.0) * 1000.0));
+	}
+
+	// Remove Amiibo is a request, like Tap Amiibo: acted on, then off.
+	if (const char* v = libretro_get_option_value("cemu_amiibo_remove"); v && !strcmp(v, "enabled"))
+	{
+		libretro_set_option_value("cemu_amiibo_remove", "disabled");
+		libretro_remove_amiibo();
 	}
 }
 
@@ -3267,6 +3392,9 @@ static bool RETRO_CALLCONV libretro_amiibo_disc_set_eject_state(bool ejected)
 	if (ejected == s_amiibo_disc_ejected)
 		return true;
 	s_amiibo_disc_ejected = ejected;
+	// Eject lifts the amiibo off the GamePad; Insert taps the chosen one.
+	if (ejected)
+		libretro_remove_amiibo(false);
 	if (!ejected && s_amiibo_disc_index < s_amiibo_discs.size() && !s_amiibo_discs[s_amiibo_disc_index].empty())
 	{
 		s_amiibo_selected = s_amiibo_discs[s_amiibo_disc_index];
@@ -3316,6 +3444,14 @@ static bool RETRO_CALLCONV libretro_amiibo_disc_replace_image_index(unsigned ind
 	}
 	s_amiibo_discs[index] = info->path;
 	return true;
+}
+
+// A remembered amiibo as a Disc Control entry, once.
+static void libretro_add_amiibo_disc(const std::string& path)
+{
+	if (std::find(s_amiibo_discs.begin(), s_amiibo_discs.end(), path) != s_amiibo_discs.end())
+		return;
+	s_amiibo_discs.push_back(path);
 }
 
 static bool RETRO_CALLCONV libretro_amiibo_disc_add_image_index()
@@ -7189,6 +7325,7 @@ RETRO_API bool retro_load_game(const struct retro_game_info* game)
 	// context_reset has built a renderer for it to run on.
 	s_game_path = game->path;
 	libretro_invalidate_amiibo_scan(); // read the amiibo folders afresh for this game
+	s_amiibo_last_restored = false; // its remembered amiibo is selected once it runs
 
 	// An update's or DLC's title.tmd is content to install, not to boot.
 	// Reading it decrypts it, and the crypto is otherwise set up only by

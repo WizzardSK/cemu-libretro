@@ -913,6 +913,23 @@ void nnNfp_setTouchDuration(uint32 milliseconds)
 	s_nnNfpTouchDurationMs = milliseconds;
 }
 
+bool nnNfp_removeAmiibo()
+{
+	nnNfpLock();
+	const bool wasOn = nfp_data.hasActiveAmiibo;
+	if (wasOn)
+	{
+		nnNfp_unloadAmiibo();
+		if (nfp_data.deactivateEvent)
+		{
+			coreinit::OSEvent* osEvent = (coreinit::OSEvent*)memory_getPointerFromVirtualOffset(nfp_data.deactivateEvent);
+			coreinit::OSSignalEvent(osEvent);
+		}
+	}
+	nnNfpUnlock();
+	return wasOn;
+}
+
 void nnNfp_update()
 {
 	// lock-free check if amiibo is touching
