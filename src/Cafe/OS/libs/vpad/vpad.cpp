@@ -313,6 +313,57 @@ namespace vpad
 			status->rightStick.x = rx;
 			status->rightStick.y = ry;
 
+			// As VPADController::read in standalone: the sticks as direction
+			// buttons (with its hysteresis), button repeat, and the press and
+			// release edges. Without trig a title waiting for a press never
+			// sees one (amiibo Festival's welcome text never moved on), and
+			// menus moved with the stick did not move.
+			{
+				constexpr uint32 STICK_L_UP = 0x10000000, STICK_L_DOWN = 0x08000000, STICK_L_LEFT = 0x40000000, STICK_L_RIGHT = 0x20000000;
+				constexpr uint32 STICK_R_UP = 0x01000000, STICK_R_DOWN = 0x00800000, STICK_R_LEFT = 0x04000000, STICK_R_RIGHT = 0x02000000;
+				constexpr uint32 REPEAT = 0x80000000;
+				constexpr float kAxisThreshold = 0.5f;
+				constexpr float kHoldAxisThreshold = 0.1f;
+				static uint32 s_last_hold = 0;
+				static std::chrono::high_resolution_clock::time_point s_last_hold_change, s_last_pulse;
+
+				uint32 hold = status->hold;
+				const uint32 last = s_last_hold;
+				if (lx <= -kAxisThreshold || ((last & STICK_L_LEFT) && lx <= -kHoldAxisThreshold))
+					hold |= STICK_L_LEFT;
+				else if (lx >= kAxisThreshold || ((last & STICK_L_RIGHT) && lx >= kHoldAxisThreshold))
+					hold |= STICK_L_RIGHT;
+				if (ly <= -kAxisThreshold || ((last & STICK_L_DOWN) && ly <= -kHoldAxisThreshold))
+					hold |= STICK_L_DOWN;
+				else if (ly >= kAxisThreshold || ((last & STICK_L_UP) && ly >= kHoldAxisThreshold))
+					hold |= STICK_L_UP;
+				if (rx <= -kAxisThreshold || ((last & STICK_R_LEFT) && rx <= -kHoldAxisThreshold))
+					hold |= STICK_R_LEFT;
+				else if (rx >= kAxisThreshold || ((last & STICK_R_RIGHT) && rx >= kHoldAxisThreshold))
+					hold |= STICK_R_RIGHT;
+				if (ry <= -kAxisThreshold || ((last & STICK_R_DOWN) && ry <= -kHoldAxisThreshold))
+					hold |= STICK_R_DOWN;
+				else if (ry >= kAxisThreshold || ((last & STICK_R_UP) && ry >= kHoldAxisThreshold))
+					hold |= STICK_R_UP;
+
+				const auto now = std::chrono::high_resolution_clock::now();
+				const uint32 currentHold = hold;
+				if (currentHold != s_last_hold)
+					s_last_hold_change = s_last_pulse = now;
+				const BtnRepeat& repeat = g_vpad.controller_data[channel].btn_repeat;
+				if (repeat.pulse > 0 && currentHold != 0 && s_last_hold_change + std::chrono::milliseconds(repeat.delay) <= now
+					&& s_last_pulse + std::chrono::milliseconds(repeat.pulse) < now)
+				{
+					s_last_pulse = now;
+					hold |= REPEAT;
+				}
+
+				status->hold = hold;
+				status->release = s_last_hold & ~currentHold;
+				status->trig = ~s_last_hold & currentHold;
+				s_last_hold = currentHold;
+			}
+
 			// GamePad Motion, filled as VPADController::update_motion does
 			MotionSample motion;
 			if (libretro_get_gamepad_motion(motion))
