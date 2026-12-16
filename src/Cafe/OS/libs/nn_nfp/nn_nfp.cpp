@@ -5,6 +5,7 @@
 #include "Cafe/OS/libs/coreinit/coreinit_Thread.h"
 #include "Common/FileStream.h"
 #include "Cafe/CafeSystem.h"
+#include "Cafe/Account/Account.h"
 
 std::recursive_mutex g_nfpMutex;
 
@@ -451,6 +452,13 @@ void nnNfpExport_GetNfpCommonInfo(PPCInterpreter_t* hCPU)
 	osLib_returnFromFunction(hCPU, BUILD_NN_RESULT(NN_RESULT_LEVEL_SUCCESS, NN_RESULT_MODULE_NN_NFP, 0));
 }
 
+static bool s_nnNfpOwnerFallback = false;
+
+void nnNfp_setOwnerFallback(bool enabled)
+{
+	s_nnNfpOwnerFallback = enabled;
+}
+
 typedef struct  
 {
 	/* +0x00 */ uint8 ownerMii[0x60]; 
@@ -485,6 +493,23 @@ void nnNfpExport_GetNfpRegisterInfo(PPCInterpreter_t* hCPU)
 	{
 		memcpy(registerInfo->ownerMii, nfp_data.amiiboInternal.amiiboSettings.mii, sizeof(nfp_data.amiiboInternal.amiiboSettings.mii));
 		memcpy(registerInfo->nickname, nfp_data.amiiboInternal.amiiboSettings.nickname, sizeof(nfp_data.amiiboInternal.amiiboSettings.nickname));
+	}
+	else if (s_nnNfpOwnerFallback)
+	{
+		// Never given an owner (a fresh dump). Reported as owned by the
+		// current account's Mii, named after it, so a title that builds the
+		// player from the owner has one: amiibo Festival waited on its
+		// welcome screen with the empty owner. Only reported; nothing is
+		// written to the amiibo.
+		const Account& account = Account::GetCurrentAccount();
+		const auto& mii = account.GetMiiData();
+		static_assert(sizeof(registerInfo->ownerMii) == 0x60);
+		memcpy(registerInfo->ownerMii, mii.data(), std::min(mii.size(), sizeof(registerInfo->ownerMii)));
+		const std::wstring_view name = account.GetMiiName();
+		uint16be* nickname = (uint16be*)registerInfo->nickname;
+		for (size_t i = 0; i < 10 && i < name.size(); ++i)
+			nickname[i] = (uint16)name[i];
+		cemuLog_log(LogType::NN_NFP, "GetNfpRegisterInfo: the amiibo has no owner; reported with the account's Mii");
 	}
 	
 	// todo - missing fields
@@ -881,6 +906,30 @@ bool nnNfp_writeCurrentAmiibo()
 	return true;
 }
 
+static uint32 s_nnNfpTouchDurationMs = 1500;
+
+void nnNfp_setTouchDuration(uint32 milliseconds)
+{
+	s_nnNfpTouchDurationMs = milliseconds;
+}
+
+bool nnNfp_removeAmiibo()
+{
+	nnNfpLock();
+	const bool wasOn = nfp_data.hasActiveAmiibo;
+	if (wasOn)
+	{
+		nnNfp_unloadAmiibo();
+		if (nfp_data.deactivateEvent)
+		{
+			coreinit::OSEvent* osEvent = (coreinit::OSEvent*)memory_getPointerFromVirtualOffset(nfp_data.deactivateEvent);
+			coreinit::OSSignalEvent(osEvent);
+		}
+	}
+	nnNfpUnlock();
+	return wasOn;
+}
+
 void nnNfp_update()
 {
 	// lock-free check if amiibo is touching
@@ -895,7 +944,7 @@ void nnNfp_update()
 		return;
 	}
 	uint32 amiiboElapsedTouchTime = GetTickCount() - nfp_data.amiiboTouchTime;
-	if (amiiboElapsedTouchTime >= 1500)
+	if (amiiboElapsedTouchTime >= s_nnNfpTouchDurationMs)
 	{
 		nnNfp_unloadAmiibo();
 		if (nfp_data.deactivateEvent)
