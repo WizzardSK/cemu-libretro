@@ -39994,7 +39994,7 @@ struct retro_core_options_v2 options_val = {
 #define OPTION_VAL_OPENGL_VN NULL
 #define OPTION_VAL_VULKAN_VN NULL
 #define CEMU_PRECOMPILED_SHADERS_LABEL_VN "Bộ đổ bóng biên dịch sẵn (OpenGL)"
-#define CEMU_PRECOMPILED_SHADERS_INFO_0_VN "Bộ nhớ đệm chứa các chương trình đổ bóng đã biên dịch. Tự động: sử dụng thiết lập trong hồ sơ trò chơi nếu có, giống như phiên bản độc lập; nếu không, tắt trên card đồ họa Nvidia vì trình điều khiển của hãng có bộ nhớ đệm riêng, và bật trên các card đồ họa khác."
+#define CEMU_PRECOMPILED_SHADERS_INFO_0_VN "Bộ nhớ đệm chứa các chương trình đổ bóng đã biên dịch. Tự động: sử dụng thiết lập trong hồ sơ trò chơi nếu có, giống như phiên bản độc lập; nếu không, tắt trên card đồ họa Nvidia vì Driver của hãng có bộ nhớ đệm riêng, và bật trên các card đồ họa khác."
 #define CEMU_ASYNC_SHADER_COMPILE_LABEL_VN "Biên dịch bộ đổ bóng bất đồng bộ (Vulkan)"
 #define CEMU_ACCURATE_SHADER_MUL_LABEL_VN "Tính toán nhân bộ đổ bóng chính xác"
 #define CEMU_ACCURATE_SHADER_MUL_INFO_0_VN "Mô phỏng chính xác phép nhân của bộ xử lý đồ họa, điều mà hầu hết trò chơi cần. Tự động: sử dụng thiết lập trong hồ sơ trò chơi nếu có, giống như phiên bản độc lập (Super Mario 3D World, Captain Toad và Xenoblade Chronicles X chạy khi tắt tùy chọn này); nếu không, bật."
@@ -40024,7 +40024,7 @@ struct retro_core_options_v2 options_val = {
 #define CEMU_STICK_DEADZONE_P2_LABEL_VN "Vùng chết cần điều khiển (người chơi 2-4)"
 #define CEMU_STICK_DEADZONE_P2_INFO_0_VN "Cần điều khiển trên các tay cầm Wii Remote, Pro và Classic ở cổng 2 đến 4 phải di chuyển bao xa thì trò chơi mới nhận tín hiệu, tính theo tỷ lệ phần trăm toàn bộ hành trình di chuyển; vượt qua ngưỡng này, phần hành trình còn lại sẽ được kéo giãn để bao phủ toàn bộ dải giá trị. 25% là giá trị mặc định của Cemu độc lập. Giá trị thấp hơn phù hợp với cần điều khiển tự nằm ở chính giữa (loại hiệu ứng Hall, TMR); hãy tăng giá trị nếu nhân vật hoặc góc nhìn trong trò chơi tự di chuyển."
 #define CEMU_GAMEPAD_MOTION_LABEL_VN "Điều khiển chuyển động của tay cầm GamePad"
-#define CEMU_GAMEPAD_MOTION_INFO_0_VN "Con quay hồi chuyển và cảm biến gia tốc của tay cầm GamePad, lấy từ các cảm biến mà RetroArch đọc được trên cổng 1: cảm biến tích hợp của điện thoại hoặc máy tính bảng, hoặc cảm biến của tay cầm nếu trình điều khiển Điều khiển của RetroArch hỗ trợ (DualShock 4, DualSense và các loại khác). Cần bật tùy chọn này đối với những trò chơi yêu cầu ngắm bắn hoặc điều khiển hướng di chuyển bằng cách nghiêng tay cầm GamePad. Tắt: tay cầm GamePad giữ nguyên trạng thái đứng yên, giống như khi tắt chức năng chuyển động trong chế độ độc lập."
+#define CEMU_GAMEPAD_MOTION_INFO_0_VN "Con quay hồi chuyển và cảm biến gia tốc của tay cầm GamePad, lấy từ các cảm biến mà RetroArch đọc được trên cổng 1: cảm biến tích hợp của điện thoại hoặc máy tính bảng, hoặc cảm biến của tay cầm nếu Driver Điều khiển của RetroArch hỗ trợ (DualShock 4, DualSense và các loại khác). Cần bật tùy chọn này đối với những trò chơi yêu cầu ngắm bắn hoặc điều khiển hướng di chuyển bằng cách nghiêng tay cầm GamePad. Tắt: tay cầm GamePad giữ nguyên trạng thái đứng yên, giống như khi tắt chức năng chuyển động trong chế độ độc lập."
 #define CEMU_NUMBER_OF_SCREEN_LAYOUTS_LABEL_VN "# Số bố cục màn hình"
 #define CEMU_SCREEN_LAYOUT1_LABEL_VN "Bố cục 1"
 #define OPTION_VAL_DEFAULT_SCREEN_VN "Màn hình mặc định"
