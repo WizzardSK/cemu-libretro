@@ -80,6 +80,12 @@ if(WIN32)
 		# MSVC honours, and it takes GetProcessMemoryInfo() from psapi.
 		target_link_libraries(CemuUtil PRIVATE ntdll psapi)
 	endif()
+elseif(SWITCH2)
+	# no ucontext in newlib either: the Android fibers (Boost.Context), with
+	# their stacks from the heap (src/switch2/include/sys/mman.h)
+	target_sources(CemuUtil PRIVATE Fiber/FiberAndroid.cpp)
+	target_sources(CemuUtil PRIVATE MemMapper/MemMapperSwitch2.cpp)
+	target_link_libraries(CemuUtil PRIVATE Boost::context)
 elseif(ANDROID)
 	# no ucontext in bionic, so Android switches stacks with Boost.Context
 	target_sources(CemuUtil PRIVATE Fiber/FiberAndroid.cpp)

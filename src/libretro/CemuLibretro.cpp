@@ -4919,10 +4919,78 @@ RETRO_API void retro_set_audio_sample_batch(retro_audio_sample_batch_t cb) { aud
 RETRO_API void retro_set_input_poll(retro_input_poll_t cb) { input_poll_cb = cb; }
 RETRO_API void retro_set_input_state(retro_input_state_t cb) { input_state_cb = cb; }
 
+#ifdef __SWITCH2__
+// Probe: how much room a core inside RetroArch finds for the Wii U's memory.
+// The guest needs MEM2 (1 GB) in one piece of the stack region (the only
+// svcMapMemory destination) and 4 GB in one piece of the ASLR region.
+extern "C" {
+struct Switch2MemoryInfo
+{
+	uint64_t addr, size;
+	uint32_t type, attr, perm, ipc_refcount, device_refcount, padding;
+};
+uint32_t svcGetInfo(uint64_t* out, uint32_t id0, uint32_t handle, uint64_t id1);
+uint32_t svcQueryMemory(Switch2MemoryInfo* info, uint32_t* pageinfo, uint64_t addr);
+}
+
+static void switch2_log_region(const char* name, uint32_t infoAddr, uint32_t infoSize)
+{
+	uint64_t start = 0, size = 0;
+	svcGetInfo(&start, infoAddr, 0xFFFF8001, 0);
+	svcGetInfo(&size, infoSize, 0xFFFF8001, 0);
+	const uint64_t end = start + size;
+	uint64_t largest = 0, largestAt = 0, freeTotal = 0, addr = start;
+	unsigned blocks = 0;
+	while (addr < end)
+	{
+		Switch2MemoryInfo mi{};
+		uint32_t pi = 0;
+		if (svcQueryMemory(&mi, &pi, addr) != 0)
+			break;
+		uint64_t blockEnd = mi.addr + mi.size;
+		if (blockEnd > end)
+			blockEnd = end;
+		if ((mi.type & 0xFF) == 0) // unmapped
+		{
+			const uint64_t from = mi.addr < start ? start : mi.addr;
+			freeTotal += blockEnd - from;
+			if (blockEnd - from > largest)
+			{
+				largest = blockEnd - from;
+				largestAt = from;
+			}
+		}
+		blocks++;
+		if (blockEnd <= addr)
+			break;
+		addr = blockEnd;
+	}
+	libretro_log(RETRO_LOG_INFO, "Switch 2 probe: %s region 0x%llx, %llu MB: free %llu MB in all, largest free piece %llu MB at 0x%llx (%u blocks)\n",
+		name, (unsigned long long)start, (unsigned long long)(size >> 20), (unsigned long long)(freeTotal >> 20),
+		(unsigned long long)(largest >> 20), (unsigned long long)largestAt, blocks);
+}
+
+static void switch2_log_memory_regions()
+{
+	uint64_t total = 0, used = 0;
+	svcGetInfo(&total, 6, 0xFFFF8001, 0); // TotalMemorySize
+	svcGetInfo(&used, 7, 0xFFFF8001, 0);  // UsedMemorySize
+	libretro_log(RETRO_LOG_INFO, "Switch 2 probe: process memory %llu MB used of %llu MB\n",
+		(unsigned long long)(used >> 20), (unsigned long long)(total >> 20));
+	switch2_log_region("stack", 14, 15);
+	switch2_log_region("ASLR", 12, 13);
+	switch2_log_region("alias", 2, 3);
+	switch2_log_region("heap", 4, 5);
+}
+#endif
+
 RETRO_API void retro_init()
 {
 	if (s_initialized)
 		return;
+#ifdef __SWITCH2__
+	switch2_log_memory_regions();
+#endif
 
 	// Breadcrumbs through the frontend's log rather than Cemu's. Cemu's log.txt
 	// does not exist until the paths below are set up, so a core that dies in
