@@ -25,7 +25,9 @@ jobs:
         run: |
           docker run --rm --user root reallibretroretroarch/libretro-build-libounce-devkitpro bash -c '
             for t in curl zip unzip tar git pkg-config gcc g++ make autoconf automake libtool perl python3 cmake ninja nasm; do printf "%s: %s\n" $t "$(command -v $t || echo MISSING)"; done
-            cmake --version | head -1; ls $DEVKITPRO/libounce/cmake; ls $DEVKITPRO/portlibs/switch2/include | head -40'
+            cmake --version | head -1; ls $DEVKITPRO/libounce/cmake; ls $DEVKITPRO/portlibs/switch2/include | head -40
+            echo "=== Switch2.cmake"; cat $DEVKITPRO/libounce/cmake/Switch2.cmake
+            echo "=== Platform/NintendoSwitch.cmake"; cat $DEVKITPRO/libounce/cmake/Platform/NintendoSwitch.cmake'
       - name: Configure (vcpkg dependencies)
         run: |
           mkdir -p vcache
