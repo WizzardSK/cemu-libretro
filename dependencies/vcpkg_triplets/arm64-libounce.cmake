@@ -21,7 +21,9 @@ set(VCPKG_ENV_PASSTHROUGH DEVKITPRO DEVKITA64)
 list(APPEND VCPKG_CMAKE_CONFIGURE_OPTIONS "-DCMAKE_POSITION_INDEPENDENT_CODE=ON")
 set(VCPKG_C_FLAGS "-fPIC")
 set(VCPKG_CXX_FLAGS "-fPIC")
-set(LIBOUNCE_EXTRA "")
+# Headers libounce lacks or has incomplete, for every port and the core
+get_filename_component(LIBOUNCE_SHIMS "${CMAKE_CURRENT_LIST_DIR}/../switch2/include" ABSOLUTE)
+set(LIBOUNCE_EXTRA "-isystem ${LIBOUNCE_SHIMS}")
 
 # libounce has no mmap. boost-container's bundled dlmalloc includes
 # <sys/mman.h> unless told the system lacks it, and then grows its heap
