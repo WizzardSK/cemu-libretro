@@ -21,3 +21,11 @@ set(VCPKG_ENV_PASSTHROUGH DEVKITPRO DEVKITA64)
 list(APPEND VCPKG_CMAKE_CONFIGURE_OPTIONS "-DCMAKE_POSITION_INDEPENDENT_CODE=ON")
 set(VCPKG_C_FLAGS "-fPIC")
 set(VCPKG_CXX_FLAGS "-fPIC")
+
+# libounce has no mmap. boost-container's bundled dlmalloc includes
+# <sys/mman.h> unless told the system lacks it, and then grows its heap
+# through MORECORE (newlib's sbrk) instead.
+if(PORT STREQUAL "boost-container")
+	string(APPEND VCPKG_C_FLAGS " -DLACKS_SYS_MMAN_H=1 -DHAVE_MMAP=0")
+	string(APPEND VCPKG_CXX_FLAGS " -DLACKS_SYS_MMAN_H=1 -DHAVE_MMAP=0")
+endif()
