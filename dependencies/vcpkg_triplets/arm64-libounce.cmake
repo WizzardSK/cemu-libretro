@@ -30,6 +30,14 @@ if(PORT STREQUAL "boost-container")
 	string(APPEND LIBOUNCE_EXTRA " -DLACKS_SYS_MMAN_H=1 -DHAVE_MMAP=0")
 endif()
 
+# Boost.Config knows no platform for aarch64-none-elf (no __unix__ there),
+# so it assumes no pthreads and Boost.Container's mutex falls back to the
+# Win32 one. libounce has pthreads and newlib's unistd.h: the generic POSIX
+# platform config fits.
+if(PORT MATCHES "^boost-")
+	string(APPEND LIBOUNCE_EXTRA " -D__unix=1 -DBOOST_HAS_PTHREADS")
+endif()
+
 # (through libounce-toolchain.cmake: see there)
 if(LIBOUNCE_EXTRA)
 	list(APPEND VCPKG_CMAKE_CONFIGURE_OPTIONS "-DLIBOUNCE_EXTRA_C_FLAGS=${LIBOUNCE_EXTRA}" "-DLIBOUNCE_EXTRA_CXX_FLAGS=${LIBOUNCE_EXTRA}")
