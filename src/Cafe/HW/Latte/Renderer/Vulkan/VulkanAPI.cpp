@@ -142,6 +142,57 @@ bool InitializeDeviceVulkan(VkDevice device)
 	return true;
 }
 
+#elif defined(__SWITCH2__)
+
+// Switch 2 has no Vulkan loader a core could open: RetroArch hands its own
+// vkGetInstanceProcAddr over when it asks the core for a device
+// (libretro_vk_create_device). Until then Vulkan counts as available, as it is
+// the only renderer there.
+PFN_vkGetInstanceProcAddr g_libretro_vk_get_instance_proc_addr = nullptr;
+
+bool InitializeGlobalVulkan()
+{
+	const PFN_vkGetInstanceProcAddr gipa = g_libretro_vk_get_instance_proc_addr;
+	if (!gipa)
+	{
+		g_vulkan_available = true;
+		return true;
+	}
+	if (vkGetInstanceProcAddr == gipa)
+		return true;
+	vkGetInstanceProcAddr = gipa;
+	vkCreateInstance = (PFN_vkCreateInstance)gipa(VK_NULL_HANDLE, "vkCreateInstance");
+	vkEnumerateInstanceExtensionProperties = (PFN_vkEnumerateInstanceExtensionProperties)gipa(VK_NULL_HANDLE, "vkEnumerateInstanceExtensionProperties");
+	vkEnumerateInstanceVersion = (PFN_vkEnumerateInstanceVersion)gipa(VK_NULL_HANDLE, "vkEnumerateInstanceVersion");
+	g_vulkan_available = true;
+	return true;
+}
+
+bool InitializeInstanceVulkan(VkInstance instance)
+{
+	if (!g_libretro_vk_get_instance_proc_addr || !InitializeGlobalVulkan())
+		return false;
+	// global functions in the loader, instance-level through the frontend
+	vkGetDeviceProcAddr = (PFN_vkGetDeviceProcAddr)vkGetInstanceProcAddr(instance, "vkGetDeviceProcAddr");
+	vkEnumerateDeviceExtensionProperties = (PFN_vkEnumerateDeviceExtensionProperties)vkGetInstanceProcAddr(instance, "vkEnumerateDeviceExtensionProperties");
+
+	#define VKFUNC_INSTANCE_INIT
+	#include "Cafe/HW/Latte/Renderer/Vulkan/VulkanAPI.h"
+
+	return true;
+}
+
+bool InitializeDeviceVulkan(VkDevice device)
+{
+	if (!vkGetDeviceProcAddr)
+		return false;
+
+	#define VKFUNC_DEVICE_INIT
+	#include "Cafe/HW/Latte/Renderer/Vulkan/VulkanAPI.h"
+
+	return true;
+}
+
 #else
 
 void* dlopen_vulkan_loader()

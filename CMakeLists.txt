@@ -320,6 +320,13 @@ if (ENABLE_METAL)
     add_compile_definitions(ENABLE_METAL)
 endif()
 
+if(SWITCH2)
+	# What newlib and libounce lack (sockets, mmap, dlfcn, execinfo and a few
+	# functions), for every target from here on: src/switch2/include
+	include_directories(BEFORE SYSTEM "${CMAKE_SOURCE_DIR}/src/switch2/include")
+	add_compile_options("$<$<COMPILE_LANGUAGE:C,CXX>:SHELL:-include ${CMAKE_SOURCE_DIR}/src/switch2/include/switch2_compat.h>")
+endif()
+
 add_subdirectory("dependencies/ih264d" EXCLUDE_FROM_ALL)
 
 if (CMAKE_OSX_ARCHITECTURES)
@@ -329,6 +336,12 @@ else()
 endif()
 if(CEMU_ARCHITECTURE MATCHES "(aarch64)|(AARCH64)|(arm64)|(ARM64)")
 	add_subdirectory("dependencies/xbyak_aarch64" EXCLUDE_FROM_ALL)
+	if(SWITCH2)
+		# Its CPU probe (util_impl.cpp) knows Linux, macOS and Windows only; the
+		# backend asks it one thing, which the Switch 2's Cortex-A78C answers
+		# the same every time (LSE atomics: BackendAArch64.cpp)
+		set_property(TARGET xbyak_aarch64 PROPERTY SOURCES "${CMAKE_SOURCE_DIR}/dependencies/xbyak_aarch64/src/xbyak_aarch64_impl.cpp")
+	endif()
 endif()
 
 find_package(ZArchive QUIET)

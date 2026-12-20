@@ -1089,6 +1089,11 @@ static bool libretro_vk_create_device(
 	const VkPhysicalDeviceFeatures* required_features)
 {
 	libretro_log(RETRO_LOG_INFO, "Vulkan create_device called (gpu=%p, surface=%p)\n", gpu, surface);
+#ifdef __SWITCH2__
+	// no loader to open there: every Vulkan function comes through the frontend
+	extern PFN_vkGetInstanceProcAddr g_libretro_vk_get_instance_proc_addr;
+	g_libretro_vk_get_instance_proc_addr = get_instance_proc_addr;
+#endif
 
 	// Load instance functions
 	if (!InitializeGlobalVulkan())

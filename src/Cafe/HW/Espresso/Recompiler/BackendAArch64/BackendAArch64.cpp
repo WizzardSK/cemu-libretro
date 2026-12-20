@@ -4,7 +4,9 @@
 #undef CSIZE
 #include <xbyak_aarch64.h>
 #pragma pop_macro("CSIZE")
+#ifndef __SWITCH2__
 #include <xbyak_aarch64_util.h>
+#endif
 
 #include <cstddef>
 
@@ -62,7 +64,13 @@ static const GPReg LR{TEMP_GPR_2_ID};
 
 static const FPReg TEMP_FPR{TEMP_FPR_ID};
 
+#ifdef __SWITCH2__
+// The Switch 2's Cortex-A78C has the LSE atomics (Armv8.2); xbyak's CPU probe
+// is not built there
+static constexpr struct { bool isAtomicSupported() const { return true; } } s_cpu{};
+#else
 static const util::Cpu s_cpu;
+#endif
 
 class AArch64Allocator : public Allocator
 {
