@@ -64,12 +64,27 @@ jobs:
             grep -E "CMake (Error|Warning)" -A6 configure.log | head -120
             tail -40 configure.log
             exit $rc'
+      - name: Build (every error, -k 0)
+        run: |
+          docker run --rm --user root -v "$PWD":/src -w /src reallibretroretroarch/libretro-build-libounce-devkitpro bash -c '
+            source $DEVKITPRO/switch2vars.sh
+            unset CPPFLAGS LIBS
+            ninja -C build -k 0 cemu_libretro > make.log 2>&1; rc=$?
+            tail -1 make.log | cut -c1-200
+            echo "FAILED objects: $(grep -c "^FAILED" make.log)"
+            grep "^FAILED" make.log | sed "s/.*-o //;s/ .*//" | cut -c1-140 | head -150
+            echo "=== errors by message"
+            grep -E "error:" make.log | sed "s/^[^:]*:[0-9]*:[0-9]*: //" | sort | uniq -c | sort -rn | cut -c1-230 | head -150
+            echo "=== first errors with place"
+            grep -E "error:" make.log | sort -u | cut -c1-260 | head -120
+            exit $rc'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: switch2-logs
           path: |
             configure.log
+            make.log
             deps.log
             dependencies/vcpkg/buildtrees/*/*.log
           if-no-files-found: ignore
