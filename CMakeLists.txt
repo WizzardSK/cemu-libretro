@@ -38,12 +38,6 @@ endif()
 if(NOT SWITCH2 AND CMAKE_TOOLCHAIN_FILE MATCHES "Switch2.cmake$")
 	set(SWITCH2 TRUE)
 endif()
-if(SWITCH2)
-	# The compiler checks' try_compile projects load Platform/NintendoSwitch.cmake
-	# (from the module path) without the variables Switch2.cmake set for it when
-	# chainloaded behind vcpkg.cmake: hand them over.
-	list(APPEND CMAKE_TRY_COMPILE_PLATFORM_VARIABLES DEVKITPRO NX_ROOT OUNCE_PORTLIBS OUNCE_SHARED)
-endif()
 
 if (ENABLE_VCPKG)
 	# check if vcpkg is shallow and unshallow it if necessary
