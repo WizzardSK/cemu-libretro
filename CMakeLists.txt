@@ -253,7 +253,7 @@ find_package(CURL REQUIRED)
 find_package(pugixml REQUIRED)
 find_package(RapidJSON REQUIRED)
 set(CEMU_BOOST_COMPONENTS program_options filesystem nowide)
-if (ANDROID)
+if (ANDROID OR SWITCH2)
 	# Fiber/FiberAndroid.cpp needs fcontext
 	list(APPEND CEMU_BOOST_COMPONENTS context)
 endif()
