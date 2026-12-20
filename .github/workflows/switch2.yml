@@ -26,8 +26,7 @@ jobs:
           docker run --rm --user root reallibretroretroarch/libretro-build-libounce-devkitpro bash -c '
             for t in curl zip unzip tar git pkg-config gcc g++ make autoconf automake libtool perl python3 cmake ninja nasm; do printf "%s: %s\n" $t "$(command -v $t || echo MISSING)"; done
             cmake --version | head -1; ls $DEVKITPRO/libounce/cmake; ls $DEVKITPRO/portlibs/switch2/include | head -40
-            echo "=== Switch2.cmake"; cat $DEVKITPRO/libounce/cmake/Switch2.cmake
-            echo "=== Platform/NintendoSwitch.cmake"; cat $DEVKITPRO/libounce/cmake/Platform/NintendoSwitch.cmake'
+            echo "=== devkitA64.cmake"; cat $DEVKITPRO/cmake/devkitA64.cmake'
       - name: Configure (vcpkg dependencies)
         run: |
           mkdir -p vcache
@@ -41,8 +40,10 @@ jobs:
               -DOUNCE_SHARED=ON -DLIBRETRO_SUFFIX=_libounce -DENABLE_LIBRETRO=ON -DSWITCH2=ON \
               -DENABLE_BLUEZ=OFF -DENABLE_FERAL_GAMEMODE=OFF -DENABLE_WAYLAND=OFF -DENABLE_OPENGL=OFF -DENABLE_VULKAN=ON \
               -DENABLE_DISCORD_RPC=OFF -DENABLE_WXWIDGETS=OFF -DENABLE_CUBEB=OFF -DENABLE_LIBUSB=OFF \
-              -DVCPKG_TARGET_TRIPLET=arm64-libounce -DVCPKG_HOST_TRIPLET=x64-linux > configure.log 2>&1; rc=$?
+              -DVCPKG_TARGET_TRIPLET=arm64-libounce -DVCPKG_HOST_TRIPLET=x64-linux --debug-trycompile > configure.log 2>&1; rc=$?
             tail -80 configure.log
+            for d in build/CMakeFiles/CMakeScratch/TryCompile-*; do [ -d "$d" ] || continue; echo "=== $d"; cat "$d/CMakeLists.txt"; grep -E "TOOLCHAIN|DEVKITPRO|NX_ROOT|CHAINLOAD|OUNCE" "$d/CMakeCache.txt" 2>/dev/null; break; done
+            grep -E "CMAKE_TOOLCHAIN_FILE|VCPKG_CHAINLOAD|DEVKITPRO|NX_ROOT" build/CMakeCache.txt
             if [ $rc != 0 ]; then
               for l in $(ls -t dependencies/vcpkg/buildtrees/*/*-out.log dependencies/vcpkg/buildtrees/*/*-err.log dependencies/vcpkg/buildtrees/*/config-*.log 2>/dev/null | head -6); do echo "=== $l"; tail -60 $l; done
             fi
