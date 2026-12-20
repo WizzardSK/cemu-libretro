@@ -171,6 +171,21 @@ if(ENABLE_LIBRETRO)
 		# which is __declspec(dllexport) when building a core on Windows.
 	endif()
 
+	if(SWITCH2)
+		# Switch 2 (libounce): RetroArch loads a core .nro by its DT_SONAME,
+		# which has to be the file's name; the .nro is made from this ELF
+		# (elf2nro). Only retro_* exported, as on Linux.
+		set_target_properties(cemu_libretro PROPERTIES
+			OUTPUT_NAME "cemu_libretro_libounce"
+			SUFFIX ".elf"
+			NO_SONAME ON)
+		target_link_options(cemu_libretro PRIVATE
+			"-Wl,-soname,cemu_libretro_libounce.nro"
+			"-Wl,-Bsymbolic"
+			"-Wl,--version-script=${CMAKE_CURRENT_SOURCE_DIR}/libretro/link.T"
+			"LINKER:--whole-archive" $<TARGET_FILE:CemuResource> "LINKER:--no-whole-archive")
+	endif()
+
 	if(UNIX AND NOT APPLE)
 		if(ANDROID)
 			# No desktop GL and no X11 here - GLES/EGL plus the NDK libraries.
