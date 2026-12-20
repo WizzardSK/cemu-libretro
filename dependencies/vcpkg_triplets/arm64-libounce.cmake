@@ -14,18 +14,23 @@ set(VCPKG_CMAKE_SYSTEM_NAME Linux)
 if(NOT DEFINED ENV{DEVKITPRO})
 	message(FATAL_ERROR "arm64-libounce: DEVKITPRO is not set - source $DEVKITPRO/switch2vars.sh in the libounce image")
 endif()
-set(VCPKG_CHAINLOAD_TOOLCHAIN_FILE "$ENV{DEVKITPRO}/libounce/cmake/Switch2.cmake")
+set(VCPKG_CHAINLOAD_TOOLCHAIN_FILE "${CMAKE_CURRENT_LIST_DIR}/libounce-toolchain.cmake")
 set(VCPKG_ENV_PASSTHROUGH DEVKITPRO DEVKITA64)
 
 # Everything is linked into the core's shared .nro.
 list(APPEND VCPKG_CMAKE_CONFIGURE_OPTIONS "-DCMAKE_POSITION_INDEPENDENT_CODE=ON")
 set(VCPKG_C_FLAGS "-fPIC")
 set(VCPKG_CXX_FLAGS "-fPIC")
+set(LIBOUNCE_EXTRA "")
 
 # libounce has no mmap. boost-container's bundled dlmalloc includes
 # <sys/mman.h> unless told the system lacks it, and then grows its heap
 # through MORECORE (newlib's sbrk) instead.
 if(PORT STREQUAL "boost-container")
-	string(APPEND VCPKG_C_FLAGS " -DLACKS_SYS_MMAN_H=1 -DHAVE_MMAP=0")
-	string(APPEND VCPKG_CXX_FLAGS " -DLACKS_SYS_MMAN_H=1 -DHAVE_MMAP=0")
+	string(APPEND LIBOUNCE_EXTRA " -DLACKS_SYS_MMAN_H=1 -DHAVE_MMAP=0")
+endif()
+
+# (through libounce-toolchain.cmake: see there)
+if(LIBOUNCE_EXTRA)
+	list(APPEND VCPKG_CMAKE_CONFIGURE_OPTIONS "-DLIBOUNCE_EXTRA_C_FLAGS=${LIBOUNCE_EXTRA}" "-DLIBOUNCE_EXTRA_CXX_FLAGS=${LIBOUNCE_EXTRA}")
 endif()
