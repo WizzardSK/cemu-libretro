@@ -27,4 +27,8 @@
 // "unknown type name 'SlimRWLock'".
 #include <libkern/OSByteOrder.h>
 #include "Common/unix/platform.h"
+#elif defined(__SWITCH2__)
+// Switch 2 homebrew (libounce): newlib and pthreads, no X11, and no OS
+// boost.predef knows; the Unix layer fits it as it does the BSDs.
+#include "Common/unix/platform.h"
 #endif

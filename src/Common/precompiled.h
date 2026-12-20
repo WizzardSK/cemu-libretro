@@ -544,7 +544,7 @@ bool match_any_of(T1&& value, Types&&... others)
 #elif BOOST_OS_MACOS || BOOST_OS_IOS
 	return std::chrono::steady_clock::time_point(
 		std::chrono::nanoseconds(clock_gettime_nsec_np(CLOCK_MONOTONIC_RAW)));
-#elif BOOST_OS_BSD
+#elif BOOST_OS_BSD || defined(__SWITCH2__)
 	struct timespec tp;
 	clock_gettime(CLOCK_MONOTONIC, &tp);
 	return std::chrono::steady_clock::time_point(
