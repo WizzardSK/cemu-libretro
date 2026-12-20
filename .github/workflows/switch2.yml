@@ -1,0 +1,55 @@
+# Switch 2 (libounce) probe: the dependencies through vcpkg with the
+# arm64-libounce triplet and the core's configure, in the buildbot's public
+# libounce image. Compiling the core comes later.
+name: switch 2
+
+on:
+  push:
+    branches: [switch2]
+  workflow_dispatch:
+
+jobs:
+  libounce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/cache@v4
+        with:
+          path: vcache
+          key: switch2-vcpkg-${{ hashFiles('vcpkg.json', 'dependencies/vcpkg_triplets/arm64-libounce.cmake') }}-${{ github.run_id }}
+          restore-keys: switch2-vcpkg-${{ hashFiles('vcpkg.json', 'dependencies/vcpkg_triplets/arm64-libounce.cmake') }}-
+      - name: Image tools
+        run: |
+          docker run --rm --user root reallibretroretroarch/libretro-build-libounce-devkitpro bash -c '
+            for t in curl zip unzip tar git pkg-config gcc g++ make autoconf automake libtool perl python3 cmake ninja nasm; do printf "%s: %s\n" $t "$(command -v $t || echo MISSING)"; done
+            cmake --version | head -1; ls $DEVKITPRO/libounce/cmake; ls $DEVKITPRO/portlibs/switch2/include | head -40'
+      - name: Configure (vcpkg dependencies)
+        run: |
+          mkdir -p vcache
+          docker run --rm --user root -v "$PWD":/src -w /src reallibretroretroarch/libretro-build-libounce-devkitpro bash -c '
+            git config --global --add safe.directory "*"
+            (apt-get update -qq && apt-get install -y -qq zip unzip pkg-config autoconf automake libtool nasm >/dev/null) || true
+            source $DEVKITPRO/switch2vars.sh
+            unset CPPFLAGS LIBS
+            export VCPKG_DEFAULT_BINARY_CACHE=/src/vcache VCPKG_MAX_CONCURRENCY=$(nproc)
+            cmake . -Bbuild -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_TOOLCHAIN_FILE=$DEVKITPRO/libounce/cmake/Switch2.cmake \
+              -DOUNCE_SHARED=ON -DLIBRETRO_SUFFIX=_libounce -DENABLE_LIBRETRO=ON -DSWITCH2=ON \
+              -DENABLE_BLUEZ=OFF -DENABLE_FERAL_GAMEMODE=OFF -DENABLE_WAYLAND=OFF -DENABLE_OPENGL=OFF -DENABLE_VULKAN=ON \
+              -DENABLE_DISCORD_RPC=OFF -DENABLE_WXWIDGETS=OFF -DENABLE_CUBEB=OFF -DENABLE_LIBUSB=OFF \
+              -DVCPKG_TARGET_TRIPLET=arm64-libounce -DVCPKG_HOST_TRIPLET=x64-linux > configure.log 2>&1; rc=$?
+            tail -80 configure.log
+            if [ $rc != 0 ]; then
+              for l in $(ls -t dependencies/vcpkg/buildtrees/*/*-out.log dependencies/vcpkg/buildtrees/*/*-err.log dependencies/vcpkg/buildtrees/*/config-*.log 2>/dev/null | head -6); do echo "=== $l"; tail -60 $l; done
+            fi
+            exit $rc'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: switch2-logs
+          path: |
+            configure.log
+            dependencies/vcpkg/buildtrees/*/*.log
+          if-no-files-found: ignore

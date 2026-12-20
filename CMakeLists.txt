@@ -33,6 +33,12 @@ if(NOT WEBOS AND CMAKE_TOOLCHAIN_FILE MATCHES "webos")
 	set(WEBOS TRUE)
 endif()
 
+# Nintendo Switch 2 homebrew (libounce): devkitPro's toolchain file gives it
+# away the same way.
+if(NOT SWITCH2 AND CMAKE_TOOLCHAIN_FILE MATCHES "Switch2.cmake$")
+	set(SWITCH2 TRUE)
+endif()
+
 if (ENABLE_VCPKG)
 	# check if vcpkg is shallow and unshallow it if necessary
 	execute_process(
@@ -67,7 +73,7 @@ if (ENABLE_VCPKG)
 		unset(CMAKE_TOOLCHAIN_FILE CACHE)
 	endif()
 
-	if(WEBOS)
+	if(WEBOS OR SWITCH2)
 		# The Linux overlays take libpng, cairo and gtk3 from the system, which
 		# for a cross build would mean the host's x86_64 copies. Only the dbus
 		# one is worth carrying over - nothing links D-Bus, SDL dlopen()s it -
@@ -107,7 +113,7 @@ if (ENABLE_VCPKG)
 	# webOS is left out for a different reason than the Apple ones: the port
 	# builds there, but its Linux backend wants libudev, which the buildroot
 	# does not carry - and a webOS app has no raw USB access to use it with.
-	if (NOT CMAKE_SYSTEM_NAME STREQUAL "iOS" AND NOT CMAKE_SYSTEM_NAME STREQUAL "tvOS" AND NOT WEBOS)
+	if (NOT CMAKE_SYSTEM_NAME STREQUAL "iOS" AND NOT CMAKE_SYSTEM_NAME STREQUAL "tvOS" AND NOT WEBOS AND NOT SWITCH2)
 		list(APPEND VCPKG_MANIFEST_FEATURES "usb")
 	endif()
 	set(CMAKE_TOOLCHAIN_FILE "${CMAKE_CURRENT_SOURCE_DIR}/dependencies/vcpkg/scripts/buildsystems/vcpkg.cmake"
