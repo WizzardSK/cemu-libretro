@@ -36,6 +36,9 @@ jobs:
             source $DEVKITPRO/switch2vars.sh
             unset CPPFLAGS LIBS
             export VCPKG_DEFAULT_BINARY_CACHE=/src/vcache VCPKG_MAX_CONCURRENCY=$(nproc)
+            # the manifest baseline is a commit the shallow submodule lacks (the
+            # top-level CMakeLists unshallows it the same way)
+            [ "$(git -C dependencies/vcpkg rev-parse --is-shallow-repository)" = true ] && git -C dependencies/vcpkg fetch -q --unshallow
             dependencies/vcpkg/bootstrap-vcpkg.sh -disableMetrics > deps.log 2>&1
             dependencies/vcpkg/vcpkg install --x-manifest-root=. --x-install-root=vcpkg_installed \
               --triplet=arm64-libounce --host-triplet=x64-linux \
