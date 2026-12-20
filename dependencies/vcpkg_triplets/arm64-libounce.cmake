@@ -43,7 +43,10 @@ endif()
 # OpenSSL without what libounce lacks: sockets (no netdb.h), secure memory
 # (mmap, mlock), the async jobs (ucontext) and the AF_ALG engine (syslog.h: shim). Cemu uses
 # its ciphers and digests, and curl's TLS goes through it.
-set(CEMU_OPENSSL_EXTRA_OPTIONS no-sock no-dgram no-quic no-secure-memory no-async no-afalgeng no-ui-console)
+# no-asm: the assembly needs armcap.c, which finds the CPU's crypto extensions
+# by running each instruction under a SIGILL handler (sigsetjmp), and
+# libounce has neither the handler nor getauxval to ask instead.
+set(CEMU_OPENSSL_EXTRA_OPTIONS no-sock no-dgram no-quic no-secure-memory no-async no-afalgeng no-ui-console no-asm)
 
 # (through libounce-toolchain.cmake: see there)
 if(LIBOUNCE_EXTRA)
