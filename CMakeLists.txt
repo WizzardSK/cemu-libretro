@@ -73,7 +73,11 @@ if (ENABLE_VCPKG)
 		unset(CMAKE_TOOLCHAIN_FILE CACHE)
 	endif()
 
-	if(WEBOS OR SWITCH2)
+	if(SWITCH2)
+		# As webOS (dbus), plus a curl with no network: libounce has no sockets
+		set(VCPKG_OVERLAY_PORTS "${CMAKE_CURRENT_LIST_DIR}/dependencies/vcpkg_overlay_ports_libounce;${CMAKE_CURRENT_LIST_DIR}/dependencies/vcpkg_overlay_ports")
+		set(VCPKG_OVERLAY_TRIPLETS "${CMAKE_CURRENT_LIST_DIR}/dependencies/vcpkg_triplets")
+	elseif(WEBOS)
 		# The Linux overlays take libpng, cairo and gtk3 from the system, which
 		# for a cross build would mean the host's x86_64 copies. Only the dbus
 		# one is worth carrying over - nothing links D-Bus, SDL dlopen()s it -
