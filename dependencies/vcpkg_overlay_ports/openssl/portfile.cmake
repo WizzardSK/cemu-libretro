@@ -75,6 +75,12 @@ if(OPENSSL_NO_AUTOLOAD_CONFIG)
     vcpkg_list(APPEND CONFIGURE_OPTIONS no-autoload-config)
 endif()
 
+# cemu-libretro: options a triplet adds for a platform without parts of
+# POSIX (arm64-libounce, Switch 2: no sockets, no mmap, no ucontext).
+if(CEMU_OPENSSL_EXTRA_OPTIONS)
+    vcpkg_list(APPEND CONFIGURE_OPTIONS ${CEMU_OPENSSL_EXTRA_OPTIONS})
+endif()
+
 if(VCPKG_TARGET_IS_WINDOWS AND NOT VCPKG_TARGET_IS_MINGW)
     include("${CMAKE_CURRENT_LIST_DIR}/windows/portfile.cmake")
     include("${CMAKE_CURRENT_LIST_DIR}/install-pc-files.cmake")

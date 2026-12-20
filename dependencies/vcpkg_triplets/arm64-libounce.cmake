@@ -40,6 +40,11 @@ if(PORT MATCHES "^boost-")
 	string(APPEND LIBOUNCE_EXTRA " -D__unix=1 -DBOOST_HAS_PTHREADS")
 endif()
 
+# OpenSSL without what libounce lacks: sockets (no netdb.h), secure memory
+# (mmap, mlock), the async jobs (ucontext) and the AF_ALG engine. Cemu uses
+# its ciphers and digests, and curl's TLS goes through it.
+set(CEMU_OPENSSL_EXTRA_OPTIONS no-sock no-dgram no-quic no-secure-memory no-async no-afalgeng no-ui-console)
+
 # (through libounce-toolchain.cmake: see there)
 if(LIBOUNCE_EXTRA)
 	list(APPEND VCPKG_CMAKE_CONFIGURE_OPTIONS "-DLIBOUNCE_EXTRA_C_FLAGS=${LIBOUNCE_EXTRA}" "-DLIBOUNCE_EXTRA_CXX_FLAGS=${LIBOUNCE_EXTRA}")
