@@ -365,6 +365,7 @@ void ExceptionHandler_Init()
 		sigaction(SIGTERM, &action, nullptr);
 	}
 
+#ifdef SA_SIGINFO // newlib (Switch 2) has signals without their info: no crash dump there
     action.sa_flags = SA_SIGINFO;
     action.sa_handler = nullptr;
 	action.sa_sigaction = handlerDumpingSignal;
@@ -377,6 +378,7 @@ void ExceptionHandler_Init()
 	sigaction(SIGSEGV, &action, nullptr);
 	sigaction(SIGSYS, &action, nullptr);
 	sigaction(SIGTRAP, &action, nullptr);
+#endif
 }
 
 void ExceptionHandler_Shutdown()

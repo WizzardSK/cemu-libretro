@@ -29,8 +29,14 @@ struct addrinfo {
 #define EAI_NONAME  (-2)
 #define EAI_SERVICE (-8)
 #define HOST_NOT_FOUND 1
+#define NI_MAXHOST 1025
+#define NI_MAXSERV 32
+#define NI_NUMERICHOST 0x01
+#define NI_NUMERICSERV 0x02
 
 static inline int getaddrinfo(const char *n, const char *s, const struct addrinfo *h, struct addrinfo **r) { (void)n; (void)s; (void)h; *r = 0; return EAI_FAIL; }
 static inline void freeaddrinfo(struct addrinfo *a) { (void)a; }
 static inline const char *gai_strerror(int e) { (void)e; return "no network on this platform"; }
 static inline struct hostent *gethostbyname(const char *n) { (void)n; return 0; }
+static inline struct hostent *gethostbyaddr(const void *a, socklen_t l, int t) { (void)a; (void)l; (void)t; return 0; }
+static inline int getnameinfo(const struct sockaddr *a, socklen_t al, char *h, socklen_t hl, char *s, socklen_t sl, int f) { (void)a; (void)al; (void)h; (void)hl; (void)s; (void)sl; (void)f; return EAI_FAIL; }

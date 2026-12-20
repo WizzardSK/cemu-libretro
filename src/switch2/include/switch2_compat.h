@@ -9,7 +9,7 @@
 #include <pthread.h>
 
 #define _strcmpi strcasecmp
-#define _putenv putenv
+#define _putenv(s) putenv((char *)(s))
 
 #ifndef CLOCK_MONOTONIC_RAW
 #define CLOCK_MONOTONIC_RAW CLOCK_MONOTONIC
@@ -21,6 +21,17 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
+
+/* newlib declares it only for some feature-test macros */
+static inline int cemu_switch2_posix_memalign(void **out, size_t align, size_t size)
+{
+	void *p = aligned_alloc(align, (size + align - 1) / align * align);
+	if (!p)
+		return ENOMEM;
+	*out = p;
+	return 0;
+}
+#define posix_memalign cemu_switch2_posix_memalign
 
 /* Horizon threads have no name the core could set */
 static inline int pthread_setname_np(pthread_t thread, const char *name)
