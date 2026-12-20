@@ -41,9 +41,9 @@ if(PORT MATCHES "^boost-")
 endif()
 
 # OpenSSL without what libounce lacks: sockets (no netdb.h), secure memory
-# (mmap, mlock), the async jobs (ucontext), the AF_ALG engine and syslog. Cemu uses
+# (mmap, mlock), the async jobs (ucontext) and the AF_ALG engine (syslog.h: shim). Cemu uses
 # its ciphers and digests, and curl's TLS goes through it.
-set(CEMU_OPENSSL_EXTRA_OPTIONS no-sock no-dgram no-quic no-secure-memory no-async no-afalgeng no-ui-console -DNO_SYSLOG)
+set(CEMU_OPENSSL_EXTRA_OPTIONS no-sock no-dgram no-quic no-secure-memory no-async no-afalgeng no-ui-console)
 
 # (through libounce-toolchain.cmake: see there)
 if(LIBOUNCE_EXTRA)
