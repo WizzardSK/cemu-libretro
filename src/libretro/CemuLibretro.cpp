@@ -4148,6 +4148,9 @@ static void libretro_publish_core_options(retro_environment_t cb, bool withRepla
 
 RETRO_API void retro_set_environment(retro_environment_t cb)
 {
+#ifdef __SWITCH2__
+	cemu_switch2_step("retro_set_environment");
+#endif
 	environ_cb = cb;
 
 	// Set up logging first so everything below can report what it got
@@ -4920,6 +4923,7 @@ RETRO_API void retro_set_input_poll(retro_input_poll_t cb) { input_poll_cb = cb;
 RETRO_API void retro_set_input_state(retro_input_state_t cb) { input_state_cb = cb; }
 
 #ifdef __SWITCH2__
+extern "C" void cemu_switch2_step(const char* what);
 // Probe: how much room a core inside RetroArch finds for the Wii U's memory.
 // The guest needs MEM2 (1 GB) in one piece of the stack region (the only
 // svcMapMemory destination) and 4 GB in one piece of the ASLR region.
@@ -4989,6 +4993,7 @@ RETRO_API void retro_init()
 	if (s_initialized)
 		return;
 #ifdef __SWITCH2__
+	cemu_switch2_step("retro_init");
 	switch2_log_memory_regions();
 #endif
 

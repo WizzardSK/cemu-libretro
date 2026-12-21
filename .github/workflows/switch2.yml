@@ -84,6 +84,8 @@ jobs:
             $T-readelf -dW $E | head -30
             $T-readelf -lW $E | grep -E "TLS|LOAD" | head -8
             echo "TLS relocations: $($T-readelf -rW $E | grep -cE "TLS")"
+            echo "relocation types:"; $T-readelf -rW $E | awk "/^[0-9a-f]+ /{print \$3}" | sort | uniq -c
+            $T-readelf -SW $E | grep -E "init_array|preinit|fini_array|\.tbss|\.tdata"
             echo "retro_* exported: $($T-nm -D --defined-only $E | grep -c " T retro_")"
             for l in $(find $DEVKITPRO -name "libounce.so*" -o -name "libstdc++.so*"); do $T-nm -D --defined-only $l; done | sed "s/.* //;s/@.*//" | sort -u > have.txt
             echo "MISSING-BEGIN"; $T-nm -D --undefined-only $E | grep " U " | sed "s/.* //;s/@.*//" | sort -u | comm -23 - have.txt | tee missing.txt; echo "MISSING-END"

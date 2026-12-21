@@ -179,7 +179,7 @@ if(ENABLE_LIBRETRO)
 			OUTPUT_NAME "cemu_libretro_libounce"
 			SUFFIX ".elf"
 			NO_SONAME ON)
-		target_sources(cemu_libretro PRIVATE "${CMAKE_SOURCE_DIR}/src/switch2/switch2_posix.cpp")
+		target_sources(cemu_libretro PRIVATE "${CMAKE_SOURCE_DIR}/src/switch2/switch2_posix.cpp" "${CMAKE_SOURCE_DIR}/src/switch2/switch2_steps.cpp")
 		target_link_options(cemu_libretro PRIVATE
 			"-Wl,-soname,cemu_libretro_libounce.nro"
 			"-Wl,-Bsymbolic"
