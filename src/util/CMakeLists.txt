@@ -85,6 +85,8 @@ elseif(SWITCH2)
 	# their stacks from the heap (src/switch2/include/sys/mman.h)
 	target_sources(CemuUtil PRIVATE Fiber/FiberAndroid.cpp)
 	target_sources(CemuUtil PRIVATE MemMapper/MemMapperSwitch2.cpp)
+	# no /proc nor process times to read on Horizon
+	target_sources(CemuUtil PRIVATE SystemInfo/SystemInfoStub.cpp)
 	target_link_libraries(CemuUtil PRIVATE Boost::context)
 elseif(ANDROID)
 	# no ucontext in bionic, so Android switches stacks with Boost.Context
