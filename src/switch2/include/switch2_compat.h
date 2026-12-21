@@ -22,6 +22,9 @@
 extern "C" {
 #endif
 
+/* diagnostics breadcrumbs (src/switch2/switch2_steps.cpp) */
+void cemu_switch2_step(const char *what);
+
 /* newlib declares it only for some feature-test macros */
 static inline int cemu_switch2_posix_memalign(void **out, size_t align, size_t size)
 {
