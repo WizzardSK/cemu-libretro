@@ -327,6 +327,11 @@ if(SWITCH2)
 	# dynamic TLS: a core's thread-local variables need not fit the static
 	# block libounce gives a module (Vita3K's did not, and was refused)
 	add_compile_options(-ftls-model=global-dynamic -mtls-dialect=trad)
+	# Boost.Predef knows no Horizon: a function whose body is only
+	# #if BOOST_OS_... branches then had none and ran off its end (GetTickCount
+	# did, in prudp.cpp's static initializers, and RetroArch crashed loading
+	# the core). Every such function is an error here instead.
+	add_compile_options("$<$<COMPILE_LANGUAGE:CXX>:-Werror=return-type>")
 	add_compile_options("$<$<COMPILE_LANGUAGE:C,CXX>:SHELL:-include ${CMAKE_SOURCE_DIR}/src/switch2/include/switch2_compat.h>")
 endif()
 

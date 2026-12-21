@@ -15,7 +15,8 @@ HighResolutionTimer HighResolutionTimer::now()
 	// iOS and tvOS too: without them the function ended with no return value
 	// there, and PPCTimer calibrated the emulated time base on garbage.
 	return HighResolutionTimer(clock_gettime_nsec_np(CLOCK_MONOTONIC_RAW));
-#elif BOOST_OS_BSD
+#else
+    // BSD, and Horizon (Switch 2), which Boost.Predef does not know
     timespec pc;
     clock_gettime(CLOCK_MONOTONIC, &pc);
     uint64 nsec = (uint64)pc.tv_sec * (uint64)1000000000 + (uint64)pc.tv_nsec;
