@@ -97,13 +97,12 @@ SD card/
 
 **Core Options → Amiibo**:
 
-- **Amiibo Location**, then **Amiibo Folder** (the top folder, or any subfolder at any depth that holds amiibo, shown as its path), then **Amiibo**. Picking one while a game runs taps it on the GamePad.
+- **Amiibo Location**, then **Amiibo Folder** (the top folder, or any subfolder up to 4 folders down that holds amiibo, shown as its path), then **Amiibo**. Picking one while a game runs taps it on the GamePad.
 - RetroArch lists at most 128 values in an option, so a folder with more than 126 amiibo gets **Amiibo Letter**: pick the first letter, and Amiibo lists those. A letter with more than 126 is split into parts. There is no limit on the total.
-- **Quick Menu → Disc Control → Load New Disc** opens RetroArch's file browser: go to any `.bin` and pick it, and it is tapped on the GamePad. The amiibo options are left as they are. Amiibo picked this way stay in Disc Control's list, so **Current Disc Index** switches between them (Eject, pick the index, Insert to tap). `.bin` is a supported extension only for this: loaded as content, it says to pick it through Disc Control instead.
 - A tap is made once the menu is closed and the game has started its amiibo reader (it waits up to 20 seconds for that, so an amiibo can be picked before the game asks). **Amiibo Hold Time** is how long it then stays on the GamePad: 1.5 seconds by default, as in standalone Cemu, from 0.5 (Animal Crossing amiibo Festival wants a quick tap) to 30.
 - **Refresh Amiibo List** reads everything again, for files copied or an SD card put in after the game was loaded.
-- Each game remembers its last amiibo (`system/Cemu/amiibo_last.txt`): when the game starts again it is selected and in Disc Control's list, so **Tap Amiibo** taps it without picking it again.
-- **Remove Amiibo**, or Disc Control's **Eject**, takes the amiibo off the GamePad, for games that wait for the figure to be lifted. **Amiibo Hold Time → Until Removed** leaves it on until then.
+- Each game remembers its last amiibo (`system/Cemu/amiibo_last.txt`): when the game starts again it is selected, so **Tap Amiibo** taps it without picking it again.
+- **Remove Amiibo** takes the amiibo off the GamePad, for games that wait for the figure to be lifted. **Amiibo Hold Time → Until Removed** leaves it on until then.
 - Only `.bin` files of an amiibo's size (532 to 572 bytes) are listed, and Amiibo Folder looks at most 4 folders deep below the location, for at most 3 seconds: pick a location close to the amiibo, not the top of a large SD card.
 - **Owner for amiibo Without One** (on by default): an amiibo that was never given an owner is reported to the game as owned by the account's Mii. Animal Crossing amiibo Festival stops on its welcome screen with the empty owner standalone Cemu reports; off does as standalone does. Nothing is written to the file for it.
 - **Tap Amiibo** taps the selected figure again, for when the game asks a second time. **Tap Amiibo Button** puts that on Select + L, R, L2 or R2 (off by default).

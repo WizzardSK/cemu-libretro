@@ -883,7 +883,7 @@ struct retro_core_option_v2_definition option_defs_us[] = {
 		"cemu_amiibo_hold_time",
 		"Amiibo Hold Time",
 		NULL,
-		"How long a tapped amiibo stays on the GamePad. 1.5 seconds is standalone Cemu's. Some games want a quick tap and wait for the amiibo to be taken off (Animal Crossing amiibo Festival: 0.5 seconds); others need it there longer while they read and save. Until Removed leaves it on until Remove Amiibo, Disc Control's Eject, or the next tap.",
+		"How long a tapped amiibo stays on the GamePad. 1.5 seconds is standalone Cemu's. Some games want a quick tap and wait for the amiibo to be taken off (Animal Crossing amiibo Festival: 0.5 seconds); others need it there longer while they read and save. Until Removed leaves it on until Remove Amiibo or the next tap.",
 		NULL,
 		"amiibo",
 		{
@@ -916,7 +916,7 @@ struct retro_core_option_v2_definition option_defs_us[] = {
 		"cemu_amiibo_remove",
 		"Remove Amiibo",
 		NULL,
-		"Takes the amiibo off the GamePad now, as lifting the figure would, for games that wait for it to be removed. Disc Control's Eject does the same. Goes back off by itself.",
+		"Takes the amiibo off the GamePad now, as lifting the figure would, for games that wait for it to be removed. Goes back off by itself.",
 		NULL,
 		"amiibo",
 		{

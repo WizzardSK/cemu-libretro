@@ -2703,8 +2703,8 @@ static std::string s_amiibo_group;
 // How many levels of the chain (location, folder, letter) have been read back
 // from the frontend; the amiibo itself is declared once all three have.
 static int s_amiibo_levels_read = 0;
-// The amiibo Tap Amiibo and its button tap: the one picked last, in the
-// options or with Disc Control; an absolute path, empty for none.
+// The amiibo Tap Amiibo and its button tap: the one picked last in the
+// options, or the game's remembered one; an absolute path, empty for none.
 static std::string s_amiibo_selected;
 // The one picked in the options, to tell when that choice changes.
 static std::string s_amiibo_option_selected;
@@ -2857,17 +2857,18 @@ static void libretro_collect_amiibo_locations()
 // The disk is read once per game load (and on Refresh Amiibo List), not at
 // every publish: a load publishes the options several times, and searching
 // internal storage and an SD card full of games each time made a game take a
-// minute to start. What was read is kept, and read again only for a location
-// or folder not read yet.
+// minute to start. Each location's folders and each folder's amiibo are read
+// the first time they are needed in a load and kept until the next load or
+// Refresh, so going back to one read before does not read it again.
 static bool s_amiibo_locations_stale = true;
-static std::string s_amiibo_scanned_location;   // whose folders s_amiibo_folders holds
-static std::string s_amiibo_scanned_folder_key; // location + '\n' + folder whose files s_amiibo_folder_files holds
+static std::map<std::string, std::vector<std::string>> s_amiibo_folders_read; // by location
+static std::map<std::string, std::vector<std::string>> s_amiibo_files_read;   // by location + '\n' + folder
 
 static void libretro_invalidate_amiibo_scan()
 {
 	s_amiibo_locations_stale = true;
-	s_amiibo_scanned_location.clear();
-	s_amiibo_scanned_folder_key.clear();
+	s_amiibo_folders_read.clear();
+	s_amiibo_files_read.clear();
 }
 
 // An amiibo dump: a .bin of an NTAG215's size (540 bytes; 532 without the
@@ -2908,8 +2909,6 @@ static void libretro_scan_amiibo()
 	{
 		libretro_collect_amiibo_locations();
 		s_amiibo_locations_stale = false;
-		s_amiibo_scanned_location.clear();
-		s_amiibo_scanned_folder_key.clear();
 	}
 	if (std::none_of(s_amiibo_locations.begin(), s_amiibo_locations.end(),
 		[](const LibretroAmiiboLocation& l) { return l.path == s_amiibo_location; }))
@@ -2924,10 +2923,22 @@ static void libretro_scan_amiibo()
 	const fs::path root = _utf8ToPath(s_amiibo_location);
 	std::error_code ec;
 
-	if (s_amiibo_scanned_location != s_amiibo_location)
+	// Until the frontend has said which location (then which folder) is saved,
+	// the lists below it are not declared, so nothing is read for them: at a
+	// game's first start, the default location would be walked for nothing
+	// before the saved one.
+	if (s_amiibo_levels_read < 1)
 	{
-		s_amiibo_scanned_location = s_amiibo_location;
-		s_amiibo_scanned_folder_key.clear();
+		s_amiibo_folders.assign(1, ".");
+		s_amiibo_folder_files.clear();
+		s_amiibo_groups.push_back({"all", "All", 0, 0});
+		return;
+	}
+
+	if (const auto read = s_amiibo_folders_read.find(s_amiibo_location); read != s_amiibo_folders_read.end())
+		s_amiibo_folders = read->second;
+	else
+	{
 		s_amiibo_folders.assign(1, ".");
 		std::vector<std::string> subfolders;
 		const auto walkStarted = std::chrono::steady_clock::now();
@@ -2980,14 +2991,22 @@ static void libretro_scan_amiibo()
 				break;
 			s_amiibo_folders.push_back(std::move(folder));
 		}
+		s_amiibo_folders_read[s_amiibo_location] = s_amiibo_folders;
 	}
 	if (std::find(s_amiibo_folders.begin(), s_amiibo_folders.end(), s_amiibo_folder) == s_amiibo_folders.end())
 		s_amiibo_folder = ".";
 
-	const std::string folderKey = s_amiibo_location + '\n' + s_amiibo_folder;
-	if (s_amiibo_scanned_folder_key != folderKey)
+	if (s_amiibo_levels_read < 2)
 	{
-		s_amiibo_scanned_folder_key = folderKey;
+		s_amiibo_folder_files.clear();
+		s_amiibo_groups.push_back({"all", "All", 0, 0});
+		return;
+	}
+	const std::string folderKey = s_amiibo_location + '\n' + s_amiibo_folder;
+	if (const auto read = s_amiibo_files_read.find(folderKey); read != s_amiibo_files_read.end())
+		s_amiibo_folder_files = read->second;
+	else
+	{
 		s_amiibo_folder_files.clear();
 		const fs::path folderPath = s_amiibo_folder == "." ? root : root / _utf8ToPath(s_amiibo_folder);
 		ec.clear();
@@ -2999,6 +3018,7 @@ static void libretro_scan_amiibo()
 			s_amiibo_folder_files.push_back(_pathToUtf8(it->path().filename()));
 		}
 		std::sort(s_amiibo_folder_files.begin(), s_amiibo_folder_files.end(), libretro_amiibo_less);
+		s_amiibo_files_read[folderKey] = s_amiibo_folder_files;
 	}
 
 	// One list when they fit; otherwise one per first letter (# for the
@@ -3127,8 +3147,8 @@ static fs::path libretro_amiibo_writable_path(const fs::path& original)
 
 // The amiibo last tapped in each title, kept in system/Cemu/amiibo_last.txt
 // as "<title id> <path>" lines, so the next time the title starts it is the
-// selected amiibo again: Tap Amiibo, its button or Disc Control's Insert
-// tap it without picking it once more.
+// selected amiibo again: Tap Amiibo or its button tap it without picking it
+// once more.
 static fs::path libretro_amiibo_last_file()
 {
 	return ActiveSettings::GetUserDataPath() / "amiibo_last.txt";
@@ -3169,11 +3189,8 @@ static void libretro_remember_amiibo(const std::string& path)
 		libretro_log(RETRO_LOG_WARN, "amiibo: could not write %s\n", _pathToUtf8(libretro_amiibo_last_file()).c_str());
 }
 
-static void libretro_add_amiibo_disc(const std::string& path);
-
 // Once per game load, when the title runs: its remembered amiibo becomes the
-// selected one and a Disc Control entry. Not tapped: the game decides when it
-// wants one.
+// selected one. Not tapped: the game decides when it wants one.
 static bool s_amiibo_last_restored = false;
 
 static void libretro_restore_last_amiibo()
@@ -3193,19 +3210,17 @@ static void libretro_restore_last_amiibo()
 		return;
 	}
 	s_amiibo_selected = it->second;
-	libretro_add_amiibo_disc(it->second);
 	libretro_log(RETRO_LOG_INFO, "amiibo: %s is selected again for this game\n", it->second.c_str());
-	libretro_show_message(RETRO_LOG_INFO, 4000, fmt::format("Amiibo ready: {} (Tap Amiibo or Disc Control to tap it)",
+	libretro_show_message(RETRO_LOG_INFO, 4000, fmt::format("Amiibo ready: {} (Tap Amiibo to tap it)",
 		_pathToUtf8(_utf8ToPath(it->second).stem())));
 }
 
 // Lifts the amiibo off the GamePad; a tap still waiting is dropped too.
-static void libretro_remove_amiibo(bool announce = true)
+static void libretro_remove_amiibo()
 {
 	s_amiibo_tap_pending.clear();
 	const bool wasOn = nnNfp_isInitialized() && nnNfp_removeAmiibo();
-	if (announce)
-		libretro_show_message(RETRO_LOG_INFO, 2000, wasOn ? "Amiibo removed" : "No amiibo on the GamePad");
+	libretro_show_message(RETRO_LOG_INFO, 2000, wasOn ? "Amiibo removed" : "No amiibo on the GamePad");
 }
 
 static void libretro_process_amiibo_tap()
@@ -3349,8 +3364,8 @@ static void libretro_apply_amiibo_options()
 
 	if (const char* v = libretro_get_option_value("cemu_amiibo_hold_time"); v && *v)
 	{
-		// "until_removed": on the reader until Remove Amiibo, Disc Control's
-		// Eject, or the next tap, as a figure left on the GamePad.
+		// "until_removed": on the reader until Remove Amiibo or the next tap,
+		// as a figure left on the GamePad.
 		if (!strcmp(v, "until_removed"))
 			nnNfp_setTouchDuration(0xFFFFFFFFu);
 		else
@@ -3363,126 +3378,6 @@ static void libretro_apply_amiibo_options()
 		libretro_set_option_value("cemu_amiibo_remove", "disabled");
 		libretro_remove_amiibo();
 	}
-}
-
-// ----------------------------------------------------------------------------
-// Picking an amiibo with RetroArch's file browser
-// ----------------------------------------------------------------------------
-// A core cannot open the frontend's file browser from its options, but Disc
-// Control's "Load New Disc" opens it and hands the core the file picked. Each
-// "disc" here is an amiibo: inserting one taps it, and the list of discs is
-// the amiibo picked this way, so Disc Control's index switches between them.
-// The amiibo options are left as they are: the folder is the user's to pick.
-static std::vector<std::string> s_amiibo_discs; // absolute paths; "" is an emptied slot
-static unsigned s_amiibo_disc_index = 0;
-// Closed tray with nothing in it at first: RetroArch's Load New Disc closes
-// the tray again after appending only if it found it closed.
-static bool s_amiibo_disc_ejected = false;
-
-static bool RETRO_CALLCONV libretro_amiibo_disc_set_eject_state(bool ejected)
-{
-	if (ejected == s_amiibo_disc_ejected)
-		return true;
-	s_amiibo_disc_ejected = ejected;
-	// Eject lifts the amiibo off the GamePad; Insert taps the chosen one.
-	if (ejected)
-		libretro_remove_amiibo(false);
-	if (!ejected && s_amiibo_disc_index < s_amiibo_discs.size() && !s_amiibo_discs[s_amiibo_disc_index].empty())
-	{
-		s_amiibo_selected = s_amiibo_discs[s_amiibo_disc_index];
-		libretro_tap_amiibo();
-	}
-	return true;
-}
-
-static bool RETRO_CALLCONV libretro_amiibo_disc_get_eject_state()
-{
-	return s_amiibo_disc_ejected;
-}
-
-static unsigned RETRO_CALLCONV libretro_amiibo_disc_get_image_index()
-{
-	return s_amiibo_disc_index;
-}
-
-static bool RETRO_CALLCONV libretro_amiibo_disc_set_image_index(unsigned index)
-{
-	if (!s_amiibo_disc_ejected || index > s_amiibo_discs.size())
-		return false;
-	s_amiibo_disc_index = index;
-	return true;
-}
-
-static unsigned RETRO_CALLCONV libretro_amiibo_disc_get_num_images()
-{
-	return (unsigned)s_amiibo_discs.size();
-}
-
-static bool RETRO_CALLCONV libretro_amiibo_disc_replace_image_index(unsigned index, const struct retro_game_info* info)
-{
-	if (index >= s_amiibo_discs.size())
-		return false;
-	if (!info || !info->path)
-	{
-		s_amiibo_discs[index].clear();
-		return true;
-	}
-	const fs::path path = _utf8ToPath(info->path);
-	const std::string ext = _pathToUtf8(path.extension());
-	if (!libretro_iequals(ext.c_str(), ".bin"))
-	{
-		libretro_show_message(RETRO_LOG_WARN, 5000, "Only amiibo (.bin) can be loaded through Disc Control.");
-		return false;
-	}
-	s_amiibo_discs[index] = info->path;
-	return true;
-}
-
-// A remembered amiibo as a Disc Control entry, once.
-static void libretro_add_amiibo_disc(const std::string& path)
-{
-	if (std::find(s_amiibo_discs.begin(), s_amiibo_discs.end(), path) != s_amiibo_discs.end())
-		return;
-	s_amiibo_discs.push_back(path);
-}
-
-static bool RETRO_CALLCONV libretro_amiibo_disc_add_image_index()
-{
-	s_amiibo_discs.emplace_back();
-	return true;
-}
-
-static bool RETRO_CALLCONV libretro_amiibo_disc_get_image_path(unsigned index, char* s, size_t len)
-{
-	if (index >= s_amiibo_discs.size() || s_amiibo_discs[index].empty() || !s || !len)
-		return false;
-	snprintf(s, len, "%s", s_amiibo_discs[index].c_str());
-	return true;
-}
-
-static bool RETRO_CALLCONV libretro_amiibo_disc_get_image_label(unsigned index, char* s, size_t len)
-{
-	if (index >= s_amiibo_discs.size() || s_amiibo_discs[index].empty() || !s || !len)
-		return false;
-	snprintf(s, len, "%s", _pathToUtf8(_utf8ToPath(s_amiibo_discs[index]).stem()).c_str());
-	return true;
-}
-
-static void libretro_register_amiibo_disc_control(retro_environment_t cb)
-{
-	static const struct retro_disk_control_ext_callback callbacks = {
-		libretro_amiibo_disc_set_eject_state,
-		libretro_amiibo_disc_get_eject_state,
-		libretro_amiibo_disc_get_image_index,
-		libretro_amiibo_disc_set_image_index,
-		libretro_amiibo_disc_get_num_images,
-		libretro_amiibo_disc_replace_image_index,
-		libretro_amiibo_disc_add_image_index,
-		nullptr, // set_initial_image: nothing to restore, an amiibo is tapped when picked
-		libretro_amiibo_disc_get_image_path,
-		libretro_amiibo_disc_get_image_label,
-	};
-	cb(RETRO_ENVIRONMENT_SET_DISK_CONTROL_EXT_INTERFACE, (void*)&callbacks);
 }
 
 static void libretro_update_screen_layout_visibility()
@@ -4254,10 +4149,6 @@ RETRO_API void retro_set_environment(retro_environment_t cb)
 	struct retro_log_callback logging;
 	if (cb(RETRO_ENVIRONMENT_GET_LOG_INTERFACE, &logging))
 		log_cb = logging.log;
-
-	// Disc Control's Load New Disc is how an amiibo is picked with the
-	// frontend's file browser
-	libretro_register_amiibo_disc_control(cb);
 
 	// A refusal keeps what an earlier call got. RetroArch calls
 	// retro_set_environment again whenever it reads the system info - first
@@ -5143,7 +5034,7 @@ RETRO_API void retro_get_system_info(struct retro_system_info* info)
 	info->need_fullpath = true;
 	// tmd: NUS/WUP dumps are a directory of .app files next to a title.tmd,
 	// and pointing the core at that title.tmd loads the title.
-	info->valid_extensions = "wud|wux|wua|iso|rpx|elf|tmd|bin";
+	info->valid_extensions = "wud|wux|wua|iso|rpx|elf|tmd";
 	info->block_extract = false;
 }
 
@@ -7102,17 +6993,6 @@ RETRO_API bool retro_load_game(const struct retro_game_info* game)
 {
 	if (!game || !game->path)
 		return false;
-
-	// .bin is among the extensions only so Disc Control's file browser lists
-	// amiibo; one loaded as the game is not a game.
-	{
-		const std::string ext = _pathToUtf8(_utf8ToPath(game->path).extension());
-		if (libretro_iequals(ext.c_str(), ".bin"))
-		{
-			libretro_show_message(RETRO_LOG_ERROR, 8000, "That is an amiibo, not a game: start the game, then pick it in Quick Menu > Disc Control > Load New Disc.");
-			return false;
-		}
-	}
 
 	// Before the renderer, the context and the title: a load that cannot
 	// possibly succeed should fail while the frontend is still in a position to
