@@ -324,6 +324,9 @@ if(SWITCH2)
 	# What newlib and libounce lack (sockets, mmap, dlfcn, execinfo and a few
 	# functions), for every target from here on: src/switch2/include
 	include_directories(BEFORE SYSTEM "${CMAKE_SOURCE_DIR}/src/switch2/include")
+	# dynamic TLS: a core's thread-local variables need not fit the static
+	# block libounce gives a module (Vita3K's did not, and was refused)
+	add_compile_options(-ftls-model=global-dynamic -mtls-dialect=trad)
 	add_compile_options("$<$<COMPILE_LANGUAGE:C,CXX>:SHELL:-include ${CMAKE_SOURCE_DIR}/src/switch2/include/switch2_compat.h>")
 endif()
 

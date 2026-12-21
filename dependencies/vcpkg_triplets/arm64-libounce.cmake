@@ -23,7 +23,8 @@ set(VCPKG_C_FLAGS "-fPIC")
 set(VCPKG_CXX_FLAGS "-fPIC")
 # Headers libounce lacks or has incomplete, for every port and the core
 get_filename_component(LIBOUNCE_SHIMS "${CMAKE_CURRENT_LIST_DIR}/../switch2/include" ABSOLUTE)
-set(LIBOUNCE_EXTRA "-isystem ${LIBOUNCE_SHIMS}")
+# dynamic TLS, as for the core (CMakeLists.txt)
+set(LIBOUNCE_EXTRA "-isystem ${LIBOUNCE_SHIMS} -ftls-model=global-dynamic -mtls-dialect=trad")
 
 # libounce has no mmap. boost-container's bundled dlmalloc includes
 # <sys/mman.h> unless told the system lacks it, and then grows its heap
