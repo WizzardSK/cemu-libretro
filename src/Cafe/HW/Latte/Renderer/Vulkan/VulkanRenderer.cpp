@@ -2053,6 +2053,9 @@ VkSurfaceKHR VulkanRenderer::CreateFramebufferSurface(VkInstance instance, Windo
 	return {};
 #elif BOOST_OS_MACOS
 	return CreateCocoaSurface(instance, windowInfo.surface);
+#else
+	// Switch 2: no window of the core's own, as on Android
+	return VK_NULL_HANDLE;
 #endif
 }
 
