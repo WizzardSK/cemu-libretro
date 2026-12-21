@@ -25,6 +25,23 @@ extern "C" {
 /* diagnostics breadcrumbs (src/switch2/switch2_steps.cpp) */
 void cemu_switch2_step(const char *what);
 
+#ifdef __cplusplus
+}
+/* Diagnostics: RetroArch crashed in one of the core's static initializers.
+ * Every C++ source of the core says when its static initialization starts:
+ * this object comes before every other one of its file. The last name in
+ * sdmc:/retroarch/cemu-steps.txt is the file whose initializers crashed. */
+namespace
+{
+	struct CemuSwitch2FileStep
+	{
+		CemuSwitch2FileStep() { cemu_switch2_step(__BASE_FILE__); }
+	};
+	CemuSwitch2FileStep cemu_switch2_file_step;
+}
+extern "C" {
+#endif
+
 /* newlib declares it only for some feature-test macros */
 static inline int cemu_switch2_posix_memalign(void **out, size_t align, size_t size)
 {
