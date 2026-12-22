@@ -34,8 +34,8 @@ uint64 HighResolutionTimer::m_freq = []() -> uint64 {
 	LARGE_INTEGER freq;
 	QueryPerformanceFrequency(&freq);
 	return (uint64)(freq.QuadPart);
-#elif BOOST_OS_MACOS || BOOST_OS_IOS
-	return 1000000000;
+#elif BOOST_OS_MACOS || BOOST_OS_IOS || defined(__SWITCH2__)
+	return 1000000000;	// now() counts nanoseconds
 #elif BOOST_OS_BSD
 	timespec pc;
 	clock_getres(CLOCK_MONOTONIC, &pc);
