@@ -51,12 +51,18 @@ void LibretroGraphicPacks_InstallBundled()
 		return;
 	}
 
+#ifdef __SWITCH2__
+	cemu_switch2_step("packs: emptying the folder");
+#endif
 	std::error_code ec;
 	for (auto& entry : fs::directory_iterator(target, ec))
 		fs::remove_all(entry.path(), ec);
 	fs::create_directories(target, ec);
 
 	const sint64 numEntries = zip_get_num_entries(za, 0);
+#ifdef __SWITCH2__
+	cemu_switch2_step(fmt::format("packs: unpacking {} entries", numEntries).c_str());
+#endif
 	std::vector<uint8> buffer;
 	uint32 written = 0;
 	for (sint64 i = 0; i < numEntries; i++)
@@ -69,6 +75,10 @@ void LibretroGraphicPacks_InstallBundled()
 		const size_t nameLen = std::strlen(sb.name);
 		if (nameLen == 0 || std::strcmp(sb.name, "./") == 0)
 			continue;
+#ifdef __SWITCH2__
+		if (i < 5 || i % 100 == 0)
+			cemu_switch2_step(fmt::format("packs: {} {}", i, sb.name).c_str());
+#endif
 		const fs::path path = target / _utf8ToPath(sb.name);
 		if (sb.name[nameLen - 1] == '/')
 		{

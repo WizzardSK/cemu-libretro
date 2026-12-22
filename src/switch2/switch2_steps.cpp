@@ -3,10 +3,16 @@
 // sdmc:/retroarch/cemu-steps.txt too, closed after every line. A new file for
 // every start of RetroArch.
 #include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <exception>
 #include <mutex>
 
 extern "C" void cemu_switch2_step(const char* what)
 {
+	// one line per key in keys.txt: thousands of writes to the SD card
+	if (strncmp(what, "[KeyCache] Invalid", 18) == 0 || strncmp(what, "[KeyCache] Read line", 20) == 0)
+		return;
 	static std::mutex s_mutex;
 	static bool s_started = false;
 	std::lock_guard lock(s_mutex);
@@ -16,4 +22,47 @@ extern "C" void cemu_switch2_step(const char* what)
 	s_started = true;
 	fprintf(f, "%s\n", what);
 	fclose(f);
+}
+
+// An exception nobody catches ends the process without a word; its text goes
+// to the steps file first.
+static std::terminate_handler s_previous_terminate = nullptr;
+
+static void switch2_terminate()
+{
+	const char* text = "no exception";
+	if (std::exception_ptr current = std::current_exception())
+	{
+		try
+		{
+			std::rethrow_exception(current);
+		}
+		catch (const std::exception& e)
+		{
+			char line[512];
+			snprintf(line, sizeof line, "std::terminate: %s", e.what());
+			cemu_switch2_step(line);
+			abort();
+		}
+		catch (...)
+		{
+			text = "an exception of an unknown type";
+		}
+	}
+	char line[128];
+	snprintf(line, sizeof line, "std::terminate: %s", text);
+	cemu_switch2_step(line);
+	abort();
+}
+
+// The handler points into the core, so it goes back before the core is closed.
+extern "C" void cemu_switch2_watch_terminate(int on)
+{
+	if (on && !s_previous_terminate)
+		s_previous_terminate = std::set_terminate(switch2_terminate);
+	else if (!on && s_previous_terminate)
+	{
+		std::set_terminate(s_previous_terminate);
+		s_previous_terminate = nullptr;
+	}
 }

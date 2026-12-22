@@ -4339,7 +4339,13 @@ static void libretro_load_graphic_packs(bool withReplaced = false)
 
 	const fs::path bundledBase = ActiveSettings::GetUserDataPath("graphicPacks");
 	const fs::path customBase = ActiveSettings::GetUserDataPath("customGraphicPacks");
+#ifdef __SWITCH2__
+	cemu_switch2_step("packs: listing customGraphicPacks");
+#endif
 	const std::vector<fs::path> custom = packFolders(customBase);
+#ifdef __SWITCH2__
+	cemu_switch2_step("packs: listing and loading graphicPacks");
+#endif
 	std::set<std::string> customPaths;
 	for (const fs::path& folder : custom)
 		customPaths.insert(_pathToUtf8(folder.lexically_relative(customBase).lexically_normal()));
@@ -4415,6 +4421,9 @@ static void libretro_collect_pack_options(const std::string& gamePath)
 	const TitleId titleId = TitleIdParser::MakeBaseTitleId(title.GetAppTitleId());
 
 	libretro_load_graphic_packs(true);
+#ifdef __SWITCH2__
+	libretro_log(RETRO_LOG_INFO, "graphic packs: %u loaded\n", (unsigned)GraphicPack2::GetGraphicPacks().size());
+#endif
 
 	auto keep = [](std::string value) -> const char* {
 		s_pack_option_strings.push_back(std::move(value));
@@ -4996,6 +5005,7 @@ RETRO_API void retro_init()
 	if (s_initialized)
 		return;
 #ifdef __SWITCH2__
+	cemu_switch2_watch_terminate(1);
 	cemu_switch2_step("retro_init");
 	switch2_log_memory_regions();
 #endif
@@ -7294,8 +7304,25 @@ RETRO_API bool retro_load_game(const struct retro_game_info* game)
 	// whether "beside the content" is offered at all - and the previous one in
 	// this process will have left its own behind.
 	libretro_collect_wua_destinations(true);
+#ifdef __SWITCH2__
+	// A game runs without its packs too, so an exception from the file system
+	// here is logged and the load goes on.
+	try
+	{
+		cemu_switch2_step("load: installing the bundled graphic packs");
+		LibretroGraphicPacks_InstallBundled();
+		cemu_switch2_step("load: collecting the packs' options");
+		libretro_collect_pack_options(s_game_path);
+	}
+	catch (const std::exception& e)
+	{
+		libretro_log(RETRO_LOG_ERROR, "graphic packs: %s\n", e.what());
+	}
+	cemu_switch2_step("load: publishing the options");
+#else
 	LibretroGraphicPacks_InstallBundled();
 	libretro_collect_pack_options(s_game_path);
+#endif
 	if (environ_cb)
 	{
 		const bool hasReplacements = std::any_of(s_pack_options.begin(), s_pack_options.end(),
@@ -7310,6 +7337,9 @@ RETRO_API bool retro_load_game(const struct retro_game_info* game)
 	libretro_update_convert_visibility();
 	libretro_update_pack_visibility();
 
+#ifdef __SWITCH2__
+	cemu_switch2_step("load: done, waiting for the Vulkan context");
+#endif
 	// Vulkan: context_reset is called by RetroArch after RETRO_HW_CONTEXT_VULKAN is set up
 
 	return true;
@@ -7659,6 +7689,9 @@ RETRO_API void retro_deinit()
 	if (!s_emu_initialized && !s_gpu_context_created)
 		memory_release();
 	ExceptionHandler_Shutdown();
+#ifdef __SWITCH2__
+	cemu_switch2_watch_terminate(0);
+#endif
 
 	s_initialized = false;
 }
