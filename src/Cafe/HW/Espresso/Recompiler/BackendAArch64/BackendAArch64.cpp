@@ -17,6 +17,10 @@
 #include "HW/Espresso/Interpreter/PPCInterpreterHelper.h"
 #include "HW/Espresso/PPCState.h"
 
+#ifdef __SWITCH2__
+#include "switch2/Switch2Jit.h"
+#endif
+
 using namespace Xbyak_aarch64;
 
 constexpr uint32 TEMP_GPR_1_ID = 25;
@@ -1679,6 +1683,12 @@ bool PPCRecompiler_generateAArch64Code(struct PPCRecFunction_t* PPCRecFunction, 
 	aarch64GenContext.readyRE();
 
 	// set code
+#ifdef __SWITCH2__
+	// the assembler's buffer cannot run; it is freed with the context
+	PPCRecFunction->x86Code = Switch2Jit::Publish(aarch64GenContext.getCode<void*>(), codeSize);
+	PPCRecFunction->x86Size = codeSize;
+	return PPCRecFunction->x86Code != nullptr;
+#endif
 	PPCRecFunction->x86Code = aarch64GenContext.getCode<void*>();
 	PPCRecFunction->x86Size = aarch64GenContext.getMaxSize();
 	// set free disabled to skip freeing the code from the CodeGenerator destructor
@@ -1769,4 +1779,14 @@ void PPCRecompilerAArch64Gen_generateRecompilerInterfaceFunctions()
 	leaveRecompilerCode_visited_ctx.leaveRecompilerCode();
 	leaveRecompilerCode_visited_ctx.readyRE();
 	PPCRecompiler_leaveRecompilerCode_visited = leaveRecompilerCode_visited_ctx.getCode<decltype(PPCRecompiler_leaveRecompilerCode_visited)>();
+
+#ifdef __SWITCH2__
+	const auto publish = [](auto& function, AArch64GenContext_t& ctx) {
+		function = reinterpret_cast<std::remove_reference_t<decltype(function)>>(Switch2Jit::Publish(ctx.getCode<void*>(), ctx.getSize()));
+	};
+	publish(PPCRecompiler_enterRecompilerCode, enterRecompilerCode_ctx);
+	publish(PPCRecompiler_leaveRecompilerCode_unvisited, leaveRecompilerCode_unvisited_ctx);
+	publish(PPCRecompiler_leaveRecompilerCode_visited, leaveRecompilerCode_visited_ctx);
+	Switch2Jit::KeepPublished();
+#endif
 }

@@ -410,6 +410,9 @@ static void libretro_log(enum retro_log_level level, const char* fmt, ...)
 	vsnprintf(text, sizeof text, fmt, args);
 	va_end(args);
 
+#ifdef __SWITCH2__
+	cemu_switch2_step(text);
+#endif
 	log_cb(level, "Cemu: %s", text);
 }
 

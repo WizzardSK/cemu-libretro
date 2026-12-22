@@ -2,6 +2,9 @@
 #include "Cafe/HW/Espresso/Interpreter/PPCInterpreterInternal.h"
 #include "PPCFunctionBoundaryTracker.h"
 #include "PPCRecompiler.h"
+#ifdef __SWITCH2__
+#include "switch2/Switch2Jit.h"
+#endif
 #include "PPCRecompilerIml.h"
 #include "util/containers/RangeStore.h"
 #include "Cafe/OS/libs/coreinit/coreinit_CodeGen.h"
@@ -716,6 +719,13 @@ void PPCRecompiler_init()
 		cemuLog_log(LogType::Force, "Recompiler disabled. CEMU_LIBRETRO_FORCE_INTERPRETER is set");
 		return;
 	}
+#ifdef __SWITCH2__
+	if (!Switch2Jit::Init())
+	{
+		cemuLog_log(LogType::Force, "Recompiler disabled. The system gives no executable memory");
+		return;
+	}
+#endif
 	if (ppcRecompilerInstanceData)
 	{
 		MemMapper::FreeReservation(ppcRecompilerInstanceData, sizeof(PPCRecompilerInstanceData_t));
@@ -790,6 +800,8 @@ void PPCRecompiler_Shutdown()
 	ppcRecompilerInstanceData = nullptr;
 #ifdef ARCH_X86_64
 	PPCRecompilerX86_freeExecutableMemory();
+#elif defined(__SWITCH2__)
+	Switch2Jit::ReleaseCode();
 #endif
 	s_ppcRecompilerState.recompilerEnableCount = 0;
 	s_ppcRecompilerState.initialized = false;
