@@ -212,7 +212,20 @@ FileStream::~FileStream()
 
 FileStream::FileStream(const fs::path& path, bool isOpen, bool isWriteable)
 {
+#ifdef __SWITCH2__
+	// The first files made: which step of it the process dies in
+	static std::atomic<int> s_created{0};
+	const bool steps = !isOpen && s_created++ < 4;
+	const auto step = [steps](const std::string& what) {
+		if (steps)
+			cemu_switch2_step(what.c_str());
+	};
+	step("createFile: looking for " + _pathToUtf8(path));
+#else
+	const auto step = [](const char*) {};
+#endif
 	fs::path CIPath = findPathCI(path);
+	step("createFile: opening it");
 	if (isOpen)
 	{
 		m_fileStream.open(CIPath, isWriteable ? (std::ios_base::in | std::ios_base::out | std::ios_base::binary) : (std::ios_base::in | std::ios_base::binary));
@@ -223,11 +236,13 @@ FileStream::FileStream(const fs::path& path, bool isOpen, bool isWriteable)
 		m_fileStream.open(CIPath, std::ios_base::in | std::ios_base::out | std::ios_base::binary | std::ios_base::trunc);
 		m_isValid = m_fileStream.is_open();
 	}
+	step("createFile: opened, is it a directory");
 	if(m_isValid && fs::is_directory(path))
 	{
 		m_isValid = false;
 		m_fileStream.close();
 	}
+	step("createFile: done");
 }
 
 void FileStream::SyncReadWriteSeek(bool nextOpIsWrite)

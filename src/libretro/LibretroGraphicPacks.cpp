@@ -105,15 +105,25 @@ void LibretroGraphicPacks_InstallBundled()
 		{
 			step("packs: create_directories");
 			fs::create_directories(path.parent_path(), ec);
-			step("packs: createFile2");
+#ifdef __SWITCH2__
+			// FileStream::createFile2 died here (Craig, 22.12.): plain stdio
+			step("packs: fopen");
+			if (FILE* out = fopen(_pathToUtf8(path).c_str(), "wb"))
+			{
+				step("packs: fwrite");
+				if (fwrite(buffer.data(), 1, buffer.size(), out) == buffer.size())
+					written++;
+				step("packs: fclose");
+				fclose(out);
+			}
+#else
 			std::unique_ptr<FileStream> out(FileStream::createFile2(path));
 			if (out)
 			{
-				step("packs: writeData");
 				out->writeData(buffer.data(), buffer.size());
 				written++;
-				step("packs: closing the file");
 			}
+#endif
 		}
 		step("packs: zip_fclose");
 		zip_fclose(zipFile);
@@ -121,8 +131,16 @@ void LibretroGraphicPacks_InstallBundled()
 	zip_discard(za);
 	zip_error_fini(&error);
 
+#ifdef __SWITCH2__
+	if (FILE* file = fopen(_pathToUtf8(versionFile).c_str(), "wb"))
+	{
+		fwrite(version.data(), 1, version.size(), file);
+		fclose(file);
+	}
+#else
 	std::unique_ptr<FileStream> file(FileStream::createFile2(versionFile));
 	if (file)
 		file->writeString(version.c_str());
+#endif
 	cemuLog_log(LogType::Force, "graphic packs: unpacked the {} files compiled into the core into {}", written, _pathToUtf8(target));
 }

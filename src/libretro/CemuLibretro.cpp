@@ -7168,7 +7168,15 @@ RETRO_API bool retro_load_game(const struct retro_game_info* game)
 		// av_info change). Every Vulkan object the renderer owns lives on the
 		// frontend's device, so letting RetroArch throw that away mid-title
 		// leaves the driver calling through freed memory.
+#ifdef __SWITCH2__
+		// Except here: RetroArch keeps the menu's device for the next Vulkan
+		// core, and with cache_context set it takes that for a context this
+		// core already has: create_device and context_reset are never called
+		// and no title starts.
+		s_hw_render.cache_context = false;
+#else
 		s_hw_render.cache_context = true;
+#endif
 		s_hw_render.debug_context = false;
 
 		if (environ_cb(RETRO_ENVIRONMENT_SET_HW_RENDER, &s_hw_render))
@@ -7309,7 +7317,7 @@ RETRO_API bool retro_load_game(const struct retro_game_info* game)
 	// here is logged and the load goes on.
 	// The file stays when the process dies in here: the next load then leaves
 	// the packs out, so what comes after them can be tested too.
-	const char* const packsMarker = "sdmc:/retroarch/cemu-packs-running";
+	const char* const packsMarker = "sdmc:/retroarch/cemu-packs-running2";
 	if (FILE* f = fopen(packsMarker, "r"))
 	{
 		fclose(f);
