@@ -1,9 +1,18 @@
 #include "Common/unix/FileStream_unix.h"
 #include <cstdarg>
+#include <cerrno>
+#include <cstring>
 
 fs::path findPathCI(const fs::path& path)
 {
+#ifdef __SWITCH2__
+	// Horizon refuses to look at a file that is open for writing, which the
+	// functions without an error code answer with an exception
+	std::error_code existsErr;
+	if (fs::exists(path, existsErr) || existsErr) return path;
+#else
 	if (fs::exists(path)) return path;
+#endif
 
 	fs::path fName = path.filename();
 	fs::path parentPath = path.parent_path();
@@ -225,6 +234,18 @@ FileStream::FileStream(const fs::path& path, bool isOpen, bool isWriteable)
 	const auto step = [](const char*) {};
 #endif
 	fs::path CIPath = findPathCI(path);
+#ifdef __SWITCH2__
+	// Asked before it is open: Horizon refuses to look at a file that is open
+	// for writing
+	std::error_code dirErr;
+	if (fs::is_directory(CIPath, dirErr))
+	{
+		m_isValid = false;
+		step("createFile: it is a directory");
+		return;
+	}
+	errno = 0;
+#endif
 	step("createFile: opening it");
 	if (isOpen)
 	{
@@ -236,12 +257,17 @@ FileStream::FileStream(const fs::path& path, bool isOpen, bool isWriteable)
 		m_fileStream.open(CIPath, std::ios_base::in | std::ios_base::out | std::ios_base::binary | std::ios_base::trunc);
 		m_isValid = m_fileStream.is_open();
 	}
+#ifdef __SWITCH2__
+	if (!m_isValid)
+		step(std::string("createFile: not opened: ") + strerror(errno));
+#else
 	step("createFile: opened, is it a directory");
 	if(m_isValid && fs::is_directory(path))
 	{
 		m_isValid = false;
 		m_fileStream.close();
 	}
+#endif
 	step("createFile: done");
 }
 
@@ -274,6 +300,10 @@ bool FileStream::WriteFileAtomic(const fs::path& path, std::span<uint8> fileData
 	}
 	fsAlt->Flush();
 	delete fsAlt;
+#ifdef __SWITCH2__
+	// Horizon does not rename over a file that is there
+	fs::remove(path, ec);
+#endif
 	fs::rename(altPath, path, ec);
 	if (ec)
 	{

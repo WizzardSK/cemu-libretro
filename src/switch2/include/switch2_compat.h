@@ -24,6 +24,7 @@ extern "C" {
 
 /* the core's log, line by line, for crashes (src/switch2/switch2_steps.cpp) */
 void cemu_switch2_step(const char *what);
+void cemu_switch2_test_exceptions(void);
 /* writes the text of an uncaught exception there */
 void cemu_switch2_watch_terminate(int on);
 

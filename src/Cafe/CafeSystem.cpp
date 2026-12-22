@@ -704,6 +704,9 @@ namespace CafeSystem
 		// init hardware register interfaces
 		cemuLog_log(LogType::Force, "Init: HW_SI");
 		HW_SI::Initialize();
+		#ifdef __SWITCH2__
+		cemu_switch2_test_exceptions();
+		#endif
 		cemuLog_log(LogType::Force, "Init: done");
 	}
 

@@ -4,9 +4,12 @@
 // every start of RetroArch; the one before it is kept as cemu-steps-prev.txt.
 #include <cstdio>
 #include <cstdlib>
+#include <cxxabi.h>
 #include <cstring>
 #include <exception>
 #include <mutex>
+#include <stdexcept>
+#include <typeinfo>
 
 extern "C" void cemu_switch2_step(const char* what)
 {
@@ -35,6 +38,21 @@ static std::terminate_handler s_previous_terminate = nullptr;
 
 static void switch2_terminate()
 {
+	// The type first: getting at the text throws the exception again, and if
+	// exceptions find no way up the stack here that ends in this function too
+	static bool s_again = false;
+	if (s_again)
+	{
+		cemu_switch2_step("std::terminate: a throw inside a try block was not caught");
+		abort();
+	}
+	s_again = true;
+	if (const std::type_info* type = abi::__cxa_current_exception_type())
+	{
+		char line[256];
+		snprintf(line, sizeof line, "std::terminate: %s", type->name());
+		cemu_switch2_step(line);
+	}
 	const char* text = "no exception";
 	if (std::exception_ptr current = std::current_exception())
 	{
@@ -69,5 +87,19 @@ extern "C" void cemu_switch2_watch_terminate(int on)
 	{
 		std::set_terminate(s_previous_terminate);
 		s_previous_terminate = nullptr;
+	}
+}
+
+// Whether a throw reaches its catch in the core at all
+extern "C" void cemu_switch2_test_exceptions(void)
+{
+	cemu_switch2_step("exceptions: throwing one");
+	try
+	{
+		throw std::runtime_error("a test");
+	}
+	catch (const std::exception&)
+	{
+		cemu_switch2_step("exceptions: caught, they work");
 	}
 }
