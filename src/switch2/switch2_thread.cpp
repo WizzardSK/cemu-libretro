@@ -4,6 +4,7 @@
 #include <switch.h>
 
 #include <atomic>
+#include <cerrno>
 #include <memory>
 #include <pthread.h>
 #include <system_error>
@@ -47,4 +48,17 @@ void std::thread::_M_start_thread(std::thread::_State_ptr state, void (*)())
 	if (err)
 		std::__throw_system_error(err);
 	state.release();
+}
+
+// Horizon's pthreads have no detach (pthread_detach fails), so libstdc++'s
+// throws, and the std::thread, still joinable, ends the process as the
+// exception passes it. The thread runs on all the same: it is only let go of
+// here. Its handle and stack stay until RetroArch ends, which is all right for
+// the few that Cemu detaches.
+void std::thread::detach()
+{
+	if (!joinable())
+		std::__throw_system_error(EINVAL);
+	pthread_detach(_M_id._M_thread);
+	_M_id = id();
 }
