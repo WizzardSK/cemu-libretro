@@ -74,6 +74,40 @@ Port 1 is the Wii U GamePad by default; ports 2-4 start with nothing plugged in.
 - **Screens:** **Controller → Number of Screen Layouts** and **Layout 1-5** choose which layouts to cycle through (Default Screen, GamePad Screen, Side by Side, Top Bottom, Picture in Picture). **Next Screen Layout** picks the button combination that switches between them.
 - **Portals:** Skylanders, Disney Infinity and LEGO Dimensions portals are emulated: the option for each (Emulate Skylanders Portal of Power, Emulate Infinity Base, Emulate Dimensions Toy Pad) is at the bottom of the core options, shown only while one of its games is loaded.
 
+## Amiibo
+
+Amiibo are `.bin` NTAG215 dumps (540 bytes; 532-byte dumps work too). The amiibo keys are built in, so no `key_retail.bin` is needed.
+
+**Where the core looks** (each one found becomes a choice in **Amiibo Location**):
+
+- the folder picked in RetroArch's **Settings → Directory → File Browser** (browse to it, then **<Use this directory>**). This is listed first, so it is the default. To keep it from changing where Load Content starts for other cores, save it as a core override (**Quick Menu → Overrides → Save Core Overrides**) while the game is running.
+- `system/Cemu/amiibo/` (created on first run)
+- a folder named `amiibo` or `amiibos` (any capitalisation) at the top of internal storage or of an SD card, or one folder down, such as `ROMs/amiibo` (Android: `/storage/emulated/0` and every volume under `/storage`; elsewhere: the home folder)
+- an `amiibo` folder next to the loaded game, or next to the game's folder
+- every folder listed in `system/Cemu/amiibo_paths.txt`, one full path per line (lines starting with `#` are skipped)
+
+```
+SD card/
+└── amiibo/
+    ├── Mario.bin
+    └── Zelda/              (subfolders are fine)
+        ├── Link.bin
+        └── Wolf Link.bin
+```
+
+**Core Options → Amiibo**:
+
+- **Amiibo Location**, then **Amiibo Folder** (the top folder, or any subfolder up to 4 folders down that holds amiibo, shown as its path), then **Amiibo**. Picking one while a game runs taps it on the GamePad.
+- RetroArch lists at most 128 values in an option, so a folder with more than 126 amiibo gets **Amiibo Letter**: pick the first letter, and Amiibo lists those. A letter with more than 126 is split into parts. There is no limit on the total.
+- A tap is made once the menu is closed and the game has started its amiibo reader (it waits up to 20 seconds for that, so an amiibo can be picked before the game asks). **Amiibo Hold Time** is how long it then stays on the GamePad: 1.5 seconds by default, as in standalone Cemu, from 0.5 (Animal Crossing amiibo Festival wants a quick tap) to 30.
+- **Refresh Amiibo List** reads everything again, for files copied or an SD card put in after the game was loaded.
+- Each game remembers its last amiibo (`system/Cemu/amiibo_last.txt`): when the game starts again it is selected, so **Tap Amiibo** taps it without picking it again.
+- **Remove Amiibo** takes the amiibo off the GamePad, for games that wait for the figure to be lifted. **Amiibo Hold Time → Until Removed** leaves it on until then.
+- Only `.bin` files of an amiibo's size (532 to 572 bytes) are listed, and Amiibo Folder looks at most 4 folders deep below the location, for at most 3 seconds: pick a location close to the amiibo, not the top of a large SD card.
+- **Owner for amiibo Without One** (on by default): an amiibo that was never given an owner is reported to the game as owned by the account's Mii. Animal Crossing amiibo Festival stops on its welcome screen with the empty owner standalone Cemu reports; off does as standalone does. Nothing is written to the file for it.
+- **Tap Amiibo** taps the selected figure again, for when the game asks a second time. **Tap Amiibo Button** puts that on Select + L, R, L2 or R2 (off by default).
+- The game writes its data back into the `.bin`, as it would to a real figure, so keep a copy of dumps you care about. When the file cannot be written (Android does not let RetroArch write to an SD card), the amiibo is used from a copy in `system/Cemu/amiibo_saves/`, made the first time and used from then on, and the game saves there.
+
 ## Status (2026-10-23)
 
 Games boot and run on Vulkan and on OpenGL, with sound, controllers, both screens and graphic packs. The core is synced with upstream Cemu (see below), and its options are translated through libretro's Crowdin.
