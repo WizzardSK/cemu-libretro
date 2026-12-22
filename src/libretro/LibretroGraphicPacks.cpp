@@ -87,20 +87,35 @@ void LibretroGraphicPacks_InstallBundled()
 		}
 		if (sb.size == 0)
 			continue; // directories without the trailing slash, and empty files
+#ifdef __SWITCH2__
+		const auto step = [i](const char* what) {
+			if (i < 5)
+				cemu_switch2_step(what);
+		};
+		step("packs: zip_fopen_index");
+#else
+		const auto step = [](const char*) {};
+#endif
 		zip_file_t* zipFile = zip_fopen_index(za, i, 0);
 		if (!zipFile)
 			continue;
 		buffer.resize(sb.size);
+		step("packs: zip_fread");
 		if (zip_fread(zipFile, buffer.data(), sb.size) == (zip_int64_t)sb.size)
 		{
+			step("packs: create_directories");
 			fs::create_directories(path.parent_path(), ec);
+			step("packs: createFile2");
 			std::unique_ptr<FileStream> out(FileStream::createFile2(path));
 			if (out)
 			{
+				step("packs: writeData");
 				out->writeData(buffer.data(), buffer.size());
 				written++;
+				step("packs: closing the file");
 			}
 		}
+		step("packs: zip_fclose");
 		zip_fclose(zipFile);
 	}
 	zip_discard(za);

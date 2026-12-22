@@ -7307,15 +7307,28 @@ RETRO_API bool retro_load_game(const struct retro_game_info* game)
 #ifdef __SWITCH2__
 	// A game runs without its packs too, so an exception from the file system
 	// here is logged and the load goes on.
+	// The file stays when the process dies in here: the next load then leaves
+	// the packs out, so what comes after them can be tested too.
+	const char* const packsMarker = "sdmc:/retroarch/cemu-packs-running";
+	if (FILE* f = fopen(packsMarker, "r"))
+	{
+		fclose(f);
+		libretro_log(RETRO_LOG_WARN, "graphic packs: left out, the last load died in them (delete %s to try again)\n", packsMarker);
+	}
+	else
 	try
 	{
+		if (FILE* marker = fopen(packsMarker, "w"))
+			fclose(marker);
 		cemu_switch2_step("load: installing the bundled graphic packs");
 		LibretroGraphicPacks_InstallBundled();
 		cemu_switch2_step("load: collecting the packs' options");
 		libretro_collect_pack_options(s_game_path);
+		remove(packsMarker);
 	}
 	catch (const std::exception& e)
 	{
+		remove(packsMarker);
 		libretro_log(RETRO_LOG_ERROR, "graphic packs: %s\n", e.what());
 	}
 	cemu_switch2_step("load: publishing the options");
