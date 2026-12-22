@@ -87,7 +87,7 @@ jobs:
   macos:
     if: github.event_name != 'workflow_dispatch' || inputs.platforms == 'all' || contains(inputs.platforms, 'macos')
     name: macos-${{ matrix.arch }}
-    runs-on: macos-14
+    runs-on: macos-15
     # First macOS build of the core: src/CMakeLists.txt already keeps the X11/GL
     # link line to `UNIX AND NOT APPLE` and defines VK_USE_PLATFORM_MACOS_MVK,
     # but nothing here has ever been through a compiler. Same treatment as the
