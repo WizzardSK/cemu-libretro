@@ -196,7 +196,9 @@ if(ENABLE_LIBRETRO)
 			# bionic aborts on ("FORTIFY: pthread_mutex_lock called on a
 			# destroyed mutex"). Not elsewhere: on Linux unloading the core
 			# frees its memory (Kodi).
-			target_link_options(cemu_libretro PRIVATE -z nodelete)
+			# LINKER: form: CMake drops a repeated "-z" from the options, which left a
+			# bare "nodelete" on the link line.
+			target_link_options(cemu_libretro PRIVATE "LINKER:-z,nodelete")
 		endif()
 		target_link_options(cemu_libretro PRIVATE "$<$<CONFIG:Release>:-Xlinker;--strip-debug>")
 		# Only export retro_* symbols
