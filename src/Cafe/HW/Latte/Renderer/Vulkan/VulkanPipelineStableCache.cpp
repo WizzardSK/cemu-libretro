@@ -50,7 +50,7 @@ uint32 VulkanPipelineStableCache::BeginLoading(uint64 cacheTitleId)
 	m_numCompilationThreads = std::clamp(cpuCoreCount, 1u, 8u);
 	if (VulkanRenderer::GetInstance()->GetDisableMultithreadedCompilation())
 		m_numCompilationThreads = 1;
-	cemuLog_log(LogType::Force, "Pipeline cache: {} compiler threads", m_numCompilationThreads);
+	cemuLog_log(LogType::Force, "Pipeline cache: {} compiler threads", m_numCompilationThreads.load());
 
 	for (uint32 i = 0; i < m_numCompilationThreads; i++)
 	{
