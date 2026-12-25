@@ -188,6 +188,16 @@ if(ENABLE_LIBRETRO)
 		# Force all CemuResource symbols (imgui needs fontawesome from resource archive)
 		target_link_options(cemu_libretro PRIVATE "LINKER:--whole-archive" $<TARGET_FILE:CemuResource> "LINKER:--no-whole-archive")
 		target_link_options(cemu_libretro PRIVATE -z noexecstack)
+		if(ANDROID)
+			# Never unloaded on Android: RetroArch dlopens the core to read its
+			# info and dlcloses it again before the game is loaded, and the
+			# destructors of the core's static objects then ran in an order
+			# where one locked a mutex another had already destroyed, which
+			# bionic aborts on ("FORTIFY: pthread_mutex_lock called on a
+			# destroyed mutex"). Not elsewhere: on Linux unloading the core
+			# frees its memory (Kodi).
+			target_link_options(cemu_libretro PRIVATE -z nodelete)
+		endif()
 		target_link_options(cemu_libretro PRIVATE "$<$<CONFIG:Release>:-Xlinker;--strip-debug>")
 		# Only export retro_* symbols
 		target_link_options(cemu_libretro PRIVATE "-Wl,--version-script=${CMAKE_CURRENT_SOURCE_DIR}/libretro/link.T")
