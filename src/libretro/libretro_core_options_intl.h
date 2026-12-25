@@ -51,6 +51,8 @@ extern "C" {
 #define CATEGORY_CORE_INFO_0_AR NULL
 #define CATEGORY_LOGGING_LABEL_AR "تسجيل الدخول"
 #define CATEGORY_LOGGING_INFO_0_AR NULL
+#define CATEGORY_AMIIBO_LABEL_AR NULL
+#define CATEGORY_AMIIBO_INFO_0_AR NULL
 #define CATEGORY_GRAPHIC_PACKS_LABEL_AR NULL
 #define CATEGORY_GRAPHIC_PACKS_INFO_0_AR NULL
 #define CATEGORY_CHEATS_LABEL_AR NULL
@@ -189,6 +191,39 @@ extern "C" {
 #define CEMU_LOG_THREAD_TIME_INFO_0_AR NULL
 #define CEMU_DUMP_SHADERS_LABEL_AR NULL
 #define CEMU_DUMP_SHADERS_INFO_0_AR NULL
+#define CEMU_AMIIBO_LOCATION_LABEL_AR NULL
+#define CEMU_AMIIBO_LOCATION_INFO_0_AR NULL
+#define CEMU_AMIIBO_FOLDER_LABEL_AR NULL
+#define CEMU_AMIIBO_FOLDER_INFO_0_AR NULL
+#define CEMU_AMIIBO_GROUP_LABEL_AR NULL
+#define CEMU_AMIIBO_GROUP_INFO_0_AR NULL
+#define CEMU_AMIIBO_FILE_INFO_0_AR NULL
+#define OPTION_VAL_NONE_AR "لاشيء"
+#define CEMU_AMIIBO_REFRESH_LABEL_AR NULL
+#define CEMU_AMIIBO_REFRESH_INFO_0_AR NULL
+#define CEMU_AMIIBO_TAP_LABEL_AR NULL
+#define CEMU_AMIIBO_TAP_INFO_0_AR NULL
+#define CEMU_AMIIBO_HOLD_TIME_LABEL_AR NULL
+#define CEMU_AMIIBO_HOLD_TIME_INFO_0_AR NULL
+#define OPTION_VAL_0_5_AR NULL
+#define OPTION_VAL_1_5_AR NULL
+#define OPTION_VAL_3_AR NULL
+#define OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_AR NULL
+#define OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_AR NULL
+#define OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_AR NULL
+#define OPTION_VAL_UNTIL_REMOVED_AR NULL
+#define CEMU_AMIIBO_OWNER_LABEL_AR NULL
+#define CEMU_AMIIBO_OWNER_INFO_0_AR NULL
+#define OPTION_VAL_ACCOUNT_AR NULL
+#define OPTION_VAL_DISABLED_AR NULL
+#define CEMU_AMIIBO_REMOVE_LABEL_AR NULL
+#define CEMU_AMIIBO_REMOVE_INFO_0_AR NULL
+#define CEMU_AMIIBO_TAP_BUTTON_LABEL_AR NULL
+#define CEMU_AMIIBO_TAP_BUTTON_INFO_0_AR NULL
+#define OPTION_VAL_SELECT_L_AR NULL
+#define OPTION_VAL_SELECT_R_AR NULL
+#define OPTION_VAL_SELECT_L2_AR NULL
+#define OPTION_VAL_SELECT_R2_AR NULL
 #define CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_AR NULL
 #define CEMU_EMULATE_INFINITY_BASE_LABEL_AR NULL
 #define CEMU_EMULATE_DIMENSIONS_TOYPAD_LABEL_AR NULL
@@ -204,6 +239,7 @@ struct retro_core_option_v2_category option_cats_ar[] = {
 	{ "title_manager", CATEGORY_TITLE_MANAGER_LABEL_AR, CATEGORY_TITLE_MANAGER_INFO_0_AR },
 	{ "core", CATEGORY_CORE_LABEL_AR, CATEGORY_CORE_INFO_0_AR },
 	{ "logging", CATEGORY_LOGGING_LABEL_AR, CATEGORY_LOGGING_INFO_0_AR },
+	{ "amiibo", CATEGORY_AMIIBO_LABEL_AR, CATEGORY_AMIIBO_INFO_0_AR },
 	{ "graphic_packs", CATEGORY_GRAPHIC_PACKS_LABEL_AR, CATEGORY_GRAPHIC_PACKS_INFO_0_AR },
 	{ "cheats", CATEGORY_CHEATS_LABEL_AR, CATEGORY_CHEATS_INFO_0_AR },
 	{ NULL, NULL, NULL },
@@ -939,6 +975,151 @@ struct retro_core_option_v2_definition option_defs_ar[] = {
 		"disabled"
 	},
 	{
+		"cemu_amiibo_location",
+		CEMU_AMIIBO_LOCATION_LABEL_AR,
+		NULL,
+		CEMU_AMIIBO_LOCATION_INFO_0_AR,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the locations found.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_folder",
+		CEMU_AMIIBO_FOLDER_LABEL_AR,
+		NULL,
+		CEMU_AMIIBO_FOLDER_INFO_0_AR,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the folders found.
+			{ NULL, NULL },
+		},
+		"."
+	},
+	{
+		"cemu_amiibo_group",
+		CEMU_AMIIBO_GROUP_LABEL_AR,
+		NULL,
+		CEMU_AMIIBO_GROUP_INFO_0_AR,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the letters the folder's amiibo start with.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_file",
+		CATEGORY_AMIIBO_LABEL_AR,
+		NULL,
+		CEMU_AMIIBO_FILE_INFO_0_AR,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the .bin files in Amiibo Folder.
+			{ "none", OPTION_VAL_NONE_AR },
+			{ NULL, NULL },
+		},
+		"none"
+	},
+	{
+		"cemu_amiibo_refresh",
+		CEMU_AMIIBO_REFRESH_LABEL_AR,
+		NULL,
+		CEMU_AMIIBO_REFRESH_INFO_0_AR,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap",
+		CEMU_AMIIBO_TAP_LABEL_AR,
+		NULL,
+		CEMU_AMIIBO_TAP_INFO_0_AR,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_hold_time",
+		CEMU_AMIIBO_HOLD_TIME_LABEL_AR,
+		NULL,
+		CEMU_AMIIBO_HOLD_TIME_INFO_0_AR,
+		NULL,
+		"amiibo",
+		{
+			{ "0.5", OPTION_VAL_0_5_AR },
+			{ "1.5", OPTION_VAL_1_5_AR },
+			{ "3", OPTION_VAL_3_AR },
+			{ "5", OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_AR },
+			{ "10", OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_AR },
+			{ "30", OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_AR },
+			{ "until_removed", OPTION_VAL_UNTIL_REMOVED_AR },
+			{ NULL, NULL },
+		},
+		"1.5"
+	},
+	{
+		"cemu_amiibo_owner",
+		CEMU_AMIIBO_OWNER_LABEL_AR,
+		NULL,
+		CEMU_AMIIBO_OWNER_INFO_0_AR,
+		NULL,
+		"amiibo",
+		{
+			{ "account", OPTION_VAL_ACCOUNT_AR },
+			{ "disabled", OPTION_VAL_DISABLED_AR },
+			{ NULL, NULL },
+		},
+		"account"
+	},
+	{
+		"cemu_amiibo_remove",
+		CEMU_AMIIBO_REMOVE_LABEL_AR,
+		NULL,
+		CEMU_AMIIBO_REMOVE_INFO_0_AR,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap_button",
+		CEMU_AMIIBO_TAP_BUTTON_LABEL_AR,
+		NULL,
+		CEMU_AMIIBO_TAP_BUTTON_INFO_0_AR,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "Select + L", OPTION_VAL_SELECT_L_AR },
+			{ "Select + R", OPTION_VAL_SELECT_R_AR },
+			{ "Select + L2", OPTION_VAL_SELECT_L2_AR },
+			{ "Select + R2", OPTION_VAL_SELECT_R2_AR },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
 		"cemu_emulate_skylander_portal",
 		CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_AR,
 		NULL,
@@ -1001,6 +1182,8 @@ struct retro_core_options_v2 options_ar = {
 #define CATEGORY_CORE_INFO_0_AST NULL
 #define CATEGORY_LOGGING_LABEL_AST "Rexistru"
 #define CATEGORY_LOGGING_INFO_0_AST NULL
+#define CATEGORY_AMIIBO_LABEL_AST NULL
+#define CATEGORY_AMIIBO_INFO_0_AST NULL
 #define CATEGORY_GRAPHIC_PACKS_LABEL_AST NULL
 #define CATEGORY_GRAPHIC_PACKS_INFO_0_AST NULL
 #define CATEGORY_CHEATS_LABEL_AST NULL
@@ -1139,6 +1322,39 @@ struct retro_core_options_v2 options_ar = {
 #define CEMU_LOG_THREAD_TIME_INFO_0_AST NULL
 #define CEMU_DUMP_SHADERS_LABEL_AST NULL
 #define CEMU_DUMP_SHADERS_INFO_0_AST NULL
+#define CEMU_AMIIBO_LOCATION_LABEL_AST NULL
+#define CEMU_AMIIBO_LOCATION_INFO_0_AST NULL
+#define CEMU_AMIIBO_FOLDER_LABEL_AST NULL
+#define CEMU_AMIIBO_FOLDER_INFO_0_AST NULL
+#define CEMU_AMIIBO_GROUP_LABEL_AST NULL
+#define CEMU_AMIIBO_GROUP_INFO_0_AST NULL
+#define CEMU_AMIIBO_FILE_INFO_0_AST NULL
+#define OPTION_VAL_NONE_AST NULL
+#define CEMU_AMIIBO_REFRESH_LABEL_AST NULL
+#define CEMU_AMIIBO_REFRESH_INFO_0_AST NULL
+#define CEMU_AMIIBO_TAP_LABEL_AST NULL
+#define CEMU_AMIIBO_TAP_INFO_0_AST NULL
+#define CEMU_AMIIBO_HOLD_TIME_LABEL_AST NULL
+#define CEMU_AMIIBO_HOLD_TIME_INFO_0_AST NULL
+#define OPTION_VAL_0_5_AST NULL
+#define OPTION_VAL_1_5_AST NULL
+#define OPTION_VAL_3_AST NULL
+#define OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_AST NULL
+#define OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_AST NULL
+#define OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_AST NULL
+#define OPTION_VAL_UNTIL_REMOVED_AST NULL
+#define CEMU_AMIIBO_OWNER_LABEL_AST NULL
+#define CEMU_AMIIBO_OWNER_INFO_0_AST NULL
+#define OPTION_VAL_ACCOUNT_AST NULL
+#define OPTION_VAL_DISABLED_AST NULL
+#define CEMU_AMIIBO_REMOVE_LABEL_AST NULL
+#define CEMU_AMIIBO_REMOVE_INFO_0_AST NULL
+#define CEMU_AMIIBO_TAP_BUTTON_LABEL_AST NULL
+#define CEMU_AMIIBO_TAP_BUTTON_INFO_0_AST NULL
+#define OPTION_VAL_SELECT_L_AST NULL
+#define OPTION_VAL_SELECT_R_AST NULL
+#define OPTION_VAL_SELECT_L2_AST NULL
+#define OPTION_VAL_SELECT_R2_AST NULL
 #define CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_AST NULL
 #define CEMU_EMULATE_INFINITY_BASE_LABEL_AST NULL
 #define CEMU_EMULATE_DIMENSIONS_TOYPAD_LABEL_AST NULL
@@ -1154,6 +1370,7 @@ struct retro_core_option_v2_category option_cats_ast[] = {
 	{ "title_manager", CATEGORY_TITLE_MANAGER_LABEL_AST, CATEGORY_TITLE_MANAGER_INFO_0_AST },
 	{ "core", CATEGORY_CORE_LABEL_AST, CATEGORY_CORE_INFO_0_AST },
 	{ "logging", CATEGORY_LOGGING_LABEL_AST, CATEGORY_LOGGING_INFO_0_AST },
+	{ "amiibo", CATEGORY_AMIIBO_LABEL_AST, CATEGORY_AMIIBO_INFO_0_AST },
 	{ "graphic_packs", CATEGORY_GRAPHIC_PACKS_LABEL_AST, CATEGORY_GRAPHIC_PACKS_INFO_0_AST },
 	{ "cheats", CATEGORY_CHEATS_LABEL_AST, CATEGORY_CHEATS_INFO_0_AST },
 	{ NULL, NULL, NULL },
@@ -1889,6 +2106,151 @@ struct retro_core_option_v2_definition option_defs_ast[] = {
 		"disabled"
 	},
 	{
+		"cemu_amiibo_location",
+		CEMU_AMIIBO_LOCATION_LABEL_AST,
+		NULL,
+		CEMU_AMIIBO_LOCATION_INFO_0_AST,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the locations found.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_folder",
+		CEMU_AMIIBO_FOLDER_LABEL_AST,
+		NULL,
+		CEMU_AMIIBO_FOLDER_INFO_0_AST,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the folders found.
+			{ NULL, NULL },
+		},
+		"."
+	},
+	{
+		"cemu_amiibo_group",
+		CEMU_AMIIBO_GROUP_LABEL_AST,
+		NULL,
+		CEMU_AMIIBO_GROUP_INFO_0_AST,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the letters the folder's amiibo start with.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_file",
+		CATEGORY_AMIIBO_LABEL_AST,
+		NULL,
+		CEMU_AMIIBO_FILE_INFO_0_AST,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the .bin files in Amiibo Folder.
+			{ "none", OPTION_VAL_NONE_AST },
+			{ NULL, NULL },
+		},
+		"none"
+	},
+	{
+		"cemu_amiibo_refresh",
+		CEMU_AMIIBO_REFRESH_LABEL_AST,
+		NULL,
+		CEMU_AMIIBO_REFRESH_INFO_0_AST,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap",
+		CEMU_AMIIBO_TAP_LABEL_AST,
+		NULL,
+		CEMU_AMIIBO_TAP_INFO_0_AST,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_hold_time",
+		CEMU_AMIIBO_HOLD_TIME_LABEL_AST,
+		NULL,
+		CEMU_AMIIBO_HOLD_TIME_INFO_0_AST,
+		NULL,
+		"amiibo",
+		{
+			{ "0.5", OPTION_VAL_0_5_AST },
+			{ "1.5", OPTION_VAL_1_5_AST },
+			{ "3", OPTION_VAL_3_AST },
+			{ "5", OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_AST },
+			{ "10", OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_AST },
+			{ "30", OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_AST },
+			{ "until_removed", OPTION_VAL_UNTIL_REMOVED_AST },
+			{ NULL, NULL },
+		},
+		"1.5"
+	},
+	{
+		"cemu_amiibo_owner",
+		CEMU_AMIIBO_OWNER_LABEL_AST,
+		NULL,
+		CEMU_AMIIBO_OWNER_INFO_0_AST,
+		NULL,
+		"amiibo",
+		{
+			{ "account", OPTION_VAL_ACCOUNT_AST },
+			{ "disabled", OPTION_VAL_DISABLED_AST },
+			{ NULL, NULL },
+		},
+		"account"
+	},
+	{
+		"cemu_amiibo_remove",
+		CEMU_AMIIBO_REMOVE_LABEL_AST,
+		NULL,
+		CEMU_AMIIBO_REMOVE_INFO_0_AST,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap_button",
+		CEMU_AMIIBO_TAP_BUTTON_LABEL_AST,
+		NULL,
+		CEMU_AMIIBO_TAP_BUTTON_INFO_0_AST,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "Select + L", OPTION_VAL_SELECT_L_AST },
+			{ "Select + R", OPTION_VAL_SELECT_R_AST },
+			{ "Select + L2", OPTION_VAL_SELECT_L2_AST },
+			{ "Select + R2", OPTION_VAL_SELECT_R2_AST },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
 		"cemu_emulate_skylander_portal",
 		CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_AST,
 		NULL,
@@ -1951,6 +2313,8 @@ struct retro_core_options_v2 options_ast = {
 #define CATEGORY_CORE_INFO_0_BE NULL
 #define CATEGORY_LOGGING_LABEL_BE "Вядзенне журнала"
 #define CATEGORY_LOGGING_INFO_0_BE NULL
+#define CATEGORY_AMIIBO_LABEL_BE NULL
+#define CATEGORY_AMIIBO_INFO_0_BE NULL
 #define CATEGORY_GRAPHIC_PACKS_LABEL_BE NULL
 #define CATEGORY_GRAPHIC_PACKS_INFO_0_BE NULL
 #define CATEGORY_CHEATS_LABEL_BE NULL
@@ -2089,6 +2453,39 @@ struct retro_core_options_v2 options_ast = {
 #define CEMU_LOG_THREAD_TIME_INFO_0_BE NULL
 #define CEMU_DUMP_SHADERS_LABEL_BE NULL
 #define CEMU_DUMP_SHADERS_INFO_0_BE NULL
+#define CEMU_AMIIBO_LOCATION_LABEL_BE NULL
+#define CEMU_AMIIBO_LOCATION_INFO_0_BE NULL
+#define CEMU_AMIIBO_FOLDER_LABEL_BE NULL
+#define CEMU_AMIIBO_FOLDER_INFO_0_BE NULL
+#define CEMU_AMIIBO_GROUP_LABEL_BE NULL
+#define CEMU_AMIIBO_GROUP_INFO_0_BE NULL
+#define CEMU_AMIIBO_FILE_INFO_0_BE NULL
+#define OPTION_VAL_NONE_BE "Няма"
+#define CEMU_AMIIBO_REFRESH_LABEL_BE NULL
+#define CEMU_AMIIBO_REFRESH_INFO_0_BE NULL
+#define CEMU_AMIIBO_TAP_LABEL_BE NULL
+#define CEMU_AMIIBO_TAP_INFO_0_BE NULL
+#define CEMU_AMIIBO_HOLD_TIME_LABEL_BE NULL
+#define CEMU_AMIIBO_HOLD_TIME_INFO_0_BE NULL
+#define OPTION_VAL_0_5_BE NULL
+#define OPTION_VAL_1_5_BE NULL
+#define OPTION_VAL_3_BE NULL
+#define OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_BE NULL
+#define OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_BE NULL
+#define OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_BE NULL
+#define OPTION_VAL_UNTIL_REMOVED_BE NULL
+#define CEMU_AMIIBO_OWNER_LABEL_BE NULL
+#define CEMU_AMIIBO_OWNER_INFO_0_BE NULL
+#define OPTION_VAL_ACCOUNT_BE NULL
+#define OPTION_VAL_DISABLED_BE NULL
+#define CEMU_AMIIBO_REMOVE_LABEL_BE NULL
+#define CEMU_AMIIBO_REMOVE_INFO_0_BE NULL
+#define CEMU_AMIIBO_TAP_BUTTON_LABEL_BE NULL
+#define CEMU_AMIIBO_TAP_BUTTON_INFO_0_BE NULL
+#define OPTION_VAL_SELECT_L_BE NULL
+#define OPTION_VAL_SELECT_R_BE NULL
+#define OPTION_VAL_SELECT_L2_BE NULL
+#define OPTION_VAL_SELECT_R2_BE NULL
 #define CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_BE NULL
 #define CEMU_EMULATE_INFINITY_BASE_LABEL_BE NULL
 #define CEMU_EMULATE_DIMENSIONS_TOYPAD_LABEL_BE NULL
@@ -2104,6 +2501,7 @@ struct retro_core_option_v2_category option_cats_be[] = {
 	{ "title_manager", CATEGORY_TITLE_MANAGER_LABEL_BE, CATEGORY_TITLE_MANAGER_INFO_0_BE },
 	{ "core", CATEGORY_CORE_LABEL_BE, CATEGORY_CORE_INFO_0_BE },
 	{ "logging", CATEGORY_LOGGING_LABEL_BE, CATEGORY_LOGGING_INFO_0_BE },
+	{ "amiibo", CATEGORY_AMIIBO_LABEL_BE, CATEGORY_AMIIBO_INFO_0_BE },
 	{ "graphic_packs", CATEGORY_GRAPHIC_PACKS_LABEL_BE, CATEGORY_GRAPHIC_PACKS_INFO_0_BE },
 	{ "cheats", CATEGORY_CHEATS_LABEL_BE, CATEGORY_CHEATS_INFO_0_BE },
 	{ NULL, NULL, NULL },
@@ -2839,6 +3237,151 @@ struct retro_core_option_v2_definition option_defs_be[] = {
 		"disabled"
 	},
 	{
+		"cemu_amiibo_location",
+		CEMU_AMIIBO_LOCATION_LABEL_BE,
+		NULL,
+		CEMU_AMIIBO_LOCATION_INFO_0_BE,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the locations found.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_folder",
+		CEMU_AMIIBO_FOLDER_LABEL_BE,
+		NULL,
+		CEMU_AMIIBO_FOLDER_INFO_0_BE,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the folders found.
+			{ NULL, NULL },
+		},
+		"."
+	},
+	{
+		"cemu_amiibo_group",
+		CEMU_AMIIBO_GROUP_LABEL_BE,
+		NULL,
+		CEMU_AMIIBO_GROUP_INFO_0_BE,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the letters the folder's amiibo start with.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_file",
+		CATEGORY_AMIIBO_LABEL_BE,
+		NULL,
+		CEMU_AMIIBO_FILE_INFO_0_BE,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the .bin files in Amiibo Folder.
+			{ "none", OPTION_VAL_NONE_BE },
+			{ NULL, NULL },
+		},
+		"none"
+	},
+	{
+		"cemu_amiibo_refresh",
+		CEMU_AMIIBO_REFRESH_LABEL_BE,
+		NULL,
+		CEMU_AMIIBO_REFRESH_INFO_0_BE,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap",
+		CEMU_AMIIBO_TAP_LABEL_BE,
+		NULL,
+		CEMU_AMIIBO_TAP_INFO_0_BE,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_hold_time",
+		CEMU_AMIIBO_HOLD_TIME_LABEL_BE,
+		NULL,
+		CEMU_AMIIBO_HOLD_TIME_INFO_0_BE,
+		NULL,
+		"amiibo",
+		{
+			{ "0.5", OPTION_VAL_0_5_BE },
+			{ "1.5", OPTION_VAL_1_5_BE },
+			{ "3", OPTION_VAL_3_BE },
+			{ "5", OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_BE },
+			{ "10", OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_BE },
+			{ "30", OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_BE },
+			{ "until_removed", OPTION_VAL_UNTIL_REMOVED_BE },
+			{ NULL, NULL },
+		},
+		"1.5"
+	},
+	{
+		"cemu_amiibo_owner",
+		CEMU_AMIIBO_OWNER_LABEL_BE,
+		NULL,
+		CEMU_AMIIBO_OWNER_INFO_0_BE,
+		NULL,
+		"amiibo",
+		{
+			{ "account", OPTION_VAL_ACCOUNT_BE },
+			{ "disabled", OPTION_VAL_DISABLED_BE },
+			{ NULL, NULL },
+		},
+		"account"
+	},
+	{
+		"cemu_amiibo_remove",
+		CEMU_AMIIBO_REMOVE_LABEL_BE,
+		NULL,
+		CEMU_AMIIBO_REMOVE_INFO_0_BE,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap_button",
+		CEMU_AMIIBO_TAP_BUTTON_LABEL_BE,
+		NULL,
+		CEMU_AMIIBO_TAP_BUTTON_INFO_0_BE,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "Select + L", OPTION_VAL_SELECT_L_BE },
+			{ "Select + R", OPTION_VAL_SELECT_R_BE },
+			{ "Select + L2", OPTION_VAL_SELECT_L2_BE },
+			{ "Select + R2", OPTION_VAL_SELECT_R2_BE },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
 		"cemu_emulate_skylander_portal",
 		CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_BE,
 		NULL,
@@ -2901,6 +3444,8 @@ struct retro_core_options_v2 options_be = {
 #define CATEGORY_CORE_INFO_0_BG NULL
 #define CATEGORY_LOGGING_LABEL_BG NULL
 #define CATEGORY_LOGGING_INFO_0_BG NULL
+#define CATEGORY_AMIIBO_LABEL_BG NULL
+#define CATEGORY_AMIIBO_INFO_0_BG NULL
 #define CATEGORY_GRAPHIC_PACKS_LABEL_BG NULL
 #define CATEGORY_GRAPHIC_PACKS_INFO_0_BG NULL
 #define CATEGORY_CHEATS_LABEL_BG NULL
@@ -3039,6 +3584,39 @@ struct retro_core_options_v2 options_be = {
 #define CEMU_LOG_THREAD_TIME_INFO_0_BG NULL
 #define CEMU_DUMP_SHADERS_LABEL_BG NULL
 #define CEMU_DUMP_SHADERS_INFO_0_BG NULL
+#define CEMU_AMIIBO_LOCATION_LABEL_BG NULL
+#define CEMU_AMIIBO_LOCATION_INFO_0_BG NULL
+#define CEMU_AMIIBO_FOLDER_LABEL_BG NULL
+#define CEMU_AMIIBO_FOLDER_INFO_0_BG NULL
+#define CEMU_AMIIBO_GROUP_LABEL_BG NULL
+#define CEMU_AMIIBO_GROUP_INFO_0_BG NULL
+#define CEMU_AMIIBO_FILE_INFO_0_BG NULL
+#define OPTION_VAL_NONE_BG NULL
+#define CEMU_AMIIBO_REFRESH_LABEL_BG NULL
+#define CEMU_AMIIBO_REFRESH_INFO_0_BG NULL
+#define CEMU_AMIIBO_TAP_LABEL_BG NULL
+#define CEMU_AMIIBO_TAP_INFO_0_BG NULL
+#define CEMU_AMIIBO_HOLD_TIME_LABEL_BG NULL
+#define CEMU_AMIIBO_HOLD_TIME_INFO_0_BG NULL
+#define OPTION_VAL_0_5_BG NULL
+#define OPTION_VAL_1_5_BG NULL
+#define OPTION_VAL_3_BG NULL
+#define OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_BG NULL
+#define OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_BG NULL
+#define OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_BG NULL
+#define OPTION_VAL_UNTIL_REMOVED_BG NULL
+#define CEMU_AMIIBO_OWNER_LABEL_BG NULL
+#define CEMU_AMIIBO_OWNER_INFO_0_BG NULL
+#define OPTION_VAL_ACCOUNT_BG NULL
+#define OPTION_VAL_DISABLED_BG NULL
+#define CEMU_AMIIBO_REMOVE_LABEL_BG NULL
+#define CEMU_AMIIBO_REMOVE_INFO_0_BG NULL
+#define CEMU_AMIIBO_TAP_BUTTON_LABEL_BG NULL
+#define CEMU_AMIIBO_TAP_BUTTON_INFO_0_BG NULL
+#define OPTION_VAL_SELECT_L_BG NULL
+#define OPTION_VAL_SELECT_R_BG NULL
+#define OPTION_VAL_SELECT_L2_BG NULL
+#define OPTION_VAL_SELECT_R2_BG NULL
 #define CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_BG NULL
 #define CEMU_EMULATE_INFINITY_BASE_LABEL_BG NULL
 #define CEMU_EMULATE_DIMENSIONS_TOYPAD_LABEL_BG NULL
@@ -3054,6 +3632,7 @@ struct retro_core_option_v2_category option_cats_bg[] = {
 	{ "title_manager", CATEGORY_TITLE_MANAGER_LABEL_BG, CATEGORY_TITLE_MANAGER_INFO_0_BG },
 	{ "core", CATEGORY_CORE_LABEL_BG, CATEGORY_CORE_INFO_0_BG },
 	{ "logging", CATEGORY_LOGGING_LABEL_BG, CATEGORY_LOGGING_INFO_0_BG },
+	{ "amiibo", CATEGORY_AMIIBO_LABEL_BG, CATEGORY_AMIIBO_INFO_0_BG },
 	{ "graphic_packs", CATEGORY_GRAPHIC_PACKS_LABEL_BG, CATEGORY_GRAPHIC_PACKS_INFO_0_BG },
 	{ "cheats", CATEGORY_CHEATS_LABEL_BG, CATEGORY_CHEATS_INFO_0_BG },
 	{ NULL, NULL, NULL },
@@ -3789,6 +4368,151 @@ struct retro_core_option_v2_definition option_defs_bg[] = {
 		"disabled"
 	},
 	{
+		"cemu_amiibo_location",
+		CEMU_AMIIBO_LOCATION_LABEL_BG,
+		NULL,
+		CEMU_AMIIBO_LOCATION_INFO_0_BG,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the locations found.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_folder",
+		CEMU_AMIIBO_FOLDER_LABEL_BG,
+		NULL,
+		CEMU_AMIIBO_FOLDER_INFO_0_BG,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the folders found.
+			{ NULL, NULL },
+		},
+		"."
+	},
+	{
+		"cemu_amiibo_group",
+		CEMU_AMIIBO_GROUP_LABEL_BG,
+		NULL,
+		CEMU_AMIIBO_GROUP_INFO_0_BG,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the letters the folder's amiibo start with.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_file",
+		CATEGORY_AMIIBO_LABEL_BG,
+		NULL,
+		CEMU_AMIIBO_FILE_INFO_0_BG,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the .bin files in Amiibo Folder.
+			{ "none", OPTION_VAL_NONE_BG },
+			{ NULL, NULL },
+		},
+		"none"
+	},
+	{
+		"cemu_amiibo_refresh",
+		CEMU_AMIIBO_REFRESH_LABEL_BG,
+		NULL,
+		CEMU_AMIIBO_REFRESH_INFO_0_BG,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap",
+		CEMU_AMIIBO_TAP_LABEL_BG,
+		NULL,
+		CEMU_AMIIBO_TAP_INFO_0_BG,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_hold_time",
+		CEMU_AMIIBO_HOLD_TIME_LABEL_BG,
+		NULL,
+		CEMU_AMIIBO_HOLD_TIME_INFO_0_BG,
+		NULL,
+		"amiibo",
+		{
+			{ "0.5", OPTION_VAL_0_5_BG },
+			{ "1.5", OPTION_VAL_1_5_BG },
+			{ "3", OPTION_VAL_3_BG },
+			{ "5", OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_BG },
+			{ "10", OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_BG },
+			{ "30", OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_BG },
+			{ "until_removed", OPTION_VAL_UNTIL_REMOVED_BG },
+			{ NULL, NULL },
+		},
+		"1.5"
+	},
+	{
+		"cemu_amiibo_owner",
+		CEMU_AMIIBO_OWNER_LABEL_BG,
+		NULL,
+		CEMU_AMIIBO_OWNER_INFO_0_BG,
+		NULL,
+		"amiibo",
+		{
+			{ "account", OPTION_VAL_ACCOUNT_BG },
+			{ "disabled", OPTION_VAL_DISABLED_BG },
+			{ NULL, NULL },
+		},
+		"account"
+	},
+	{
+		"cemu_amiibo_remove",
+		CEMU_AMIIBO_REMOVE_LABEL_BG,
+		NULL,
+		CEMU_AMIIBO_REMOVE_INFO_0_BG,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap_button",
+		CEMU_AMIIBO_TAP_BUTTON_LABEL_BG,
+		NULL,
+		CEMU_AMIIBO_TAP_BUTTON_INFO_0_BG,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "Select + L", OPTION_VAL_SELECT_L_BG },
+			{ "Select + R", OPTION_VAL_SELECT_R_BG },
+			{ "Select + L2", OPTION_VAL_SELECT_L2_BG },
+			{ "Select + R2", OPTION_VAL_SELECT_R2_BG },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
 		"cemu_emulate_skylander_portal",
 		CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_BG,
 		NULL,
@@ -3851,6 +4575,8 @@ struct retro_core_options_v2 options_bg = {
 #define CATEGORY_CORE_INFO_0_CA "Opcions d'aquest nucli que Cemu no té."
 #define CATEGORY_LOGGING_LABEL_CA "Registres"
 #define CATEGORY_LOGGING_INFO_0_CA "Sortida extra de registre, per problemes de diagnosi."
+#define CATEGORY_AMIIBO_LABEL_CA NULL
+#define CATEGORY_AMIIBO_INFO_0_CA NULL
 #define CATEGORY_GRAPHIC_PACKS_LABEL_CA "Paquets de gràfics (Cal reiniciar)"
 #define CATEGORY_GRAPHIC_PACKS_INFO_0_CA "Els paquets gràfics del joc carregat i els seus preajustos. Els teus propis paquets, o còpies modificades dels que venen integrats, es desen a system/Cemu/customGraphicPacks."
 #define CATEGORY_CHEATS_LABEL_CA "Trucs (Cal reiniciar)"
@@ -3989,6 +4715,39 @@ struct retro_core_options_v2 options_bg = {
 #define CEMU_LOG_THREAD_TIME_INFO_0_CA "Un cop per segon, es mesura el nivell d'activitat de cada fil de nucli PowerPC emulat, del fil de la GPU i del fil del *frontend*, expressat com a fracció d'un nucli de l'amfitrió. Un fil amb una activitat propera al 100 % és aquell que provoca l'espera en un joc lent."
 #define CEMU_DUMP_SHADERS_LABEL_CA "Aboca els shaders (depurant)"
 #define CEMU_DUMP_SHADERS_INFO_0_CA "Escriu el codi font de tots els *shaders* que utilitza el joc a `system/Cemu/dump/shaders`, amb els noms basats en els seus *hashes* tal com apareixen a `log.txt`. Serveix per informar d'un *shader* que falla o es renderitza incorrectament en una GPU concreta. Aquest procés alenteix la compilació dels *shaders* i omple la carpeta ràpidament, així que recorda desactivar-lo després."
+#define CEMU_AMIIBO_LOCATION_LABEL_CA "Ubicació de Amiibo"
+#define CEMU_AMIIBO_LOCATION_INFO_0_CA NULL
+#define CEMU_AMIIBO_FOLDER_LABEL_CA "Carpeta Amiibo"
+#define CEMU_AMIIBO_FOLDER_INFO_0_CA NULL
+#define CEMU_AMIIBO_GROUP_LABEL_CA "Lletra Amiibo"
+#define CEMU_AMIIBO_GROUP_INFO_0_CA NULL
+#define CEMU_AMIIBO_FILE_INFO_0_CA NULL
+#define OPTION_VAL_NONE_CA "Cap"
+#define CEMU_AMIIBO_REFRESH_LABEL_CA NULL
+#define CEMU_AMIIBO_REFRESH_INFO_0_CA NULL
+#define CEMU_AMIIBO_TAP_LABEL_CA NULL
+#define CEMU_AMIIBO_TAP_INFO_0_CA NULL
+#define CEMU_AMIIBO_HOLD_TIME_LABEL_CA "Temps d'espera de Amiibo"
+#define CEMU_AMIIBO_HOLD_TIME_INFO_0_CA NULL
+#define OPTION_VAL_0_5_CA "0.5 segon"
+#define OPTION_VAL_1_5_CA NULL
+#define OPTION_VAL_3_CA "3 segons"
+#define OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_CA "5 segons"
+#define OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_CA "10 segons"
+#define OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_CA "30 segons"
+#define OPTION_VAL_UNTIL_REMOVED_CA "Fins que s'elimini"
+#define CEMU_AMIIBO_OWNER_LABEL_CA NULL
+#define CEMU_AMIIBO_OWNER_INFO_0_CA NULL
+#define OPTION_VAL_ACCOUNT_CA "Compte de Mii"
+#define OPTION_VAL_DISABLED_CA NULL
+#define CEMU_AMIIBO_REMOVE_LABEL_CA "Elimina el Amiibo"
+#define CEMU_AMIIBO_REMOVE_INFO_0_CA NULL
+#define CEMU_AMIIBO_TAP_BUTTON_LABEL_CA NULL
+#define CEMU_AMIIBO_TAP_BUTTON_INFO_0_CA NULL
+#define OPTION_VAL_SELECT_L_CA NULL
+#define OPTION_VAL_SELECT_R_CA NULL
+#define OPTION_VAL_SELECT_L2_CA NULL
+#define OPTION_VAL_SELECT_R2_CA NULL
 #define CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_CA "Emulació del portal de poder Skylanders (Cal reiniciar)"
 #define CEMU_EMULATE_INFINITY_BASE_LABEL_CA "Emulació d'Infinity Base (Cal reiniciar)"
 #define CEMU_EMULATE_DIMENSIONS_TOYPAD_LABEL_CA "Emulació de el toypad Dimensiona (Cal reiniciar)"
@@ -4004,6 +4763,7 @@ struct retro_core_option_v2_category option_cats_ca[] = {
 	{ "title_manager", CATEGORY_TITLE_MANAGER_LABEL_CA, CATEGORY_TITLE_MANAGER_INFO_0_CA },
 	{ "core", CATEGORY_CORE_LABEL_CA, CATEGORY_CORE_INFO_0_CA },
 	{ "logging", CATEGORY_LOGGING_LABEL_CA, CATEGORY_LOGGING_INFO_0_CA },
+	{ "amiibo", CATEGORY_AMIIBO_LABEL_CA, CATEGORY_AMIIBO_INFO_0_CA },
 	{ "graphic_packs", CATEGORY_GRAPHIC_PACKS_LABEL_CA, CATEGORY_GRAPHIC_PACKS_INFO_0_CA },
 	{ "cheats", CATEGORY_CHEATS_LABEL_CA, CATEGORY_CHEATS_INFO_0_CA },
 	{ NULL, NULL, NULL },
@@ -4739,6 +5499,151 @@ struct retro_core_option_v2_definition option_defs_ca[] = {
 		"disabled"
 	},
 	{
+		"cemu_amiibo_location",
+		CEMU_AMIIBO_LOCATION_LABEL_CA,
+		NULL,
+		CEMU_AMIIBO_LOCATION_INFO_0_CA,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the locations found.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_folder",
+		CEMU_AMIIBO_FOLDER_LABEL_CA,
+		NULL,
+		CEMU_AMIIBO_FOLDER_INFO_0_CA,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the folders found.
+			{ NULL, NULL },
+		},
+		"."
+	},
+	{
+		"cemu_amiibo_group",
+		CEMU_AMIIBO_GROUP_LABEL_CA,
+		NULL,
+		CEMU_AMIIBO_GROUP_INFO_0_CA,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the letters the folder's amiibo start with.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_file",
+		CATEGORY_AMIIBO_LABEL_CA,
+		NULL,
+		CEMU_AMIIBO_FILE_INFO_0_CA,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the .bin files in Amiibo Folder.
+			{ "none", OPTION_VAL_NONE_CA },
+			{ NULL, NULL },
+		},
+		"none"
+	},
+	{
+		"cemu_amiibo_refresh",
+		CEMU_AMIIBO_REFRESH_LABEL_CA,
+		NULL,
+		CEMU_AMIIBO_REFRESH_INFO_0_CA,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap",
+		CEMU_AMIIBO_TAP_LABEL_CA,
+		NULL,
+		CEMU_AMIIBO_TAP_INFO_0_CA,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_hold_time",
+		CEMU_AMIIBO_HOLD_TIME_LABEL_CA,
+		NULL,
+		CEMU_AMIIBO_HOLD_TIME_INFO_0_CA,
+		NULL,
+		"amiibo",
+		{
+			{ "0.5", OPTION_VAL_0_5_CA },
+			{ "1.5", OPTION_VAL_1_5_CA },
+			{ "3", OPTION_VAL_3_CA },
+			{ "5", OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_CA },
+			{ "10", OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_CA },
+			{ "30", OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_CA },
+			{ "until_removed", OPTION_VAL_UNTIL_REMOVED_CA },
+			{ NULL, NULL },
+		},
+		"1.5"
+	},
+	{
+		"cemu_amiibo_owner",
+		CEMU_AMIIBO_OWNER_LABEL_CA,
+		NULL,
+		CEMU_AMIIBO_OWNER_INFO_0_CA,
+		NULL,
+		"amiibo",
+		{
+			{ "account", OPTION_VAL_ACCOUNT_CA },
+			{ "disabled", OPTION_VAL_DISABLED_CA },
+			{ NULL, NULL },
+		},
+		"account"
+	},
+	{
+		"cemu_amiibo_remove",
+		CEMU_AMIIBO_REMOVE_LABEL_CA,
+		NULL,
+		CEMU_AMIIBO_REMOVE_INFO_0_CA,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap_button",
+		CEMU_AMIIBO_TAP_BUTTON_LABEL_CA,
+		NULL,
+		CEMU_AMIIBO_TAP_BUTTON_INFO_0_CA,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "Select + L", OPTION_VAL_SELECT_L_CA },
+			{ "Select + R", OPTION_VAL_SELECT_R_CA },
+			{ "Select + L2", OPTION_VAL_SELECT_L2_CA },
+			{ "Select + R2", OPTION_VAL_SELECT_R2_CA },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
 		"cemu_emulate_skylander_portal",
 		CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_CA,
 		NULL,
@@ -4801,6 +5706,8 @@ struct retro_core_options_v2 options_ca = {
 #define CATEGORY_CORE_INFO_0_CHS "此 Libretro 核心独有、而独立版 Cemu 所没有的选项。"
 #define CATEGORY_LOGGING_LABEL_CHS "日志"
 #define CATEGORY_LOGGING_INFO_0_CHS "额外日志输出，用于诊断问题。"
+#define CATEGORY_AMIIBO_LABEL_CHS NULL
+#define CATEGORY_AMIIBO_INFO_0_CHS NULL
 #define CATEGORY_GRAPHIC_PACKS_LABEL_CHS "图形包 (需重启)"
 #define CATEGORY_GRAPHIC_PACKS_INFO_0_CHS "当前加载游戏的图形包及其预设。您自己的图形包或对内置图形包修改后的副本，应放入 system/Cemu/customGraphicPackages 目录中。"
 #define CATEGORY_CHEATS_LABEL_CHS "金手指/作弊码 (需重启)"
@@ -4939,6 +5846,39 @@ struct retro_core_options_v2 options_ca = {
 #define CEMU_LOG_THREAD_TIME_INFO_0_CHS "每秒记录一次各模拟 PowerPC 核心线程、GPU 线程及前端线程的占用率（以占用单个宿主核心的百分比表示）。占用率接近 100% 的线程即为导致游戏变慢的瓶颈所在。"
 #define CEMU_DUMP_SHADERS_LABEL_CHS "转储着色器（调试用）"
 #define CEMU_DUMP_SHADERS_INFO_0_CHS "将游戏使用的每个着色器源码写入 system/Cemu/dump/shaders 目录，文件名取自 log.txt 中显示的哈希值。用于提交或报告在特定 GPU 上编译失败或渲染错误的着色器。这会拖慢着色器编译速度并迅速填满文件夹，因此使用完毕后请及时关闭。"
+#define CEMU_AMIIBO_LOCATION_LABEL_CHS NULL
+#define CEMU_AMIIBO_LOCATION_INFO_0_CHS NULL
+#define CEMU_AMIIBO_FOLDER_LABEL_CHS NULL
+#define CEMU_AMIIBO_FOLDER_INFO_0_CHS NULL
+#define CEMU_AMIIBO_GROUP_LABEL_CHS NULL
+#define CEMU_AMIIBO_GROUP_INFO_0_CHS NULL
+#define CEMU_AMIIBO_FILE_INFO_0_CHS NULL
+#define OPTION_VAL_NONE_CHS "无"
+#define CEMU_AMIIBO_REFRESH_LABEL_CHS NULL
+#define CEMU_AMIIBO_REFRESH_INFO_0_CHS NULL
+#define CEMU_AMIIBO_TAP_LABEL_CHS NULL
+#define CEMU_AMIIBO_TAP_INFO_0_CHS NULL
+#define CEMU_AMIIBO_HOLD_TIME_LABEL_CHS NULL
+#define CEMU_AMIIBO_HOLD_TIME_INFO_0_CHS NULL
+#define OPTION_VAL_0_5_CHS NULL
+#define OPTION_VAL_1_5_CHS NULL
+#define OPTION_VAL_3_CHS NULL
+#define OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_CHS "5 秒"
+#define OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_CHS "10 秒"
+#define OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_CHS NULL
+#define OPTION_VAL_UNTIL_REMOVED_CHS NULL
+#define CEMU_AMIIBO_OWNER_LABEL_CHS NULL
+#define CEMU_AMIIBO_OWNER_INFO_0_CHS NULL
+#define OPTION_VAL_ACCOUNT_CHS NULL
+#define OPTION_VAL_DISABLED_CHS NULL
+#define CEMU_AMIIBO_REMOVE_LABEL_CHS NULL
+#define CEMU_AMIIBO_REMOVE_INFO_0_CHS NULL
+#define CEMU_AMIIBO_TAP_BUTTON_LABEL_CHS NULL
+#define CEMU_AMIIBO_TAP_BUTTON_INFO_0_CHS NULL
+#define OPTION_VAL_SELECT_L_CHS NULL
+#define OPTION_VAL_SELECT_R_CHS NULL
+#define OPTION_VAL_SELECT_L2_CHS NULL
+#define OPTION_VAL_SELECT_R2_CHS NULL
 #define CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_CHS "模拟《宝贝龙世界 (Skylanders)》力量之门 (需重启)"
 #define CEMU_EMULATE_INFINITY_BASE_LABEL_CHS "模拟《迪士尼：无限 (Disney Infinity)》底座 (需重启)"
 #define CEMU_EMULATE_DIMENSIONS_TOYPAD_LABEL_CHS "模拟《乐高维度 (Lego Dimensions)》玩具板 (需重启)"
@@ -4954,6 +5894,7 @@ struct retro_core_option_v2_category option_cats_chs[] = {
 	{ "title_manager", CATEGORY_TITLE_MANAGER_LABEL_CHS, CATEGORY_TITLE_MANAGER_INFO_0_CHS },
 	{ "core", CATEGORY_CORE_LABEL_CHS, CATEGORY_CORE_INFO_0_CHS },
 	{ "logging", CATEGORY_LOGGING_LABEL_CHS, CATEGORY_LOGGING_INFO_0_CHS },
+	{ "amiibo", CATEGORY_AMIIBO_LABEL_CHS, CATEGORY_AMIIBO_INFO_0_CHS },
 	{ "graphic_packs", CATEGORY_GRAPHIC_PACKS_LABEL_CHS, CATEGORY_GRAPHIC_PACKS_INFO_0_CHS },
 	{ "cheats", CATEGORY_CHEATS_LABEL_CHS, CATEGORY_CHEATS_INFO_0_CHS },
 	{ NULL, NULL, NULL },
@@ -5689,6 +6630,151 @@ struct retro_core_option_v2_definition option_defs_chs[] = {
 		"disabled"
 	},
 	{
+		"cemu_amiibo_location",
+		CEMU_AMIIBO_LOCATION_LABEL_CHS,
+		NULL,
+		CEMU_AMIIBO_LOCATION_INFO_0_CHS,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the locations found.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_folder",
+		CEMU_AMIIBO_FOLDER_LABEL_CHS,
+		NULL,
+		CEMU_AMIIBO_FOLDER_INFO_0_CHS,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the folders found.
+			{ NULL, NULL },
+		},
+		"."
+	},
+	{
+		"cemu_amiibo_group",
+		CEMU_AMIIBO_GROUP_LABEL_CHS,
+		NULL,
+		CEMU_AMIIBO_GROUP_INFO_0_CHS,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the letters the folder's amiibo start with.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_file",
+		CATEGORY_AMIIBO_LABEL_CHS,
+		NULL,
+		CEMU_AMIIBO_FILE_INFO_0_CHS,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the .bin files in Amiibo Folder.
+			{ "none", OPTION_VAL_NONE_CHS },
+			{ NULL, NULL },
+		},
+		"none"
+	},
+	{
+		"cemu_amiibo_refresh",
+		CEMU_AMIIBO_REFRESH_LABEL_CHS,
+		NULL,
+		CEMU_AMIIBO_REFRESH_INFO_0_CHS,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap",
+		CEMU_AMIIBO_TAP_LABEL_CHS,
+		NULL,
+		CEMU_AMIIBO_TAP_INFO_0_CHS,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_hold_time",
+		CEMU_AMIIBO_HOLD_TIME_LABEL_CHS,
+		NULL,
+		CEMU_AMIIBO_HOLD_TIME_INFO_0_CHS,
+		NULL,
+		"amiibo",
+		{
+			{ "0.5", OPTION_VAL_0_5_CHS },
+			{ "1.5", OPTION_VAL_1_5_CHS },
+			{ "3", OPTION_VAL_3_CHS },
+			{ "5", OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_CHS },
+			{ "10", OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_CHS },
+			{ "30", OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_CHS },
+			{ "until_removed", OPTION_VAL_UNTIL_REMOVED_CHS },
+			{ NULL, NULL },
+		},
+		"1.5"
+	},
+	{
+		"cemu_amiibo_owner",
+		CEMU_AMIIBO_OWNER_LABEL_CHS,
+		NULL,
+		CEMU_AMIIBO_OWNER_INFO_0_CHS,
+		NULL,
+		"amiibo",
+		{
+			{ "account", OPTION_VAL_ACCOUNT_CHS },
+			{ "disabled", OPTION_VAL_DISABLED_CHS },
+			{ NULL, NULL },
+		},
+		"account"
+	},
+	{
+		"cemu_amiibo_remove",
+		CEMU_AMIIBO_REMOVE_LABEL_CHS,
+		NULL,
+		CEMU_AMIIBO_REMOVE_INFO_0_CHS,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap_button",
+		CEMU_AMIIBO_TAP_BUTTON_LABEL_CHS,
+		NULL,
+		CEMU_AMIIBO_TAP_BUTTON_INFO_0_CHS,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "Select + L", OPTION_VAL_SELECT_L_CHS },
+			{ "Select + R", OPTION_VAL_SELECT_R_CHS },
+			{ "Select + L2", OPTION_VAL_SELECT_L2_CHS },
+			{ "Select + R2", OPTION_VAL_SELECT_R2_CHS },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
 		"cemu_emulate_skylander_portal",
 		CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_CHS,
 		NULL,
@@ -5751,6 +6837,8 @@ struct retro_core_options_v2 options_chs = {
 #define CATEGORY_CORE_INFO_0_CHT NULL
 #define CATEGORY_LOGGING_LABEL_CHT "系統日誌"
 #define CATEGORY_LOGGING_INFO_0_CHT NULL
+#define CATEGORY_AMIIBO_LABEL_CHT NULL
+#define CATEGORY_AMIIBO_INFO_0_CHT NULL
 #define CATEGORY_GRAPHIC_PACKS_LABEL_CHT NULL
 #define CATEGORY_GRAPHIC_PACKS_INFO_0_CHT NULL
 #define CATEGORY_CHEATS_LABEL_CHT NULL
@@ -5889,6 +6977,39 @@ struct retro_core_options_v2 options_chs = {
 #define CEMU_LOG_THREAD_TIME_INFO_0_CHT NULL
 #define CEMU_DUMP_SHADERS_LABEL_CHT NULL
 #define CEMU_DUMP_SHADERS_INFO_0_CHT NULL
+#define CEMU_AMIIBO_LOCATION_LABEL_CHT NULL
+#define CEMU_AMIIBO_LOCATION_INFO_0_CHT NULL
+#define CEMU_AMIIBO_FOLDER_LABEL_CHT NULL
+#define CEMU_AMIIBO_FOLDER_INFO_0_CHT NULL
+#define CEMU_AMIIBO_GROUP_LABEL_CHT NULL
+#define CEMU_AMIIBO_GROUP_INFO_0_CHT NULL
+#define CEMU_AMIIBO_FILE_INFO_0_CHT NULL
+#define OPTION_VAL_NONE_CHT "無"
+#define CEMU_AMIIBO_REFRESH_LABEL_CHT NULL
+#define CEMU_AMIIBO_REFRESH_INFO_0_CHT NULL
+#define CEMU_AMIIBO_TAP_LABEL_CHT NULL
+#define CEMU_AMIIBO_TAP_INFO_0_CHT NULL
+#define CEMU_AMIIBO_HOLD_TIME_LABEL_CHT NULL
+#define CEMU_AMIIBO_HOLD_TIME_INFO_0_CHT NULL
+#define OPTION_VAL_0_5_CHT NULL
+#define OPTION_VAL_1_5_CHT NULL
+#define OPTION_VAL_3_CHT NULL
+#define OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_CHT NULL
+#define OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_CHT NULL
+#define OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_CHT NULL
+#define OPTION_VAL_UNTIL_REMOVED_CHT NULL
+#define CEMU_AMIIBO_OWNER_LABEL_CHT NULL
+#define CEMU_AMIIBO_OWNER_INFO_0_CHT NULL
+#define OPTION_VAL_ACCOUNT_CHT NULL
+#define OPTION_VAL_DISABLED_CHT NULL
+#define CEMU_AMIIBO_REMOVE_LABEL_CHT NULL
+#define CEMU_AMIIBO_REMOVE_INFO_0_CHT NULL
+#define CEMU_AMIIBO_TAP_BUTTON_LABEL_CHT NULL
+#define CEMU_AMIIBO_TAP_BUTTON_INFO_0_CHT NULL
+#define OPTION_VAL_SELECT_L_CHT NULL
+#define OPTION_VAL_SELECT_R_CHT NULL
+#define OPTION_VAL_SELECT_L2_CHT NULL
+#define OPTION_VAL_SELECT_R2_CHT NULL
 #define CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_CHT NULL
 #define CEMU_EMULATE_INFINITY_BASE_LABEL_CHT NULL
 #define CEMU_EMULATE_DIMENSIONS_TOYPAD_LABEL_CHT NULL
@@ -5904,6 +7025,7 @@ struct retro_core_option_v2_category option_cats_cht[] = {
 	{ "title_manager", CATEGORY_TITLE_MANAGER_LABEL_CHT, CATEGORY_TITLE_MANAGER_INFO_0_CHT },
 	{ "core", CATEGORY_CORE_LABEL_CHT, CATEGORY_CORE_INFO_0_CHT },
 	{ "logging", CATEGORY_LOGGING_LABEL_CHT, CATEGORY_LOGGING_INFO_0_CHT },
+	{ "amiibo", CATEGORY_AMIIBO_LABEL_CHT, CATEGORY_AMIIBO_INFO_0_CHT },
 	{ "graphic_packs", CATEGORY_GRAPHIC_PACKS_LABEL_CHT, CATEGORY_GRAPHIC_PACKS_INFO_0_CHT },
 	{ "cheats", CATEGORY_CHEATS_LABEL_CHT, CATEGORY_CHEATS_INFO_0_CHT },
 	{ NULL, NULL, NULL },
@@ -6639,6 +7761,151 @@ struct retro_core_option_v2_definition option_defs_cht[] = {
 		"disabled"
 	},
 	{
+		"cemu_amiibo_location",
+		CEMU_AMIIBO_LOCATION_LABEL_CHT,
+		NULL,
+		CEMU_AMIIBO_LOCATION_INFO_0_CHT,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the locations found.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_folder",
+		CEMU_AMIIBO_FOLDER_LABEL_CHT,
+		NULL,
+		CEMU_AMIIBO_FOLDER_INFO_0_CHT,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the folders found.
+			{ NULL, NULL },
+		},
+		"."
+	},
+	{
+		"cemu_amiibo_group",
+		CEMU_AMIIBO_GROUP_LABEL_CHT,
+		NULL,
+		CEMU_AMIIBO_GROUP_INFO_0_CHT,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the letters the folder's amiibo start with.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_file",
+		CATEGORY_AMIIBO_LABEL_CHT,
+		NULL,
+		CEMU_AMIIBO_FILE_INFO_0_CHT,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the .bin files in Amiibo Folder.
+			{ "none", OPTION_VAL_NONE_CHT },
+			{ NULL, NULL },
+		},
+		"none"
+	},
+	{
+		"cemu_amiibo_refresh",
+		CEMU_AMIIBO_REFRESH_LABEL_CHT,
+		NULL,
+		CEMU_AMIIBO_REFRESH_INFO_0_CHT,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap",
+		CEMU_AMIIBO_TAP_LABEL_CHT,
+		NULL,
+		CEMU_AMIIBO_TAP_INFO_0_CHT,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_hold_time",
+		CEMU_AMIIBO_HOLD_TIME_LABEL_CHT,
+		NULL,
+		CEMU_AMIIBO_HOLD_TIME_INFO_0_CHT,
+		NULL,
+		"amiibo",
+		{
+			{ "0.5", OPTION_VAL_0_5_CHT },
+			{ "1.5", OPTION_VAL_1_5_CHT },
+			{ "3", OPTION_VAL_3_CHT },
+			{ "5", OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_CHT },
+			{ "10", OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_CHT },
+			{ "30", OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_CHT },
+			{ "until_removed", OPTION_VAL_UNTIL_REMOVED_CHT },
+			{ NULL, NULL },
+		},
+		"1.5"
+	},
+	{
+		"cemu_amiibo_owner",
+		CEMU_AMIIBO_OWNER_LABEL_CHT,
+		NULL,
+		CEMU_AMIIBO_OWNER_INFO_0_CHT,
+		NULL,
+		"amiibo",
+		{
+			{ "account", OPTION_VAL_ACCOUNT_CHT },
+			{ "disabled", OPTION_VAL_DISABLED_CHT },
+			{ NULL, NULL },
+		},
+		"account"
+	},
+	{
+		"cemu_amiibo_remove",
+		CEMU_AMIIBO_REMOVE_LABEL_CHT,
+		NULL,
+		CEMU_AMIIBO_REMOVE_INFO_0_CHT,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap_button",
+		CEMU_AMIIBO_TAP_BUTTON_LABEL_CHT,
+		NULL,
+		CEMU_AMIIBO_TAP_BUTTON_INFO_0_CHT,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "Select + L", OPTION_VAL_SELECT_L_CHT },
+			{ "Select + R", OPTION_VAL_SELECT_R_CHT },
+			{ "Select + L2", OPTION_VAL_SELECT_L2_CHT },
+			{ "Select + R2", OPTION_VAL_SELECT_R2_CHT },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
 		"cemu_emulate_skylander_portal",
 		CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_CHT,
 		NULL,
@@ -6701,6 +7968,8 @@ struct retro_core_options_v2 options_cht = {
 #define CATEGORY_CORE_INFO_0_CS NULL
 #define CATEGORY_LOGGING_LABEL_CS "Logování"
 #define CATEGORY_LOGGING_INFO_0_CS NULL
+#define CATEGORY_AMIIBO_LABEL_CS NULL
+#define CATEGORY_AMIIBO_INFO_0_CS NULL
 #define CATEGORY_GRAPHIC_PACKS_LABEL_CS NULL
 #define CATEGORY_GRAPHIC_PACKS_INFO_0_CS NULL
 #define CATEGORY_CHEATS_LABEL_CS NULL
@@ -6839,6 +8108,39 @@ struct retro_core_options_v2 options_cht = {
 #define CEMU_LOG_THREAD_TIME_INFO_0_CS NULL
 #define CEMU_DUMP_SHADERS_LABEL_CS NULL
 #define CEMU_DUMP_SHADERS_INFO_0_CS NULL
+#define CEMU_AMIIBO_LOCATION_LABEL_CS NULL
+#define CEMU_AMIIBO_LOCATION_INFO_0_CS NULL
+#define CEMU_AMIIBO_FOLDER_LABEL_CS NULL
+#define CEMU_AMIIBO_FOLDER_INFO_0_CS NULL
+#define CEMU_AMIIBO_GROUP_LABEL_CS NULL
+#define CEMU_AMIIBO_GROUP_INFO_0_CS NULL
+#define CEMU_AMIIBO_FILE_INFO_0_CS NULL
+#define OPTION_VAL_NONE_CS "Žádné"
+#define CEMU_AMIIBO_REFRESH_LABEL_CS NULL
+#define CEMU_AMIIBO_REFRESH_INFO_0_CS NULL
+#define CEMU_AMIIBO_TAP_LABEL_CS NULL
+#define CEMU_AMIIBO_TAP_INFO_0_CS NULL
+#define CEMU_AMIIBO_HOLD_TIME_LABEL_CS NULL
+#define CEMU_AMIIBO_HOLD_TIME_INFO_0_CS NULL
+#define OPTION_VAL_0_5_CS NULL
+#define OPTION_VAL_1_5_CS NULL
+#define OPTION_VAL_3_CS NULL
+#define OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_CS NULL
+#define OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_CS NULL
+#define OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_CS NULL
+#define OPTION_VAL_UNTIL_REMOVED_CS NULL
+#define CEMU_AMIIBO_OWNER_LABEL_CS NULL
+#define CEMU_AMIIBO_OWNER_INFO_0_CS NULL
+#define OPTION_VAL_ACCOUNT_CS NULL
+#define OPTION_VAL_DISABLED_CS NULL
+#define CEMU_AMIIBO_REMOVE_LABEL_CS NULL
+#define CEMU_AMIIBO_REMOVE_INFO_0_CS NULL
+#define CEMU_AMIIBO_TAP_BUTTON_LABEL_CS NULL
+#define CEMU_AMIIBO_TAP_BUTTON_INFO_0_CS NULL
+#define OPTION_VAL_SELECT_L_CS NULL
+#define OPTION_VAL_SELECT_R_CS NULL
+#define OPTION_VAL_SELECT_L2_CS NULL
+#define OPTION_VAL_SELECT_R2_CS NULL
 #define CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_CS NULL
 #define CEMU_EMULATE_INFINITY_BASE_LABEL_CS NULL
 #define CEMU_EMULATE_DIMENSIONS_TOYPAD_LABEL_CS NULL
@@ -6854,6 +8156,7 @@ struct retro_core_option_v2_category option_cats_cs[] = {
 	{ "title_manager", CATEGORY_TITLE_MANAGER_LABEL_CS, CATEGORY_TITLE_MANAGER_INFO_0_CS },
 	{ "core", CATEGORY_CORE_LABEL_CS, CATEGORY_CORE_INFO_0_CS },
 	{ "logging", CATEGORY_LOGGING_LABEL_CS, CATEGORY_LOGGING_INFO_0_CS },
+	{ "amiibo", CATEGORY_AMIIBO_LABEL_CS, CATEGORY_AMIIBO_INFO_0_CS },
 	{ "graphic_packs", CATEGORY_GRAPHIC_PACKS_LABEL_CS, CATEGORY_GRAPHIC_PACKS_INFO_0_CS },
 	{ "cheats", CATEGORY_CHEATS_LABEL_CS, CATEGORY_CHEATS_INFO_0_CS },
 	{ NULL, NULL, NULL },
@@ -7589,6 +8892,151 @@ struct retro_core_option_v2_definition option_defs_cs[] = {
 		"disabled"
 	},
 	{
+		"cemu_amiibo_location",
+		CEMU_AMIIBO_LOCATION_LABEL_CS,
+		NULL,
+		CEMU_AMIIBO_LOCATION_INFO_0_CS,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the locations found.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_folder",
+		CEMU_AMIIBO_FOLDER_LABEL_CS,
+		NULL,
+		CEMU_AMIIBO_FOLDER_INFO_0_CS,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the folders found.
+			{ NULL, NULL },
+		},
+		"."
+	},
+	{
+		"cemu_amiibo_group",
+		CEMU_AMIIBO_GROUP_LABEL_CS,
+		NULL,
+		CEMU_AMIIBO_GROUP_INFO_0_CS,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the letters the folder's amiibo start with.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_file",
+		CATEGORY_AMIIBO_LABEL_CS,
+		NULL,
+		CEMU_AMIIBO_FILE_INFO_0_CS,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the .bin files in Amiibo Folder.
+			{ "none", OPTION_VAL_NONE_CS },
+			{ NULL, NULL },
+		},
+		"none"
+	},
+	{
+		"cemu_amiibo_refresh",
+		CEMU_AMIIBO_REFRESH_LABEL_CS,
+		NULL,
+		CEMU_AMIIBO_REFRESH_INFO_0_CS,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap",
+		CEMU_AMIIBO_TAP_LABEL_CS,
+		NULL,
+		CEMU_AMIIBO_TAP_INFO_0_CS,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_hold_time",
+		CEMU_AMIIBO_HOLD_TIME_LABEL_CS,
+		NULL,
+		CEMU_AMIIBO_HOLD_TIME_INFO_0_CS,
+		NULL,
+		"amiibo",
+		{
+			{ "0.5", OPTION_VAL_0_5_CS },
+			{ "1.5", OPTION_VAL_1_5_CS },
+			{ "3", OPTION_VAL_3_CS },
+			{ "5", OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_CS },
+			{ "10", OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_CS },
+			{ "30", OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_CS },
+			{ "until_removed", OPTION_VAL_UNTIL_REMOVED_CS },
+			{ NULL, NULL },
+		},
+		"1.5"
+	},
+	{
+		"cemu_amiibo_owner",
+		CEMU_AMIIBO_OWNER_LABEL_CS,
+		NULL,
+		CEMU_AMIIBO_OWNER_INFO_0_CS,
+		NULL,
+		"amiibo",
+		{
+			{ "account", OPTION_VAL_ACCOUNT_CS },
+			{ "disabled", OPTION_VAL_DISABLED_CS },
+			{ NULL, NULL },
+		},
+		"account"
+	},
+	{
+		"cemu_amiibo_remove",
+		CEMU_AMIIBO_REMOVE_LABEL_CS,
+		NULL,
+		CEMU_AMIIBO_REMOVE_INFO_0_CS,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap_button",
+		CEMU_AMIIBO_TAP_BUTTON_LABEL_CS,
+		NULL,
+		CEMU_AMIIBO_TAP_BUTTON_INFO_0_CS,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "Select + L", OPTION_VAL_SELECT_L_CS },
+			{ "Select + R", OPTION_VAL_SELECT_R_CS },
+			{ "Select + L2", OPTION_VAL_SELECT_L2_CS },
+			{ "Select + R2", OPTION_VAL_SELECT_R2_CS },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
 		"cemu_emulate_skylander_portal",
 		CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_CS,
 		NULL,
@@ -7651,6 +9099,8 @@ struct retro_core_options_v2 options_cs = {
 #define CATEGORY_CORE_INFO_0_CY NULL
 #define CATEGORY_LOGGING_LABEL_CY "Logio"
 #define CATEGORY_LOGGING_INFO_0_CY NULL
+#define CATEGORY_AMIIBO_LABEL_CY NULL
+#define CATEGORY_AMIIBO_INFO_0_CY NULL
 #define CATEGORY_GRAPHIC_PACKS_LABEL_CY NULL
 #define CATEGORY_GRAPHIC_PACKS_INFO_0_CY NULL
 #define CATEGORY_CHEATS_LABEL_CY NULL
@@ -7789,6 +9239,39 @@ struct retro_core_options_v2 options_cs = {
 #define CEMU_LOG_THREAD_TIME_INFO_0_CY NULL
 #define CEMU_DUMP_SHADERS_LABEL_CY NULL
 #define CEMU_DUMP_SHADERS_INFO_0_CY NULL
+#define CEMU_AMIIBO_LOCATION_LABEL_CY NULL
+#define CEMU_AMIIBO_LOCATION_INFO_0_CY NULL
+#define CEMU_AMIIBO_FOLDER_LABEL_CY NULL
+#define CEMU_AMIIBO_FOLDER_INFO_0_CY NULL
+#define CEMU_AMIIBO_GROUP_LABEL_CY NULL
+#define CEMU_AMIIBO_GROUP_INFO_0_CY NULL
+#define CEMU_AMIIBO_FILE_INFO_0_CY NULL
+#define OPTION_VAL_NONE_CY "Dim"
+#define CEMU_AMIIBO_REFRESH_LABEL_CY NULL
+#define CEMU_AMIIBO_REFRESH_INFO_0_CY NULL
+#define CEMU_AMIIBO_TAP_LABEL_CY NULL
+#define CEMU_AMIIBO_TAP_INFO_0_CY NULL
+#define CEMU_AMIIBO_HOLD_TIME_LABEL_CY NULL
+#define CEMU_AMIIBO_HOLD_TIME_INFO_0_CY NULL
+#define OPTION_VAL_0_5_CY NULL
+#define OPTION_VAL_1_5_CY NULL
+#define OPTION_VAL_3_CY NULL
+#define OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_CY NULL
+#define OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_CY NULL
+#define OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_CY NULL
+#define OPTION_VAL_UNTIL_REMOVED_CY NULL
+#define CEMU_AMIIBO_OWNER_LABEL_CY NULL
+#define CEMU_AMIIBO_OWNER_INFO_0_CY NULL
+#define OPTION_VAL_ACCOUNT_CY NULL
+#define OPTION_VAL_DISABLED_CY NULL
+#define CEMU_AMIIBO_REMOVE_LABEL_CY NULL
+#define CEMU_AMIIBO_REMOVE_INFO_0_CY NULL
+#define CEMU_AMIIBO_TAP_BUTTON_LABEL_CY NULL
+#define CEMU_AMIIBO_TAP_BUTTON_INFO_0_CY NULL
+#define OPTION_VAL_SELECT_L_CY NULL
+#define OPTION_VAL_SELECT_R_CY NULL
+#define OPTION_VAL_SELECT_L2_CY NULL
+#define OPTION_VAL_SELECT_R2_CY NULL
 #define CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_CY NULL
 #define CEMU_EMULATE_INFINITY_BASE_LABEL_CY NULL
 #define CEMU_EMULATE_DIMENSIONS_TOYPAD_LABEL_CY NULL
@@ -7804,6 +9287,7 @@ struct retro_core_option_v2_category option_cats_cy[] = {
 	{ "title_manager", CATEGORY_TITLE_MANAGER_LABEL_CY, CATEGORY_TITLE_MANAGER_INFO_0_CY },
 	{ "core", CATEGORY_CORE_LABEL_CY, CATEGORY_CORE_INFO_0_CY },
 	{ "logging", CATEGORY_LOGGING_LABEL_CY, CATEGORY_LOGGING_INFO_0_CY },
+	{ "amiibo", CATEGORY_AMIIBO_LABEL_CY, CATEGORY_AMIIBO_INFO_0_CY },
 	{ "graphic_packs", CATEGORY_GRAPHIC_PACKS_LABEL_CY, CATEGORY_GRAPHIC_PACKS_INFO_0_CY },
 	{ "cheats", CATEGORY_CHEATS_LABEL_CY, CATEGORY_CHEATS_INFO_0_CY },
 	{ NULL, NULL, NULL },
@@ -8539,6 +10023,151 @@ struct retro_core_option_v2_definition option_defs_cy[] = {
 		"disabled"
 	},
 	{
+		"cemu_amiibo_location",
+		CEMU_AMIIBO_LOCATION_LABEL_CY,
+		NULL,
+		CEMU_AMIIBO_LOCATION_INFO_0_CY,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the locations found.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_folder",
+		CEMU_AMIIBO_FOLDER_LABEL_CY,
+		NULL,
+		CEMU_AMIIBO_FOLDER_INFO_0_CY,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the folders found.
+			{ NULL, NULL },
+		},
+		"."
+	},
+	{
+		"cemu_amiibo_group",
+		CEMU_AMIIBO_GROUP_LABEL_CY,
+		NULL,
+		CEMU_AMIIBO_GROUP_INFO_0_CY,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the letters the folder's amiibo start with.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_file",
+		CATEGORY_AMIIBO_LABEL_CY,
+		NULL,
+		CEMU_AMIIBO_FILE_INFO_0_CY,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the .bin files in Amiibo Folder.
+			{ "none", OPTION_VAL_NONE_CY },
+			{ NULL, NULL },
+		},
+		"none"
+	},
+	{
+		"cemu_amiibo_refresh",
+		CEMU_AMIIBO_REFRESH_LABEL_CY,
+		NULL,
+		CEMU_AMIIBO_REFRESH_INFO_0_CY,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap",
+		CEMU_AMIIBO_TAP_LABEL_CY,
+		NULL,
+		CEMU_AMIIBO_TAP_INFO_0_CY,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_hold_time",
+		CEMU_AMIIBO_HOLD_TIME_LABEL_CY,
+		NULL,
+		CEMU_AMIIBO_HOLD_TIME_INFO_0_CY,
+		NULL,
+		"amiibo",
+		{
+			{ "0.5", OPTION_VAL_0_5_CY },
+			{ "1.5", OPTION_VAL_1_5_CY },
+			{ "3", OPTION_VAL_3_CY },
+			{ "5", OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_CY },
+			{ "10", OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_CY },
+			{ "30", OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_CY },
+			{ "until_removed", OPTION_VAL_UNTIL_REMOVED_CY },
+			{ NULL, NULL },
+		},
+		"1.5"
+	},
+	{
+		"cemu_amiibo_owner",
+		CEMU_AMIIBO_OWNER_LABEL_CY,
+		NULL,
+		CEMU_AMIIBO_OWNER_INFO_0_CY,
+		NULL,
+		"amiibo",
+		{
+			{ "account", OPTION_VAL_ACCOUNT_CY },
+			{ "disabled", OPTION_VAL_DISABLED_CY },
+			{ NULL, NULL },
+		},
+		"account"
+	},
+	{
+		"cemu_amiibo_remove",
+		CEMU_AMIIBO_REMOVE_LABEL_CY,
+		NULL,
+		CEMU_AMIIBO_REMOVE_INFO_0_CY,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap_button",
+		CEMU_AMIIBO_TAP_BUTTON_LABEL_CY,
+		NULL,
+		CEMU_AMIIBO_TAP_BUTTON_INFO_0_CY,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "Select + L", OPTION_VAL_SELECT_L_CY },
+			{ "Select + R", OPTION_VAL_SELECT_R_CY },
+			{ "Select + L2", OPTION_VAL_SELECT_L2_CY },
+			{ "Select + R2", OPTION_VAL_SELECT_R2_CY },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
 		"cemu_emulate_skylander_portal",
 		CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_CY,
 		NULL,
@@ -8601,6 +10230,8 @@ struct retro_core_options_v2 options_cy = {
 #define CATEGORY_CORE_INFO_0_DA NULL
 #define CATEGORY_LOGGING_LABEL_DA "Logning"
 #define CATEGORY_LOGGING_INFO_0_DA NULL
+#define CATEGORY_AMIIBO_LABEL_DA NULL
+#define CATEGORY_AMIIBO_INFO_0_DA NULL
 #define CATEGORY_GRAPHIC_PACKS_LABEL_DA NULL
 #define CATEGORY_GRAPHIC_PACKS_INFO_0_DA NULL
 #define CATEGORY_CHEATS_LABEL_DA NULL
@@ -8739,6 +10370,39 @@ struct retro_core_options_v2 options_cy = {
 #define CEMU_LOG_THREAD_TIME_INFO_0_DA NULL
 #define CEMU_DUMP_SHADERS_LABEL_DA NULL
 #define CEMU_DUMP_SHADERS_INFO_0_DA NULL
+#define CEMU_AMIIBO_LOCATION_LABEL_DA NULL
+#define CEMU_AMIIBO_LOCATION_INFO_0_DA NULL
+#define CEMU_AMIIBO_FOLDER_LABEL_DA NULL
+#define CEMU_AMIIBO_FOLDER_INFO_0_DA NULL
+#define CEMU_AMIIBO_GROUP_LABEL_DA NULL
+#define CEMU_AMIIBO_GROUP_INFO_0_DA NULL
+#define CEMU_AMIIBO_FILE_INFO_0_DA NULL
+#define OPTION_VAL_NONE_DA NULL
+#define CEMU_AMIIBO_REFRESH_LABEL_DA NULL
+#define CEMU_AMIIBO_REFRESH_INFO_0_DA NULL
+#define CEMU_AMIIBO_TAP_LABEL_DA NULL
+#define CEMU_AMIIBO_TAP_INFO_0_DA NULL
+#define CEMU_AMIIBO_HOLD_TIME_LABEL_DA NULL
+#define CEMU_AMIIBO_HOLD_TIME_INFO_0_DA NULL
+#define OPTION_VAL_0_5_DA NULL
+#define OPTION_VAL_1_5_DA NULL
+#define OPTION_VAL_3_DA NULL
+#define OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_DA NULL
+#define OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_DA NULL
+#define OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_DA NULL
+#define OPTION_VAL_UNTIL_REMOVED_DA NULL
+#define CEMU_AMIIBO_OWNER_LABEL_DA NULL
+#define CEMU_AMIIBO_OWNER_INFO_0_DA NULL
+#define OPTION_VAL_ACCOUNT_DA NULL
+#define OPTION_VAL_DISABLED_DA NULL
+#define CEMU_AMIIBO_REMOVE_LABEL_DA NULL
+#define CEMU_AMIIBO_REMOVE_INFO_0_DA NULL
+#define CEMU_AMIIBO_TAP_BUTTON_LABEL_DA NULL
+#define CEMU_AMIIBO_TAP_BUTTON_INFO_0_DA NULL
+#define OPTION_VAL_SELECT_L_DA NULL
+#define OPTION_VAL_SELECT_R_DA NULL
+#define OPTION_VAL_SELECT_L2_DA NULL
+#define OPTION_VAL_SELECT_R2_DA NULL
 #define CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_DA NULL
 #define CEMU_EMULATE_INFINITY_BASE_LABEL_DA NULL
 #define CEMU_EMULATE_DIMENSIONS_TOYPAD_LABEL_DA NULL
@@ -8754,6 +10418,7 @@ struct retro_core_option_v2_category option_cats_da[] = {
 	{ "title_manager", CATEGORY_TITLE_MANAGER_LABEL_DA, CATEGORY_TITLE_MANAGER_INFO_0_DA },
 	{ "core", CATEGORY_CORE_LABEL_DA, CATEGORY_CORE_INFO_0_DA },
 	{ "logging", CATEGORY_LOGGING_LABEL_DA, CATEGORY_LOGGING_INFO_0_DA },
+	{ "amiibo", CATEGORY_AMIIBO_LABEL_DA, CATEGORY_AMIIBO_INFO_0_DA },
 	{ "graphic_packs", CATEGORY_GRAPHIC_PACKS_LABEL_DA, CATEGORY_GRAPHIC_PACKS_INFO_0_DA },
 	{ "cheats", CATEGORY_CHEATS_LABEL_DA, CATEGORY_CHEATS_INFO_0_DA },
 	{ NULL, NULL, NULL },
@@ -9489,6 +11154,151 @@ struct retro_core_option_v2_definition option_defs_da[] = {
 		"disabled"
 	},
 	{
+		"cemu_amiibo_location",
+		CEMU_AMIIBO_LOCATION_LABEL_DA,
+		NULL,
+		CEMU_AMIIBO_LOCATION_INFO_0_DA,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the locations found.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_folder",
+		CEMU_AMIIBO_FOLDER_LABEL_DA,
+		NULL,
+		CEMU_AMIIBO_FOLDER_INFO_0_DA,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the folders found.
+			{ NULL, NULL },
+		},
+		"."
+	},
+	{
+		"cemu_amiibo_group",
+		CEMU_AMIIBO_GROUP_LABEL_DA,
+		NULL,
+		CEMU_AMIIBO_GROUP_INFO_0_DA,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the letters the folder's amiibo start with.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_file",
+		CATEGORY_AMIIBO_LABEL_DA,
+		NULL,
+		CEMU_AMIIBO_FILE_INFO_0_DA,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the .bin files in Amiibo Folder.
+			{ "none", OPTION_VAL_NONE_DA },
+			{ NULL, NULL },
+		},
+		"none"
+	},
+	{
+		"cemu_amiibo_refresh",
+		CEMU_AMIIBO_REFRESH_LABEL_DA,
+		NULL,
+		CEMU_AMIIBO_REFRESH_INFO_0_DA,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap",
+		CEMU_AMIIBO_TAP_LABEL_DA,
+		NULL,
+		CEMU_AMIIBO_TAP_INFO_0_DA,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_hold_time",
+		CEMU_AMIIBO_HOLD_TIME_LABEL_DA,
+		NULL,
+		CEMU_AMIIBO_HOLD_TIME_INFO_0_DA,
+		NULL,
+		"amiibo",
+		{
+			{ "0.5", OPTION_VAL_0_5_DA },
+			{ "1.5", OPTION_VAL_1_5_DA },
+			{ "3", OPTION_VAL_3_DA },
+			{ "5", OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_DA },
+			{ "10", OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_DA },
+			{ "30", OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_DA },
+			{ "until_removed", OPTION_VAL_UNTIL_REMOVED_DA },
+			{ NULL, NULL },
+		},
+		"1.5"
+	},
+	{
+		"cemu_amiibo_owner",
+		CEMU_AMIIBO_OWNER_LABEL_DA,
+		NULL,
+		CEMU_AMIIBO_OWNER_INFO_0_DA,
+		NULL,
+		"amiibo",
+		{
+			{ "account", OPTION_VAL_ACCOUNT_DA },
+			{ "disabled", OPTION_VAL_DISABLED_DA },
+			{ NULL, NULL },
+		},
+		"account"
+	},
+	{
+		"cemu_amiibo_remove",
+		CEMU_AMIIBO_REMOVE_LABEL_DA,
+		NULL,
+		CEMU_AMIIBO_REMOVE_INFO_0_DA,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap_button",
+		CEMU_AMIIBO_TAP_BUTTON_LABEL_DA,
+		NULL,
+		CEMU_AMIIBO_TAP_BUTTON_INFO_0_DA,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "Select + L", OPTION_VAL_SELECT_L_DA },
+			{ "Select + R", OPTION_VAL_SELECT_R_DA },
+			{ "Select + L2", OPTION_VAL_SELECT_L2_DA },
+			{ "Select + R2", OPTION_VAL_SELECT_R2_DA },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
 		"cemu_emulate_skylander_portal",
 		CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_DA,
 		NULL,
@@ -9551,6 +11361,8 @@ struct retro_core_options_v2 options_da = {
 #define CATEGORY_CORE_INFO_0_DE "Optionen dieses Cores, die Cemu als eigenständige Anwendung nicht bietet."
 #define CATEGORY_LOGGING_LABEL_DE "Protokollierung"
 #define CATEGORY_LOGGING_INFO_0_DE "Zusätzliche Protokollausgabe zur Diagnose von Problemen."
+#define CATEGORY_AMIIBO_LABEL_DE NULL
+#define CATEGORY_AMIIBO_INFO_0_DE NULL
 #define CATEGORY_GRAPHIC_PACKS_LABEL_DE "Grafikpakete (Neustart)"
 #define CATEGORY_GRAPHIC_PACKS_INFO_0_DE "Grafikpakete und ihre Voreinstellungen für das geladene Spiel. Eigene Pakete und bearbeitete Kopien der integrierten Pakete gehören in system/Cemu/customGraphicPacks."
 #define CATEGORY_CHEATS_LABEL_DE "Cheats (Neustart)"
@@ -9689,6 +11501,39 @@ struct retro_core_options_v2 options_da = {
 #define CEMU_LOG_THREAD_TIME_INFO_0_DE "Einmal pro Sekunde wird erfasst, wie stark die Threads der emulierten PowerPC-Kerne, der GPU-Thread und der Frontend-Thread ausgelastet waren – jeweils als Anteil der Auslastung eines Host-Kerns. Ein Thread mit nahezu 100 % Auslastung ist derjenige, auf den ein langsames Spiel wartet."
 #define CEMU_DUMP_SHADERS_LABEL_DE "Shader dumpen (Debuggen)"
 #define CEMU_DUMP_SHADERS_INFO_0_DE "Schreibt den Quelltext jedes vom Spiel verwendeten Shaders nach system/Cemu/dump/shaders. Die Dateien werden nach ihren Hashes benannt, wie sie in log.txt erscheinen. Zum Melden von Shadern, die auf einer bestimmten GPU fehlschlagen oder fehlerhaft dargestellt werden. Verlangsamt die Shaderkompilierung und füllt den Ordner schnell, daher anschließend wieder deaktivieren."
+#define CEMU_AMIIBO_LOCATION_LABEL_DE NULL
+#define CEMU_AMIIBO_LOCATION_INFO_0_DE NULL
+#define CEMU_AMIIBO_FOLDER_LABEL_DE NULL
+#define CEMU_AMIIBO_FOLDER_INFO_0_DE NULL
+#define CEMU_AMIIBO_GROUP_LABEL_DE NULL
+#define CEMU_AMIIBO_GROUP_INFO_0_DE NULL
+#define CEMU_AMIIBO_FILE_INFO_0_DE NULL
+#define OPTION_VAL_NONE_DE "Nein"
+#define CEMU_AMIIBO_REFRESH_LABEL_DE NULL
+#define CEMU_AMIIBO_REFRESH_INFO_0_DE NULL
+#define CEMU_AMIIBO_TAP_LABEL_DE NULL
+#define CEMU_AMIIBO_TAP_INFO_0_DE NULL
+#define CEMU_AMIIBO_HOLD_TIME_LABEL_DE NULL
+#define CEMU_AMIIBO_HOLD_TIME_INFO_0_DE NULL
+#define OPTION_VAL_0_5_DE "0,5 Sekunden"
+#define OPTION_VAL_1_5_DE "1,5 Sekunden (Standalone)"
+#define OPTION_VAL_3_DE "3 Sekunden"
+#define OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_DE "5 Sekunden"
+#define OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_DE "10 Sekunden"
+#define OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_DE "30 Sekunden"
+#define OPTION_VAL_UNTIL_REMOVED_DE NULL
+#define CEMU_AMIIBO_OWNER_LABEL_DE NULL
+#define CEMU_AMIIBO_OWNER_INFO_0_DE NULL
+#define OPTION_VAL_ACCOUNT_DE NULL
+#define OPTION_VAL_DISABLED_DE NULL
+#define CEMU_AMIIBO_REMOVE_LABEL_DE NULL
+#define CEMU_AMIIBO_REMOVE_INFO_0_DE NULL
+#define CEMU_AMIIBO_TAP_BUTTON_LABEL_DE NULL
+#define CEMU_AMIIBO_TAP_BUTTON_INFO_0_DE NULL
+#define OPTION_VAL_SELECT_L_DE NULL
+#define OPTION_VAL_SELECT_R_DE NULL
+#define OPTION_VAL_SELECT_L2_DE NULL
+#define OPTION_VAL_SELECT_R2_DE NULL
 #define CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_DE "Skylanders Portal of Power emulieren (Neustart)"
 #define CEMU_EMULATE_INFINITY_BASE_LABEL_DE "Infinity Base emulieren (Neustart)"
 #define CEMU_EMULATE_DIMENSIONS_TOYPAD_LABEL_DE "Dimensions Toy Pad emulieren (Neustart)"
@@ -9704,6 +11549,7 @@ struct retro_core_option_v2_category option_cats_de[] = {
 	{ "title_manager", CATEGORY_TITLE_MANAGER_LABEL_DE, CATEGORY_TITLE_MANAGER_INFO_0_DE },
 	{ "core", CATEGORY_CORE_LABEL_DE, CATEGORY_CORE_INFO_0_DE },
 	{ "logging", CATEGORY_LOGGING_LABEL_DE, CATEGORY_LOGGING_INFO_0_DE },
+	{ "amiibo", CATEGORY_AMIIBO_LABEL_DE, CATEGORY_AMIIBO_INFO_0_DE },
 	{ "graphic_packs", CATEGORY_GRAPHIC_PACKS_LABEL_DE, CATEGORY_GRAPHIC_PACKS_INFO_0_DE },
 	{ "cheats", CATEGORY_CHEATS_LABEL_DE, CATEGORY_CHEATS_INFO_0_DE },
 	{ NULL, NULL, NULL },
@@ -10439,6 +12285,151 @@ struct retro_core_option_v2_definition option_defs_de[] = {
 		"disabled"
 	},
 	{
+		"cemu_amiibo_location",
+		CEMU_AMIIBO_LOCATION_LABEL_DE,
+		NULL,
+		CEMU_AMIIBO_LOCATION_INFO_0_DE,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the locations found.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_folder",
+		CEMU_AMIIBO_FOLDER_LABEL_DE,
+		NULL,
+		CEMU_AMIIBO_FOLDER_INFO_0_DE,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the folders found.
+			{ NULL, NULL },
+		},
+		"."
+	},
+	{
+		"cemu_amiibo_group",
+		CEMU_AMIIBO_GROUP_LABEL_DE,
+		NULL,
+		CEMU_AMIIBO_GROUP_INFO_0_DE,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the letters the folder's amiibo start with.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_file",
+		CATEGORY_AMIIBO_LABEL_DE,
+		NULL,
+		CEMU_AMIIBO_FILE_INFO_0_DE,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the .bin files in Amiibo Folder.
+			{ "none", OPTION_VAL_NONE_DE },
+			{ NULL, NULL },
+		},
+		"none"
+	},
+	{
+		"cemu_amiibo_refresh",
+		CEMU_AMIIBO_REFRESH_LABEL_DE,
+		NULL,
+		CEMU_AMIIBO_REFRESH_INFO_0_DE,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap",
+		CEMU_AMIIBO_TAP_LABEL_DE,
+		NULL,
+		CEMU_AMIIBO_TAP_INFO_0_DE,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_hold_time",
+		CEMU_AMIIBO_HOLD_TIME_LABEL_DE,
+		NULL,
+		CEMU_AMIIBO_HOLD_TIME_INFO_0_DE,
+		NULL,
+		"amiibo",
+		{
+			{ "0.5", OPTION_VAL_0_5_DE },
+			{ "1.5", OPTION_VAL_1_5_DE },
+			{ "3", OPTION_VAL_3_DE },
+			{ "5", OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_DE },
+			{ "10", OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_DE },
+			{ "30", OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_DE },
+			{ "until_removed", OPTION_VAL_UNTIL_REMOVED_DE },
+			{ NULL, NULL },
+		},
+		"1.5"
+	},
+	{
+		"cemu_amiibo_owner",
+		CEMU_AMIIBO_OWNER_LABEL_DE,
+		NULL,
+		CEMU_AMIIBO_OWNER_INFO_0_DE,
+		NULL,
+		"amiibo",
+		{
+			{ "account", OPTION_VAL_ACCOUNT_DE },
+			{ "disabled", OPTION_VAL_DISABLED_DE },
+			{ NULL, NULL },
+		},
+		"account"
+	},
+	{
+		"cemu_amiibo_remove",
+		CEMU_AMIIBO_REMOVE_LABEL_DE,
+		NULL,
+		CEMU_AMIIBO_REMOVE_INFO_0_DE,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap_button",
+		CEMU_AMIIBO_TAP_BUTTON_LABEL_DE,
+		NULL,
+		CEMU_AMIIBO_TAP_BUTTON_INFO_0_DE,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "Select + L", OPTION_VAL_SELECT_L_DE },
+			{ "Select + R", OPTION_VAL_SELECT_R_DE },
+			{ "Select + L2", OPTION_VAL_SELECT_L2_DE },
+			{ "Select + R2", OPTION_VAL_SELECT_R2_DE },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
 		"cemu_emulate_skylander_portal",
 		CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_DE,
 		NULL,
@@ -10501,6 +12492,8 @@ struct retro_core_options_v2 options_de = {
 #define CATEGORY_CORE_INFO_0_EL NULL
 #define CATEGORY_LOGGING_LABEL_EL "Αρχείο Καταγραφής"
 #define CATEGORY_LOGGING_INFO_0_EL NULL
+#define CATEGORY_AMIIBO_LABEL_EL NULL
+#define CATEGORY_AMIIBO_INFO_0_EL NULL
 #define CATEGORY_GRAPHIC_PACKS_LABEL_EL NULL
 #define CATEGORY_GRAPHIC_PACKS_INFO_0_EL NULL
 #define CATEGORY_CHEATS_LABEL_EL NULL
@@ -10639,6 +12632,39 @@ struct retro_core_options_v2 options_de = {
 #define CEMU_LOG_THREAD_TIME_INFO_0_EL NULL
 #define CEMU_DUMP_SHADERS_LABEL_EL NULL
 #define CEMU_DUMP_SHADERS_INFO_0_EL NULL
+#define CEMU_AMIIBO_LOCATION_LABEL_EL NULL
+#define CEMU_AMIIBO_LOCATION_INFO_0_EL NULL
+#define CEMU_AMIIBO_FOLDER_LABEL_EL NULL
+#define CEMU_AMIIBO_FOLDER_INFO_0_EL NULL
+#define CEMU_AMIIBO_GROUP_LABEL_EL NULL
+#define CEMU_AMIIBO_GROUP_INFO_0_EL NULL
+#define CEMU_AMIIBO_FILE_INFO_0_EL NULL
+#define OPTION_VAL_NONE_EL "Κανείς"
+#define CEMU_AMIIBO_REFRESH_LABEL_EL NULL
+#define CEMU_AMIIBO_REFRESH_INFO_0_EL NULL
+#define CEMU_AMIIBO_TAP_LABEL_EL NULL
+#define CEMU_AMIIBO_TAP_INFO_0_EL NULL
+#define CEMU_AMIIBO_HOLD_TIME_LABEL_EL NULL
+#define CEMU_AMIIBO_HOLD_TIME_INFO_0_EL NULL
+#define OPTION_VAL_0_5_EL NULL
+#define OPTION_VAL_1_5_EL NULL
+#define OPTION_VAL_3_EL NULL
+#define OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_EL NULL
+#define OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_EL NULL
+#define OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_EL NULL
+#define OPTION_VAL_UNTIL_REMOVED_EL NULL
+#define CEMU_AMIIBO_OWNER_LABEL_EL NULL
+#define CEMU_AMIIBO_OWNER_INFO_0_EL NULL
+#define OPTION_VAL_ACCOUNT_EL NULL
+#define OPTION_VAL_DISABLED_EL NULL
+#define CEMU_AMIIBO_REMOVE_LABEL_EL NULL
+#define CEMU_AMIIBO_REMOVE_INFO_0_EL NULL
+#define CEMU_AMIIBO_TAP_BUTTON_LABEL_EL NULL
+#define CEMU_AMIIBO_TAP_BUTTON_INFO_0_EL NULL
+#define OPTION_VAL_SELECT_L_EL NULL
+#define OPTION_VAL_SELECT_R_EL NULL
+#define OPTION_VAL_SELECT_L2_EL NULL
+#define OPTION_VAL_SELECT_R2_EL NULL
 #define CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_EL NULL
 #define CEMU_EMULATE_INFINITY_BASE_LABEL_EL NULL
 #define CEMU_EMULATE_DIMENSIONS_TOYPAD_LABEL_EL NULL
@@ -10654,6 +12680,7 @@ struct retro_core_option_v2_category option_cats_el[] = {
 	{ "title_manager", CATEGORY_TITLE_MANAGER_LABEL_EL, CATEGORY_TITLE_MANAGER_INFO_0_EL },
 	{ "core", CATEGORY_CORE_LABEL_EL, CATEGORY_CORE_INFO_0_EL },
 	{ "logging", CATEGORY_LOGGING_LABEL_EL, CATEGORY_LOGGING_INFO_0_EL },
+	{ "amiibo", CATEGORY_AMIIBO_LABEL_EL, CATEGORY_AMIIBO_INFO_0_EL },
 	{ "graphic_packs", CATEGORY_GRAPHIC_PACKS_LABEL_EL, CATEGORY_GRAPHIC_PACKS_INFO_0_EL },
 	{ "cheats", CATEGORY_CHEATS_LABEL_EL, CATEGORY_CHEATS_INFO_0_EL },
 	{ NULL, NULL, NULL },
@@ -11389,6 +13416,151 @@ struct retro_core_option_v2_definition option_defs_el[] = {
 		"disabled"
 	},
 	{
+		"cemu_amiibo_location",
+		CEMU_AMIIBO_LOCATION_LABEL_EL,
+		NULL,
+		CEMU_AMIIBO_LOCATION_INFO_0_EL,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the locations found.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_folder",
+		CEMU_AMIIBO_FOLDER_LABEL_EL,
+		NULL,
+		CEMU_AMIIBO_FOLDER_INFO_0_EL,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the folders found.
+			{ NULL, NULL },
+		},
+		"."
+	},
+	{
+		"cemu_amiibo_group",
+		CEMU_AMIIBO_GROUP_LABEL_EL,
+		NULL,
+		CEMU_AMIIBO_GROUP_INFO_0_EL,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the letters the folder's amiibo start with.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_file",
+		CATEGORY_AMIIBO_LABEL_EL,
+		NULL,
+		CEMU_AMIIBO_FILE_INFO_0_EL,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the .bin files in Amiibo Folder.
+			{ "none", OPTION_VAL_NONE_EL },
+			{ NULL, NULL },
+		},
+		"none"
+	},
+	{
+		"cemu_amiibo_refresh",
+		CEMU_AMIIBO_REFRESH_LABEL_EL,
+		NULL,
+		CEMU_AMIIBO_REFRESH_INFO_0_EL,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap",
+		CEMU_AMIIBO_TAP_LABEL_EL,
+		NULL,
+		CEMU_AMIIBO_TAP_INFO_0_EL,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_hold_time",
+		CEMU_AMIIBO_HOLD_TIME_LABEL_EL,
+		NULL,
+		CEMU_AMIIBO_HOLD_TIME_INFO_0_EL,
+		NULL,
+		"amiibo",
+		{
+			{ "0.5", OPTION_VAL_0_5_EL },
+			{ "1.5", OPTION_VAL_1_5_EL },
+			{ "3", OPTION_VAL_3_EL },
+			{ "5", OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_EL },
+			{ "10", OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_EL },
+			{ "30", OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_EL },
+			{ "until_removed", OPTION_VAL_UNTIL_REMOVED_EL },
+			{ NULL, NULL },
+		},
+		"1.5"
+	},
+	{
+		"cemu_amiibo_owner",
+		CEMU_AMIIBO_OWNER_LABEL_EL,
+		NULL,
+		CEMU_AMIIBO_OWNER_INFO_0_EL,
+		NULL,
+		"amiibo",
+		{
+			{ "account", OPTION_VAL_ACCOUNT_EL },
+			{ "disabled", OPTION_VAL_DISABLED_EL },
+			{ NULL, NULL },
+		},
+		"account"
+	},
+	{
+		"cemu_amiibo_remove",
+		CEMU_AMIIBO_REMOVE_LABEL_EL,
+		NULL,
+		CEMU_AMIIBO_REMOVE_INFO_0_EL,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap_button",
+		CEMU_AMIIBO_TAP_BUTTON_LABEL_EL,
+		NULL,
+		CEMU_AMIIBO_TAP_BUTTON_INFO_0_EL,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "Select + L", OPTION_VAL_SELECT_L_EL },
+			{ "Select + R", OPTION_VAL_SELECT_R_EL },
+			{ "Select + L2", OPTION_VAL_SELECT_L2_EL },
+			{ "Select + R2", OPTION_VAL_SELECT_R2_EL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
 		"cemu_emulate_skylander_portal",
 		CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_EL,
 		NULL,
@@ -11451,6 +13623,8 @@ struct retro_core_options_v2 options_el = {
 #define CATEGORY_CORE_INFO_0_EN NULL
 #define CATEGORY_LOGGING_LABEL_EN NULL
 #define CATEGORY_LOGGING_INFO_0_EN NULL
+#define CATEGORY_AMIIBO_LABEL_EN NULL
+#define CATEGORY_AMIIBO_INFO_0_EN NULL
 #define CATEGORY_GRAPHIC_PACKS_LABEL_EN NULL
 #define CATEGORY_GRAPHIC_PACKS_INFO_0_EN NULL
 #define CATEGORY_CHEATS_LABEL_EN NULL
@@ -11589,6 +13763,39 @@ struct retro_core_options_v2 options_el = {
 #define CEMU_LOG_THREAD_TIME_INFO_0_EN NULL
 #define CEMU_DUMP_SHADERS_LABEL_EN NULL
 #define CEMU_DUMP_SHADERS_INFO_0_EN NULL
+#define CEMU_AMIIBO_LOCATION_LABEL_EN NULL
+#define CEMU_AMIIBO_LOCATION_INFO_0_EN NULL
+#define CEMU_AMIIBO_FOLDER_LABEL_EN NULL
+#define CEMU_AMIIBO_FOLDER_INFO_0_EN NULL
+#define CEMU_AMIIBO_GROUP_LABEL_EN NULL
+#define CEMU_AMIIBO_GROUP_INFO_0_EN NULL
+#define CEMU_AMIIBO_FILE_INFO_0_EN NULL
+#define OPTION_VAL_NONE_EN NULL
+#define CEMU_AMIIBO_REFRESH_LABEL_EN NULL
+#define CEMU_AMIIBO_REFRESH_INFO_0_EN NULL
+#define CEMU_AMIIBO_TAP_LABEL_EN NULL
+#define CEMU_AMIIBO_TAP_INFO_0_EN NULL
+#define CEMU_AMIIBO_HOLD_TIME_LABEL_EN NULL
+#define CEMU_AMIIBO_HOLD_TIME_INFO_0_EN NULL
+#define OPTION_VAL_0_5_EN NULL
+#define OPTION_VAL_1_5_EN NULL
+#define OPTION_VAL_3_EN NULL
+#define OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_EN NULL
+#define OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_EN NULL
+#define OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_EN NULL
+#define OPTION_VAL_UNTIL_REMOVED_EN NULL
+#define CEMU_AMIIBO_OWNER_LABEL_EN NULL
+#define CEMU_AMIIBO_OWNER_INFO_0_EN NULL
+#define OPTION_VAL_ACCOUNT_EN NULL
+#define OPTION_VAL_DISABLED_EN NULL
+#define CEMU_AMIIBO_REMOVE_LABEL_EN NULL
+#define CEMU_AMIIBO_REMOVE_INFO_0_EN NULL
+#define CEMU_AMIIBO_TAP_BUTTON_LABEL_EN NULL
+#define CEMU_AMIIBO_TAP_BUTTON_INFO_0_EN NULL
+#define OPTION_VAL_SELECT_L_EN NULL
+#define OPTION_VAL_SELECT_R_EN NULL
+#define OPTION_VAL_SELECT_L2_EN NULL
+#define OPTION_VAL_SELECT_R2_EN NULL
 #define CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_EN NULL
 #define CEMU_EMULATE_INFINITY_BASE_LABEL_EN NULL
 #define CEMU_EMULATE_DIMENSIONS_TOYPAD_LABEL_EN NULL
@@ -11604,6 +13811,7 @@ struct retro_core_option_v2_category option_cats_en[] = {
 	{ "title_manager", CATEGORY_TITLE_MANAGER_LABEL_EN, CATEGORY_TITLE_MANAGER_INFO_0_EN },
 	{ "core", CATEGORY_CORE_LABEL_EN, CATEGORY_CORE_INFO_0_EN },
 	{ "logging", CATEGORY_LOGGING_LABEL_EN, CATEGORY_LOGGING_INFO_0_EN },
+	{ "amiibo", CATEGORY_AMIIBO_LABEL_EN, CATEGORY_AMIIBO_INFO_0_EN },
 	{ "graphic_packs", CATEGORY_GRAPHIC_PACKS_LABEL_EN, CATEGORY_GRAPHIC_PACKS_INFO_0_EN },
 	{ "cheats", CATEGORY_CHEATS_LABEL_EN, CATEGORY_CHEATS_INFO_0_EN },
 	{ NULL, NULL, NULL },
@@ -12339,6 +14547,151 @@ struct retro_core_option_v2_definition option_defs_en[] = {
 		"disabled"
 	},
 	{
+		"cemu_amiibo_location",
+		CEMU_AMIIBO_LOCATION_LABEL_EN,
+		NULL,
+		CEMU_AMIIBO_LOCATION_INFO_0_EN,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the locations found.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_folder",
+		CEMU_AMIIBO_FOLDER_LABEL_EN,
+		NULL,
+		CEMU_AMIIBO_FOLDER_INFO_0_EN,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the folders found.
+			{ NULL, NULL },
+		},
+		"."
+	},
+	{
+		"cemu_amiibo_group",
+		CEMU_AMIIBO_GROUP_LABEL_EN,
+		NULL,
+		CEMU_AMIIBO_GROUP_INFO_0_EN,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the letters the folder's amiibo start with.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_file",
+		CATEGORY_AMIIBO_LABEL_EN,
+		NULL,
+		CEMU_AMIIBO_FILE_INFO_0_EN,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the .bin files in Amiibo Folder.
+			{ "none", OPTION_VAL_NONE_EN },
+			{ NULL, NULL },
+		},
+		"none"
+	},
+	{
+		"cemu_amiibo_refresh",
+		CEMU_AMIIBO_REFRESH_LABEL_EN,
+		NULL,
+		CEMU_AMIIBO_REFRESH_INFO_0_EN,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap",
+		CEMU_AMIIBO_TAP_LABEL_EN,
+		NULL,
+		CEMU_AMIIBO_TAP_INFO_0_EN,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_hold_time",
+		CEMU_AMIIBO_HOLD_TIME_LABEL_EN,
+		NULL,
+		CEMU_AMIIBO_HOLD_TIME_INFO_0_EN,
+		NULL,
+		"amiibo",
+		{
+			{ "0.5", OPTION_VAL_0_5_EN },
+			{ "1.5", OPTION_VAL_1_5_EN },
+			{ "3", OPTION_VAL_3_EN },
+			{ "5", OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_EN },
+			{ "10", OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_EN },
+			{ "30", OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_EN },
+			{ "until_removed", OPTION_VAL_UNTIL_REMOVED_EN },
+			{ NULL, NULL },
+		},
+		"1.5"
+	},
+	{
+		"cemu_amiibo_owner",
+		CEMU_AMIIBO_OWNER_LABEL_EN,
+		NULL,
+		CEMU_AMIIBO_OWNER_INFO_0_EN,
+		NULL,
+		"amiibo",
+		{
+			{ "account", OPTION_VAL_ACCOUNT_EN },
+			{ "disabled", OPTION_VAL_DISABLED_EN },
+			{ NULL, NULL },
+		},
+		"account"
+	},
+	{
+		"cemu_amiibo_remove",
+		CEMU_AMIIBO_REMOVE_LABEL_EN,
+		NULL,
+		CEMU_AMIIBO_REMOVE_INFO_0_EN,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap_button",
+		CEMU_AMIIBO_TAP_BUTTON_LABEL_EN,
+		NULL,
+		CEMU_AMIIBO_TAP_BUTTON_INFO_0_EN,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "Select + L", OPTION_VAL_SELECT_L_EN },
+			{ "Select + R", OPTION_VAL_SELECT_R_EN },
+			{ "Select + L2", OPTION_VAL_SELECT_L2_EN },
+			{ "Select + R2", OPTION_VAL_SELECT_R2_EN },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
 		"cemu_emulate_skylander_portal",
 		CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_EN,
 		NULL,
@@ -12401,6 +14754,8 @@ struct retro_core_options_v2 options_en = {
 #define CATEGORY_CORE_INFO_0_EO NULL
 #define CATEGORY_LOGGING_LABEL_EO "Protokolado"
 #define CATEGORY_LOGGING_INFO_0_EO NULL
+#define CATEGORY_AMIIBO_LABEL_EO NULL
+#define CATEGORY_AMIIBO_INFO_0_EO NULL
 #define CATEGORY_GRAPHIC_PACKS_LABEL_EO NULL
 #define CATEGORY_GRAPHIC_PACKS_INFO_0_EO NULL
 #define CATEGORY_CHEATS_LABEL_EO NULL
@@ -12539,6 +14894,39 @@ struct retro_core_options_v2 options_en = {
 #define CEMU_LOG_THREAD_TIME_INFO_0_EO NULL
 #define CEMU_DUMP_SHADERS_LABEL_EO NULL
 #define CEMU_DUMP_SHADERS_INFO_0_EO NULL
+#define CEMU_AMIIBO_LOCATION_LABEL_EO NULL
+#define CEMU_AMIIBO_LOCATION_INFO_0_EO NULL
+#define CEMU_AMIIBO_FOLDER_LABEL_EO NULL
+#define CEMU_AMIIBO_FOLDER_INFO_0_EO NULL
+#define CEMU_AMIIBO_GROUP_LABEL_EO NULL
+#define CEMU_AMIIBO_GROUP_INFO_0_EO NULL
+#define CEMU_AMIIBO_FILE_INFO_0_EO NULL
+#define OPTION_VAL_NONE_EO "Neniom"
+#define CEMU_AMIIBO_REFRESH_LABEL_EO NULL
+#define CEMU_AMIIBO_REFRESH_INFO_0_EO NULL
+#define CEMU_AMIIBO_TAP_LABEL_EO NULL
+#define CEMU_AMIIBO_TAP_INFO_0_EO NULL
+#define CEMU_AMIIBO_HOLD_TIME_LABEL_EO NULL
+#define CEMU_AMIIBO_HOLD_TIME_INFO_0_EO NULL
+#define OPTION_VAL_0_5_EO NULL
+#define OPTION_VAL_1_5_EO NULL
+#define OPTION_VAL_3_EO NULL
+#define OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_EO NULL
+#define OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_EO NULL
+#define OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_EO NULL
+#define OPTION_VAL_UNTIL_REMOVED_EO NULL
+#define CEMU_AMIIBO_OWNER_LABEL_EO NULL
+#define CEMU_AMIIBO_OWNER_INFO_0_EO NULL
+#define OPTION_VAL_ACCOUNT_EO NULL
+#define OPTION_VAL_DISABLED_EO NULL
+#define CEMU_AMIIBO_REMOVE_LABEL_EO NULL
+#define CEMU_AMIIBO_REMOVE_INFO_0_EO NULL
+#define CEMU_AMIIBO_TAP_BUTTON_LABEL_EO NULL
+#define CEMU_AMIIBO_TAP_BUTTON_INFO_0_EO NULL
+#define OPTION_VAL_SELECT_L_EO NULL
+#define OPTION_VAL_SELECT_R_EO NULL
+#define OPTION_VAL_SELECT_L2_EO NULL
+#define OPTION_VAL_SELECT_R2_EO NULL
 #define CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_EO NULL
 #define CEMU_EMULATE_INFINITY_BASE_LABEL_EO NULL
 #define CEMU_EMULATE_DIMENSIONS_TOYPAD_LABEL_EO NULL
@@ -12554,6 +14942,7 @@ struct retro_core_option_v2_category option_cats_eo[] = {
 	{ "title_manager", CATEGORY_TITLE_MANAGER_LABEL_EO, CATEGORY_TITLE_MANAGER_INFO_0_EO },
 	{ "core", CATEGORY_CORE_LABEL_EO, CATEGORY_CORE_INFO_0_EO },
 	{ "logging", CATEGORY_LOGGING_LABEL_EO, CATEGORY_LOGGING_INFO_0_EO },
+	{ "amiibo", CATEGORY_AMIIBO_LABEL_EO, CATEGORY_AMIIBO_INFO_0_EO },
 	{ "graphic_packs", CATEGORY_GRAPHIC_PACKS_LABEL_EO, CATEGORY_GRAPHIC_PACKS_INFO_0_EO },
 	{ "cheats", CATEGORY_CHEATS_LABEL_EO, CATEGORY_CHEATS_INFO_0_EO },
 	{ NULL, NULL, NULL },
@@ -13289,6 +15678,151 @@ struct retro_core_option_v2_definition option_defs_eo[] = {
 		"disabled"
 	},
 	{
+		"cemu_amiibo_location",
+		CEMU_AMIIBO_LOCATION_LABEL_EO,
+		NULL,
+		CEMU_AMIIBO_LOCATION_INFO_0_EO,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the locations found.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_folder",
+		CEMU_AMIIBO_FOLDER_LABEL_EO,
+		NULL,
+		CEMU_AMIIBO_FOLDER_INFO_0_EO,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the folders found.
+			{ NULL, NULL },
+		},
+		"."
+	},
+	{
+		"cemu_amiibo_group",
+		CEMU_AMIIBO_GROUP_LABEL_EO,
+		NULL,
+		CEMU_AMIIBO_GROUP_INFO_0_EO,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the letters the folder's amiibo start with.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_file",
+		CATEGORY_AMIIBO_LABEL_EO,
+		NULL,
+		CEMU_AMIIBO_FILE_INFO_0_EO,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the .bin files in Amiibo Folder.
+			{ "none", OPTION_VAL_NONE_EO },
+			{ NULL, NULL },
+		},
+		"none"
+	},
+	{
+		"cemu_amiibo_refresh",
+		CEMU_AMIIBO_REFRESH_LABEL_EO,
+		NULL,
+		CEMU_AMIIBO_REFRESH_INFO_0_EO,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap",
+		CEMU_AMIIBO_TAP_LABEL_EO,
+		NULL,
+		CEMU_AMIIBO_TAP_INFO_0_EO,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_hold_time",
+		CEMU_AMIIBO_HOLD_TIME_LABEL_EO,
+		NULL,
+		CEMU_AMIIBO_HOLD_TIME_INFO_0_EO,
+		NULL,
+		"amiibo",
+		{
+			{ "0.5", OPTION_VAL_0_5_EO },
+			{ "1.5", OPTION_VAL_1_5_EO },
+			{ "3", OPTION_VAL_3_EO },
+			{ "5", OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_EO },
+			{ "10", OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_EO },
+			{ "30", OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_EO },
+			{ "until_removed", OPTION_VAL_UNTIL_REMOVED_EO },
+			{ NULL, NULL },
+		},
+		"1.5"
+	},
+	{
+		"cemu_amiibo_owner",
+		CEMU_AMIIBO_OWNER_LABEL_EO,
+		NULL,
+		CEMU_AMIIBO_OWNER_INFO_0_EO,
+		NULL,
+		"amiibo",
+		{
+			{ "account", OPTION_VAL_ACCOUNT_EO },
+			{ "disabled", OPTION_VAL_DISABLED_EO },
+			{ NULL, NULL },
+		},
+		"account"
+	},
+	{
+		"cemu_amiibo_remove",
+		CEMU_AMIIBO_REMOVE_LABEL_EO,
+		NULL,
+		CEMU_AMIIBO_REMOVE_INFO_0_EO,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap_button",
+		CEMU_AMIIBO_TAP_BUTTON_LABEL_EO,
+		NULL,
+		CEMU_AMIIBO_TAP_BUTTON_INFO_0_EO,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "Select + L", OPTION_VAL_SELECT_L_EO },
+			{ "Select + R", OPTION_VAL_SELECT_R_EO },
+			{ "Select + L2", OPTION_VAL_SELECT_L2_EO },
+			{ "Select + R2", OPTION_VAL_SELECT_R2_EO },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
 		"cemu_emulate_skylander_portal",
 		CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_EO,
 		NULL,
@@ -13351,6 +15885,8 @@ struct retro_core_options_v2 options_eo = {
 #define CATEGORY_CORE_INFO_0_ES "Las opciones para este núcleo que no tiene la versión independiente de Cemu."
 #define CATEGORY_LOGGING_LABEL_ES "Registros"
 #define CATEGORY_LOGGING_INFO_0_ES "Amplía los registros generados para diagnosticar problemas."
+#define CATEGORY_AMIIBO_LABEL_ES NULL
+#define CATEGORY_AMIIBO_INFO_0_ES NULL
 #define CATEGORY_GRAPHIC_PACKS_LABEL_ES "Paquetes de gráficos (es necesario reiniciar)"
 #define CATEGORY_GRAPHIC_PACKS_INFO_0_ES "Selecciona los paquetes de gráficos del juego cargado y sus preajustes. Tus paquetes o las copias cambiadas de los paquetes integrados deben ir a system/Cemu/customGraphicPacks."
 #define CATEGORY_CHEATS_LABEL_ES "Trucos (es necesario reiniciar)"
@@ -13489,6 +16025,39 @@ struct retro_core_options_v2 options_eo = {
 #define CEMU_LOG_THREAD_TIME_INFO_0_ES "Registra una vez por segundo la ocupación de cada hilo emulado del PowerPC, de la GPU y del front-end en porcentajes por cada núcleo del equipo. Un hilo cuyo porcentaje esté muy cerca del 100 % será el hilo al que esté esperando un juego ralentizado."
 #define CEMU_DUMP_SHADERS_LABEL_ES "Volcar shaders (depuración)"
 #define CEMU_DUMP_SHADERS_INFO_0_ES "Escribe el origen de todos los shaders usados por un juego en system/Cemu/dump/shaders, nombrándolos con sus hashes tal y como aparezcan en el archivo log.txt. Utiliza esta opción cuando quieras informar de un shader que falle o que se muestre erróneamente en una GPU concreta. Ralentizará la compilación de shaders y llenará rápidamente la carpeta, así que desactiva esta opción en cuanto hayas acabado."
+#define CEMU_AMIIBO_LOCATION_LABEL_ES NULL
+#define CEMU_AMIIBO_LOCATION_INFO_0_ES NULL
+#define CEMU_AMIIBO_FOLDER_LABEL_ES NULL
+#define CEMU_AMIIBO_FOLDER_INFO_0_ES NULL
+#define CEMU_AMIIBO_GROUP_LABEL_ES NULL
+#define CEMU_AMIIBO_GROUP_INFO_0_ES NULL
+#define CEMU_AMIIBO_FILE_INFO_0_ES NULL
+#define OPTION_VAL_NONE_ES "No compartir"
+#define CEMU_AMIIBO_REFRESH_LABEL_ES NULL
+#define CEMU_AMIIBO_REFRESH_INFO_0_ES NULL
+#define CEMU_AMIIBO_TAP_LABEL_ES NULL
+#define CEMU_AMIIBO_TAP_INFO_0_ES NULL
+#define CEMU_AMIIBO_HOLD_TIME_LABEL_ES NULL
+#define CEMU_AMIIBO_HOLD_TIME_INFO_0_ES NULL
+#define OPTION_VAL_0_5_ES NULL
+#define OPTION_VAL_1_5_ES NULL
+#define OPTION_VAL_3_ES NULL
+#define OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_ES "5 segundos"
+#define OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_ES "10 segundos"
+#define OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_ES NULL
+#define OPTION_VAL_UNTIL_REMOVED_ES NULL
+#define CEMU_AMIIBO_OWNER_LABEL_ES NULL
+#define CEMU_AMIIBO_OWNER_INFO_0_ES NULL
+#define OPTION_VAL_ACCOUNT_ES NULL
+#define OPTION_VAL_DISABLED_ES NULL
+#define CEMU_AMIIBO_REMOVE_LABEL_ES NULL
+#define CEMU_AMIIBO_REMOVE_INFO_0_ES NULL
+#define CEMU_AMIIBO_TAP_BUTTON_LABEL_ES NULL
+#define CEMU_AMIIBO_TAP_BUTTON_INFO_0_ES NULL
+#define OPTION_VAL_SELECT_L_ES NULL
+#define OPTION_VAL_SELECT_R_ES NULL
+#define OPTION_VAL_SELECT_L2_ES NULL
+#define OPTION_VAL_SELECT_R2_ES NULL
 #define CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_ES "Emular Portal de Poder de Skylanders (es necesario reiniciar)"
 #define CEMU_EMULATE_INFINITY_BASE_LABEL_ES "Emular base de Infinity (es necesario reiniciar)"
 #define CEMU_EMULATE_DIMENSIONS_TOYPAD_LABEL_ES "Emular Toy Pad de Dimensions (es necesario reiniciar)"
@@ -13504,6 +16073,7 @@ struct retro_core_option_v2_category option_cats_es[] = {
 	{ "title_manager", CATEGORY_TITLE_MANAGER_LABEL_ES, CATEGORY_TITLE_MANAGER_INFO_0_ES },
 	{ "core", CATEGORY_CORE_LABEL_ES, CATEGORY_CORE_INFO_0_ES },
 	{ "logging", CATEGORY_LOGGING_LABEL_ES, CATEGORY_LOGGING_INFO_0_ES },
+	{ "amiibo", CATEGORY_AMIIBO_LABEL_ES, CATEGORY_AMIIBO_INFO_0_ES },
 	{ "graphic_packs", CATEGORY_GRAPHIC_PACKS_LABEL_ES, CATEGORY_GRAPHIC_PACKS_INFO_0_ES },
 	{ "cheats", CATEGORY_CHEATS_LABEL_ES, CATEGORY_CHEATS_INFO_0_ES },
 	{ NULL, NULL, NULL },
@@ -14239,6 +16809,151 @@ struct retro_core_option_v2_definition option_defs_es[] = {
 		"disabled"
 	},
 	{
+		"cemu_amiibo_location",
+		CEMU_AMIIBO_LOCATION_LABEL_ES,
+		NULL,
+		CEMU_AMIIBO_LOCATION_INFO_0_ES,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the locations found.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_folder",
+		CEMU_AMIIBO_FOLDER_LABEL_ES,
+		NULL,
+		CEMU_AMIIBO_FOLDER_INFO_0_ES,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the folders found.
+			{ NULL, NULL },
+		},
+		"."
+	},
+	{
+		"cemu_amiibo_group",
+		CEMU_AMIIBO_GROUP_LABEL_ES,
+		NULL,
+		CEMU_AMIIBO_GROUP_INFO_0_ES,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the letters the folder's amiibo start with.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_file",
+		CATEGORY_AMIIBO_LABEL_ES,
+		NULL,
+		CEMU_AMIIBO_FILE_INFO_0_ES,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the .bin files in Amiibo Folder.
+			{ "none", OPTION_VAL_NONE_ES },
+			{ NULL, NULL },
+		},
+		"none"
+	},
+	{
+		"cemu_amiibo_refresh",
+		CEMU_AMIIBO_REFRESH_LABEL_ES,
+		NULL,
+		CEMU_AMIIBO_REFRESH_INFO_0_ES,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap",
+		CEMU_AMIIBO_TAP_LABEL_ES,
+		NULL,
+		CEMU_AMIIBO_TAP_INFO_0_ES,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_hold_time",
+		CEMU_AMIIBO_HOLD_TIME_LABEL_ES,
+		NULL,
+		CEMU_AMIIBO_HOLD_TIME_INFO_0_ES,
+		NULL,
+		"amiibo",
+		{
+			{ "0.5", OPTION_VAL_0_5_ES },
+			{ "1.5", OPTION_VAL_1_5_ES },
+			{ "3", OPTION_VAL_3_ES },
+			{ "5", OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_ES },
+			{ "10", OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_ES },
+			{ "30", OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_ES },
+			{ "until_removed", OPTION_VAL_UNTIL_REMOVED_ES },
+			{ NULL, NULL },
+		},
+		"1.5"
+	},
+	{
+		"cemu_amiibo_owner",
+		CEMU_AMIIBO_OWNER_LABEL_ES,
+		NULL,
+		CEMU_AMIIBO_OWNER_INFO_0_ES,
+		NULL,
+		"amiibo",
+		{
+			{ "account", OPTION_VAL_ACCOUNT_ES },
+			{ "disabled", OPTION_VAL_DISABLED_ES },
+			{ NULL, NULL },
+		},
+		"account"
+	},
+	{
+		"cemu_amiibo_remove",
+		CEMU_AMIIBO_REMOVE_LABEL_ES,
+		NULL,
+		CEMU_AMIIBO_REMOVE_INFO_0_ES,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap_button",
+		CEMU_AMIIBO_TAP_BUTTON_LABEL_ES,
+		NULL,
+		CEMU_AMIIBO_TAP_BUTTON_INFO_0_ES,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "Select + L", OPTION_VAL_SELECT_L_ES },
+			{ "Select + R", OPTION_VAL_SELECT_R_ES },
+			{ "Select + L2", OPTION_VAL_SELECT_L2_ES },
+			{ "Select + R2", OPTION_VAL_SELECT_R2_ES },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
 		"cemu_emulate_skylander_portal",
 		CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_ES,
 		NULL,
@@ -14301,6 +17016,8 @@ struct retro_core_options_v2 options_es = {
 #define CATEGORY_CORE_INFO_0_FA NULL
 #define CATEGORY_LOGGING_LABEL_FA "ثبت گزارش‌ها"
 #define CATEGORY_LOGGING_INFO_0_FA NULL
+#define CATEGORY_AMIIBO_LABEL_FA NULL
+#define CATEGORY_AMIIBO_INFO_0_FA NULL
 #define CATEGORY_GRAPHIC_PACKS_LABEL_FA NULL
 #define CATEGORY_GRAPHIC_PACKS_INFO_0_FA NULL
 #define CATEGORY_CHEATS_LABEL_FA NULL
@@ -14439,6 +17156,39 @@ struct retro_core_options_v2 options_es = {
 #define CEMU_LOG_THREAD_TIME_INFO_0_FA NULL
 #define CEMU_DUMP_SHADERS_LABEL_FA NULL
 #define CEMU_DUMP_SHADERS_INFO_0_FA NULL
+#define CEMU_AMIIBO_LOCATION_LABEL_FA NULL
+#define CEMU_AMIIBO_LOCATION_INFO_0_FA NULL
+#define CEMU_AMIIBO_FOLDER_LABEL_FA NULL
+#define CEMU_AMIIBO_FOLDER_INFO_0_FA NULL
+#define CEMU_AMIIBO_GROUP_LABEL_FA NULL
+#define CEMU_AMIIBO_GROUP_INFO_0_FA NULL
+#define CEMU_AMIIBO_FILE_INFO_0_FA NULL
+#define OPTION_VAL_NONE_FA "هیچکدام"
+#define CEMU_AMIIBO_REFRESH_LABEL_FA NULL
+#define CEMU_AMIIBO_REFRESH_INFO_0_FA NULL
+#define CEMU_AMIIBO_TAP_LABEL_FA NULL
+#define CEMU_AMIIBO_TAP_INFO_0_FA NULL
+#define CEMU_AMIIBO_HOLD_TIME_LABEL_FA NULL
+#define CEMU_AMIIBO_HOLD_TIME_INFO_0_FA NULL
+#define OPTION_VAL_0_5_FA NULL
+#define OPTION_VAL_1_5_FA NULL
+#define OPTION_VAL_3_FA NULL
+#define OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_FA NULL
+#define OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_FA NULL
+#define OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_FA NULL
+#define OPTION_VAL_UNTIL_REMOVED_FA NULL
+#define CEMU_AMIIBO_OWNER_LABEL_FA NULL
+#define CEMU_AMIIBO_OWNER_INFO_0_FA NULL
+#define OPTION_VAL_ACCOUNT_FA NULL
+#define OPTION_VAL_DISABLED_FA NULL
+#define CEMU_AMIIBO_REMOVE_LABEL_FA NULL
+#define CEMU_AMIIBO_REMOVE_INFO_0_FA NULL
+#define CEMU_AMIIBO_TAP_BUTTON_LABEL_FA NULL
+#define CEMU_AMIIBO_TAP_BUTTON_INFO_0_FA NULL
+#define OPTION_VAL_SELECT_L_FA NULL
+#define OPTION_VAL_SELECT_R_FA NULL
+#define OPTION_VAL_SELECT_L2_FA NULL
+#define OPTION_VAL_SELECT_R2_FA NULL
 #define CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_FA NULL
 #define CEMU_EMULATE_INFINITY_BASE_LABEL_FA NULL
 #define CEMU_EMULATE_DIMENSIONS_TOYPAD_LABEL_FA NULL
@@ -14454,6 +17204,7 @@ struct retro_core_option_v2_category option_cats_fa[] = {
 	{ "title_manager", CATEGORY_TITLE_MANAGER_LABEL_FA, CATEGORY_TITLE_MANAGER_INFO_0_FA },
 	{ "core", CATEGORY_CORE_LABEL_FA, CATEGORY_CORE_INFO_0_FA },
 	{ "logging", CATEGORY_LOGGING_LABEL_FA, CATEGORY_LOGGING_INFO_0_FA },
+	{ "amiibo", CATEGORY_AMIIBO_LABEL_FA, CATEGORY_AMIIBO_INFO_0_FA },
 	{ "graphic_packs", CATEGORY_GRAPHIC_PACKS_LABEL_FA, CATEGORY_GRAPHIC_PACKS_INFO_0_FA },
 	{ "cheats", CATEGORY_CHEATS_LABEL_FA, CATEGORY_CHEATS_INFO_0_FA },
 	{ NULL, NULL, NULL },
@@ -15189,6 +17940,151 @@ struct retro_core_option_v2_definition option_defs_fa[] = {
 		"disabled"
 	},
 	{
+		"cemu_amiibo_location",
+		CEMU_AMIIBO_LOCATION_LABEL_FA,
+		NULL,
+		CEMU_AMIIBO_LOCATION_INFO_0_FA,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the locations found.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_folder",
+		CEMU_AMIIBO_FOLDER_LABEL_FA,
+		NULL,
+		CEMU_AMIIBO_FOLDER_INFO_0_FA,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the folders found.
+			{ NULL, NULL },
+		},
+		"."
+	},
+	{
+		"cemu_amiibo_group",
+		CEMU_AMIIBO_GROUP_LABEL_FA,
+		NULL,
+		CEMU_AMIIBO_GROUP_INFO_0_FA,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the letters the folder's amiibo start with.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_file",
+		CATEGORY_AMIIBO_LABEL_FA,
+		NULL,
+		CEMU_AMIIBO_FILE_INFO_0_FA,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the .bin files in Amiibo Folder.
+			{ "none", OPTION_VAL_NONE_FA },
+			{ NULL, NULL },
+		},
+		"none"
+	},
+	{
+		"cemu_amiibo_refresh",
+		CEMU_AMIIBO_REFRESH_LABEL_FA,
+		NULL,
+		CEMU_AMIIBO_REFRESH_INFO_0_FA,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap",
+		CEMU_AMIIBO_TAP_LABEL_FA,
+		NULL,
+		CEMU_AMIIBO_TAP_INFO_0_FA,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_hold_time",
+		CEMU_AMIIBO_HOLD_TIME_LABEL_FA,
+		NULL,
+		CEMU_AMIIBO_HOLD_TIME_INFO_0_FA,
+		NULL,
+		"amiibo",
+		{
+			{ "0.5", OPTION_VAL_0_5_FA },
+			{ "1.5", OPTION_VAL_1_5_FA },
+			{ "3", OPTION_VAL_3_FA },
+			{ "5", OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_FA },
+			{ "10", OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_FA },
+			{ "30", OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_FA },
+			{ "until_removed", OPTION_VAL_UNTIL_REMOVED_FA },
+			{ NULL, NULL },
+		},
+		"1.5"
+	},
+	{
+		"cemu_amiibo_owner",
+		CEMU_AMIIBO_OWNER_LABEL_FA,
+		NULL,
+		CEMU_AMIIBO_OWNER_INFO_0_FA,
+		NULL,
+		"amiibo",
+		{
+			{ "account", OPTION_VAL_ACCOUNT_FA },
+			{ "disabled", OPTION_VAL_DISABLED_FA },
+			{ NULL, NULL },
+		},
+		"account"
+	},
+	{
+		"cemu_amiibo_remove",
+		CEMU_AMIIBO_REMOVE_LABEL_FA,
+		NULL,
+		CEMU_AMIIBO_REMOVE_INFO_0_FA,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap_button",
+		CEMU_AMIIBO_TAP_BUTTON_LABEL_FA,
+		NULL,
+		CEMU_AMIIBO_TAP_BUTTON_INFO_0_FA,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "Select + L", OPTION_VAL_SELECT_L_FA },
+			{ "Select + R", OPTION_VAL_SELECT_R_FA },
+			{ "Select + L2", OPTION_VAL_SELECT_L2_FA },
+			{ "Select + R2", OPTION_VAL_SELECT_R2_FA },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
 		"cemu_emulate_skylander_portal",
 		CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_FA,
 		NULL,
@@ -15251,6 +18147,8 @@ struct retro_core_options_v2 options_fa = {
 #define CATEGORY_CORE_INFO_0_FI NULL
 #define CATEGORY_LOGGING_LABEL_FI "Lokiin kirjaus"
 #define CATEGORY_LOGGING_INFO_0_FI NULL
+#define CATEGORY_AMIIBO_LABEL_FI NULL
+#define CATEGORY_AMIIBO_INFO_0_FI NULL
 #define CATEGORY_GRAPHIC_PACKS_LABEL_FI NULL
 #define CATEGORY_GRAPHIC_PACKS_INFO_0_FI NULL
 #define CATEGORY_CHEATS_LABEL_FI NULL
@@ -15389,6 +18287,39 @@ struct retro_core_options_v2 options_fa = {
 #define CEMU_LOG_THREAD_TIME_INFO_0_FI NULL
 #define CEMU_DUMP_SHADERS_LABEL_FI NULL
 #define CEMU_DUMP_SHADERS_INFO_0_FI NULL
+#define CEMU_AMIIBO_LOCATION_LABEL_FI NULL
+#define CEMU_AMIIBO_LOCATION_INFO_0_FI NULL
+#define CEMU_AMIIBO_FOLDER_LABEL_FI NULL
+#define CEMU_AMIIBO_FOLDER_INFO_0_FI NULL
+#define CEMU_AMIIBO_GROUP_LABEL_FI NULL
+#define CEMU_AMIIBO_GROUP_INFO_0_FI NULL
+#define CEMU_AMIIBO_FILE_INFO_0_FI NULL
+#define OPTION_VAL_NONE_FI "Ei mitään"
+#define CEMU_AMIIBO_REFRESH_LABEL_FI NULL
+#define CEMU_AMIIBO_REFRESH_INFO_0_FI NULL
+#define CEMU_AMIIBO_TAP_LABEL_FI NULL
+#define CEMU_AMIIBO_TAP_INFO_0_FI NULL
+#define CEMU_AMIIBO_HOLD_TIME_LABEL_FI NULL
+#define CEMU_AMIIBO_HOLD_TIME_INFO_0_FI NULL
+#define OPTION_VAL_0_5_FI NULL
+#define OPTION_VAL_1_5_FI NULL
+#define OPTION_VAL_3_FI NULL
+#define OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_FI NULL
+#define OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_FI NULL
+#define OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_FI NULL
+#define OPTION_VAL_UNTIL_REMOVED_FI NULL
+#define CEMU_AMIIBO_OWNER_LABEL_FI NULL
+#define CEMU_AMIIBO_OWNER_INFO_0_FI NULL
+#define OPTION_VAL_ACCOUNT_FI NULL
+#define OPTION_VAL_DISABLED_FI NULL
+#define CEMU_AMIIBO_REMOVE_LABEL_FI NULL
+#define CEMU_AMIIBO_REMOVE_INFO_0_FI NULL
+#define CEMU_AMIIBO_TAP_BUTTON_LABEL_FI NULL
+#define CEMU_AMIIBO_TAP_BUTTON_INFO_0_FI NULL
+#define OPTION_VAL_SELECT_L_FI NULL
+#define OPTION_VAL_SELECT_R_FI NULL
+#define OPTION_VAL_SELECT_L2_FI NULL
+#define OPTION_VAL_SELECT_R2_FI NULL
 #define CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_FI NULL
 #define CEMU_EMULATE_INFINITY_BASE_LABEL_FI NULL
 #define CEMU_EMULATE_DIMENSIONS_TOYPAD_LABEL_FI NULL
@@ -15404,6 +18335,7 @@ struct retro_core_option_v2_category option_cats_fi[] = {
 	{ "title_manager", CATEGORY_TITLE_MANAGER_LABEL_FI, CATEGORY_TITLE_MANAGER_INFO_0_FI },
 	{ "core", CATEGORY_CORE_LABEL_FI, CATEGORY_CORE_INFO_0_FI },
 	{ "logging", CATEGORY_LOGGING_LABEL_FI, CATEGORY_LOGGING_INFO_0_FI },
+	{ "amiibo", CATEGORY_AMIIBO_LABEL_FI, CATEGORY_AMIIBO_INFO_0_FI },
 	{ "graphic_packs", CATEGORY_GRAPHIC_PACKS_LABEL_FI, CATEGORY_GRAPHIC_PACKS_INFO_0_FI },
 	{ "cheats", CATEGORY_CHEATS_LABEL_FI, CATEGORY_CHEATS_INFO_0_FI },
 	{ NULL, NULL, NULL },
@@ -16139,6 +19071,151 @@ struct retro_core_option_v2_definition option_defs_fi[] = {
 		"disabled"
 	},
 	{
+		"cemu_amiibo_location",
+		CEMU_AMIIBO_LOCATION_LABEL_FI,
+		NULL,
+		CEMU_AMIIBO_LOCATION_INFO_0_FI,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the locations found.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_folder",
+		CEMU_AMIIBO_FOLDER_LABEL_FI,
+		NULL,
+		CEMU_AMIIBO_FOLDER_INFO_0_FI,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the folders found.
+			{ NULL, NULL },
+		},
+		"."
+	},
+	{
+		"cemu_amiibo_group",
+		CEMU_AMIIBO_GROUP_LABEL_FI,
+		NULL,
+		CEMU_AMIIBO_GROUP_INFO_0_FI,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the letters the folder's amiibo start with.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_file",
+		CATEGORY_AMIIBO_LABEL_FI,
+		NULL,
+		CEMU_AMIIBO_FILE_INFO_0_FI,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the .bin files in Amiibo Folder.
+			{ "none", OPTION_VAL_NONE_FI },
+			{ NULL, NULL },
+		},
+		"none"
+	},
+	{
+		"cemu_amiibo_refresh",
+		CEMU_AMIIBO_REFRESH_LABEL_FI,
+		NULL,
+		CEMU_AMIIBO_REFRESH_INFO_0_FI,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap",
+		CEMU_AMIIBO_TAP_LABEL_FI,
+		NULL,
+		CEMU_AMIIBO_TAP_INFO_0_FI,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_hold_time",
+		CEMU_AMIIBO_HOLD_TIME_LABEL_FI,
+		NULL,
+		CEMU_AMIIBO_HOLD_TIME_INFO_0_FI,
+		NULL,
+		"amiibo",
+		{
+			{ "0.5", OPTION_VAL_0_5_FI },
+			{ "1.5", OPTION_VAL_1_5_FI },
+			{ "3", OPTION_VAL_3_FI },
+			{ "5", OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_FI },
+			{ "10", OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_FI },
+			{ "30", OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_FI },
+			{ "until_removed", OPTION_VAL_UNTIL_REMOVED_FI },
+			{ NULL, NULL },
+		},
+		"1.5"
+	},
+	{
+		"cemu_amiibo_owner",
+		CEMU_AMIIBO_OWNER_LABEL_FI,
+		NULL,
+		CEMU_AMIIBO_OWNER_INFO_0_FI,
+		NULL,
+		"amiibo",
+		{
+			{ "account", OPTION_VAL_ACCOUNT_FI },
+			{ "disabled", OPTION_VAL_DISABLED_FI },
+			{ NULL, NULL },
+		},
+		"account"
+	},
+	{
+		"cemu_amiibo_remove",
+		CEMU_AMIIBO_REMOVE_LABEL_FI,
+		NULL,
+		CEMU_AMIIBO_REMOVE_INFO_0_FI,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap_button",
+		CEMU_AMIIBO_TAP_BUTTON_LABEL_FI,
+		NULL,
+		CEMU_AMIIBO_TAP_BUTTON_INFO_0_FI,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "Select + L", OPTION_VAL_SELECT_L_FI },
+			{ "Select + R", OPTION_VAL_SELECT_R_FI },
+			{ "Select + L2", OPTION_VAL_SELECT_L2_FI },
+			{ "Select + R2", OPTION_VAL_SELECT_R2_FI },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
 		"cemu_emulate_skylander_portal",
 		CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_FI,
 		NULL,
@@ -16201,6 +19278,8 @@ struct retro_core_options_v2 options_fi = {
 #define CATEGORY_CORE_INFO_0_FR NULL
 #define CATEGORY_LOGGING_LABEL_FR "Journalisation"
 #define CATEGORY_LOGGING_INFO_0_FR "Sortie de journal supplémentaire, pour le diagnostic de problèmes."
+#define CATEGORY_AMIIBO_LABEL_FR NULL
+#define CATEGORY_AMIIBO_INFO_0_FR NULL
 #define CATEGORY_GRAPHIC_PACKS_LABEL_FR NULL
 #define CATEGORY_GRAPHIC_PACKS_INFO_0_FR NULL
 #define CATEGORY_CHEATS_LABEL_FR NULL
@@ -16339,6 +19418,39 @@ struct retro_core_options_v2 options_fi = {
 #define CEMU_LOG_THREAD_TIME_INFO_0_FR "Une fois par seconde, le niveau d'activité de chaque fil d'exécution du cœur PowerPC émulé, du fil d'exécution du processeur graphique et du fil d'exécution de l'interface graphique est mesuré en proportion d'un cœur hôte. Un fil d'exécution dont l'activité avoisine les 100 % est celui qui ralentit le jeu."
 #define CEMU_DUMP_SHADERS_LABEL_FR "Importer les shaders (débogage)"
 #define CEMU_DUMP_SHADERS_INFO_0_FR "Écrit le code source de chaque shader utilisé par le jeu dans le dossier system/Cemu/dump/shaders, en utilisant les noms basés sur les hashs tels qu'ils apparaissent dans log.txt. Cette option sert à signaler un shader qui échoue ou s'affiche incorrectement sur un processeur graphique spécifique. Comme elle ralentit la compilation des shaders et sature rapidement le dossier, pensez à la désactiver par la suite."
+#define CEMU_AMIIBO_LOCATION_LABEL_FR NULL
+#define CEMU_AMIIBO_LOCATION_INFO_0_FR NULL
+#define CEMU_AMIIBO_FOLDER_LABEL_FR NULL
+#define CEMU_AMIIBO_FOLDER_INFO_0_FR NULL
+#define CEMU_AMIIBO_GROUP_LABEL_FR NULL
+#define CEMU_AMIIBO_GROUP_INFO_0_FR NULL
+#define CEMU_AMIIBO_FILE_INFO_0_FR NULL
+#define OPTION_VAL_NONE_FR "Ne pas partager"
+#define CEMU_AMIIBO_REFRESH_LABEL_FR NULL
+#define CEMU_AMIIBO_REFRESH_INFO_0_FR NULL
+#define CEMU_AMIIBO_TAP_LABEL_FR NULL
+#define CEMU_AMIIBO_TAP_INFO_0_FR NULL
+#define CEMU_AMIIBO_HOLD_TIME_LABEL_FR NULL
+#define CEMU_AMIIBO_HOLD_TIME_INFO_0_FR NULL
+#define OPTION_VAL_0_5_FR NULL
+#define OPTION_VAL_1_5_FR NULL
+#define OPTION_VAL_3_FR NULL
+#define OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_FR "5 secondes"
+#define OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_FR "10 secondes"
+#define OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_FR NULL
+#define OPTION_VAL_UNTIL_REMOVED_FR NULL
+#define CEMU_AMIIBO_OWNER_LABEL_FR NULL
+#define CEMU_AMIIBO_OWNER_INFO_0_FR NULL
+#define OPTION_VAL_ACCOUNT_FR NULL
+#define OPTION_VAL_DISABLED_FR NULL
+#define CEMU_AMIIBO_REMOVE_LABEL_FR NULL
+#define CEMU_AMIIBO_REMOVE_INFO_0_FR NULL
+#define CEMU_AMIIBO_TAP_BUTTON_LABEL_FR NULL
+#define CEMU_AMIIBO_TAP_BUTTON_INFO_0_FR NULL
+#define OPTION_VAL_SELECT_L_FR NULL
+#define OPTION_VAL_SELECT_R_FR NULL
+#define OPTION_VAL_SELECT_L2_FR NULL
+#define OPTION_VAL_SELECT_R2_FR NULL
 #define CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_FR NULL
 #define CEMU_EMULATE_INFINITY_BASE_LABEL_FR NULL
 #define CEMU_EMULATE_DIMENSIONS_TOYPAD_LABEL_FR NULL
@@ -16354,6 +19466,7 @@ struct retro_core_option_v2_category option_cats_fr[] = {
 	{ "title_manager", CATEGORY_TITLE_MANAGER_LABEL_FR, CATEGORY_TITLE_MANAGER_INFO_0_FR },
 	{ "core", CATEGORY_CORE_LABEL_FR, CATEGORY_CORE_INFO_0_FR },
 	{ "logging", CATEGORY_LOGGING_LABEL_FR, CATEGORY_LOGGING_INFO_0_FR },
+	{ "amiibo", CATEGORY_AMIIBO_LABEL_FR, CATEGORY_AMIIBO_INFO_0_FR },
 	{ "graphic_packs", CATEGORY_GRAPHIC_PACKS_LABEL_FR, CATEGORY_GRAPHIC_PACKS_INFO_0_FR },
 	{ "cheats", CATEGORY_CHEATS_LABEL_FR, CATEGORY_CHEATS_INFO_0_FR },
 	{ NULL, NULL, NULL },
@@ -17089,6 +20202,151 @@ struct retro_core_option_v2_definition option_defs_fr[] = {
 		"disabled"
 	},
 	{
+		"cemu_amiibo_location",
+		CEMU_AMIIBO_LOCATION_LABEL_FR,
+		NULL,
+		CEMU_AMIIBO_LOCATION_INFO_0_FR,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the locations found.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_folder",
+		CEMU_AMIIBO_FOLDER_LABEL_FR,
+		NULL,
+		CEMU_AMIIBO_FOLDER_INFO_0_FR,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the folders found.
+			{ NULL, NULL },
+		},
+		"."
+	},
+	{
+		"cemu_amiibo_group",
+		CEMU_AMIIBO_GROUP_LABEL_FR,
+		NULL,
+		CEMU_AMIIBO_GROUP_INFO_0_FR,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the letters the folder's amiibo start with.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_file",
+		CATEGORY_AMIIBO_LABEL_FR,
+		NULL,
+		CEMU_AMIIBO_FILE_INFO_0_FR,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the .bin files in Amiibo Folder.
+			{ "none", OPTION_VAL_NONE_FR },
+			{ NULL, NULL },
+		},
+		"none"
+	},
+	{
+		"cemu_amiibo_refresh",
+		CEMU_AMIIBO_REFRESH_LABEL_FR,
+		NULL,
+		CEMU_AMIIBO_REFRESH_INFO_0_FR,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap",
+		CEMU_AMIIBO_TAP_LABEL_FR,
+		NULL,
+		CEMU_AMIIBO_TAP_INFO_0_FR,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_hold_time",
+		CEMU_AMIIBO_HOLD_TIME_LABEL_FR,
+		NULL,
+		CEMU_AMIIBO_HOLD_TIME_INFO_0_FR,
+		NULL,
+		"amiibo",
+		{
+			{ "0.5", OPTION_VAL_0_5_FR },
+			{ "1.5", OPTION_VAL_1_5_FR },
+			{ "3", OPTION_VAL_3_FR },
+			{ "5", OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_FR },
+			{ "10", OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_FR },
+			{ "30", OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_FR },
+			{ "until_removed", OPTION_VAL_UNTIL_REMOVED_FR },
+			{ NULL, NULL },
+		},
+		"1.5"
+	},
+	{
+		"cemu_amiibo_owner",
+		CEMU_AMIIBO_OWNER_LABEL_FR,
+		NULL,
+		CEMU_AMIIBO_OWNER_INFO_0_FR,
+		NULL,
+		"amiibo",
+		{
+			{ "account", OPTION_VAL_ACCOUNT_FR },
+			{ "disabled", OPTION_VAL_DISABLED_FR },
+			{ NULL, NULL },
+		},
+		"account"
+	},
+	{
+		"cemu_amiibo_remove",
+		CEMU_AMIIBO_REMOVE_LABEL_FR,
+		NULL,
+		CEMU_AMIIBO_REMOVE_INFO_0_FR,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap_button",
+		CEMU_AMIIBO_TAP_BUTTON_LABEL_FR,
+		NULL,
+		CEMU_AMIIBO_TAP_BUTTON_INFO_0_FR,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "Select + L", OPTION_VAL_SELECT_L_FR },
+			{ "Select + R", OPTION_VAL_SELECT_R_FR },
+			{ "Select + L2", OPTION_VAL_SELECT_L2_FR },
+			{ "Select + R2", OPTION_VAL_SELECT_R2_FR },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
 		"cemu_emulate_skylander_portal",
 		CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_FR,
 		NULL,
@@ -17151,6 +20409,8 @@ struct retro_core_options_v2 options_fr = {
 #define CATEGORY_CORE_INFO_0_GA "Roghanna sa chroí seo nach bhfuil ar fáil sa leagan neamhspleách de Cemu."
 #define CATEGORY_LOGGING_LABEL_GA "Logáil"
 #define CATEGORY_LOGGING_INFO_0_GA "Aschur loga breise, chun fadhbanna a dhiagnóisiú."
+#define CATEGORY_AMIIBO_LABEL_GA NULL
+#define CATEGORY_AMIIBO_INFO_0_GA "Amiibo do léitheoir NFC an GamePad: comhaid dhumpála .bin ó system/Cemu/amiibo, ó chárta SD nó ón stóráil inmheánach; roghnaítear agus tapáiltear iad ón áit seo."
 #define CATEGORY_GRAPHIC_PACKS_LABEL_GA "Pacáistí Grafaicí (Atosaigh)"
 #define CATEGORY_GRAPHIC_PACKS_INFO_0_GA "Pacáistí grafaicí an chluiche atá luchtaithe agus na réamhshocruithe a bhaineann leo. Téann do phacáistí féin, nó cóipeanna modhnaithe de na cinn atá ionsuite, isteach i system/Cemu/customGraphicPacks."
 #define CATEGORY_CHEATS_LABEL_GA "Cleasanna (Atosaigh)"
@@ -17289,6 +20549,39 @@ struct retro_core_options_v2 options_fr = {
 #define CEMU_LOG_THREAD_TIME_INFO_0_GA "Déantar tomhas gach soicind ar an méid oibre a bhí á dhéanamh ag snáithe gach croíleacáin PowerPC insamhlaithe, ag snáithe an GPU agus ag snáithe an chórais tosaigh (frontend), mar chuid de chroíleacán amháin den óstach. Is é an snáithe atá ag feidhmiú ag leibhéal gar do 100% ná an ceann a bhfuil cluiche mall ag fanacht leis."
 #define CEMU_DUMP_SHADERS_LABEL_GA "Dumpáil Scáthóirí (dífhabhtú)"
 #define CEMU_DUMP_SHADERS_INFO_0_GA "Scríobhann sé foinse gach *shader* a úsáideann an cluiche chuig `system/Cemu/dump/shaders`, agus ainmnítear iad de réir a gcuid *hash* mar a fheictear iad i `log.txt`. Úsáidtear é seo chun tuairisc a thabhairt ar *shader* a theipeann nó a tharraingítear go mícheart ar GPU áirithe. Moillíonn sé tiomsú na *shader* agus líonann sé an fillteán go tapa, mar sin déan é a mhúchadh arís ina dhiaidh sin."
+#define CEMU_AMIIBO_LOCATION_LABEL_GA "Suíomh Amiibo"
+#define CEMU_AMIIBO_LOCATION_INFO_0_GA "Áiteanna as a léitear amiibo: an fillteán a roghnaíodh faoi Settings > Directory > File Browser (trí úsáid a bhaint as <Use this directory>); system/Cemu/amiibo; fillteán dar ainm 'amiibo' ag barr an stórais inmheánaigh nó cárta SD (nó fillteán amháin níos doimhne, mar shampla ROMs/amiibo); fillteán in aice leis an gcluiche atá luchtaithe; nó fillteán atá liostaithe i system/Cemu/amiibo_paths.txt."
+#define CEMU_AMIIBO_FOLDER_LABEL_GA "Fillteán Amiibo"
+#define CEMU_AMIIBO_FOLDER_INFO_0_GA "Fillteán laistigh de 'Amiibo Location', nó an fillteán is airde de. Déantar gach fo-fhillteán ina bhfuil amiibo a liostú — is cuma cén doimhneacht ina bhfuil sé — á léiriú mar chonair (Animal Crossing/Cards/Series 1)."
+#define CEMU_AMIIBO_GROUP_LABEL_GA "Litir Amiibo"
+#define CEMU_AMIIBO_GROUP_INFO_0_GA "Ar taispeáint nuair atá níos mó amiibo san fhillteán ná mar is féidir le RetroArch a liostú ag an am céanna: liostaítear ansin na cinn a thosaíonn leis an litir seo."
+#define CEMU_AMIIBO_FILE_INFO_0_GA "An t-amiibo (.bin, dump NTAG215 540 beart) atá le cur ar an GamePad. Má roghnaítear ceann acu fad is atá cluiche ar siúl, déantar é a scanadh láithreach. Scríobhann an cluiche a chuid sonraí ar ais isteach sa chomhad, díreach mar a dhéanfadh sé leis an bhfigiúr féin."
+#define OPTION_VAL_NONE_GA "Dada"
+#define CEMU_AMIIBO_REFRESH_LABEL_GA "Athnuaigh an Liosta Amiibo"
+#define CEMU_AMIIBO_REFRESH_INFO_0_GA "Déanann sé athléamh ar na suíomhanna, na fillteáin agus na hamiibo, chun comhaid a cuireadh leis nó cárta SD a cuireadh isteach ó luchtaíodh an cluiche a aimsiú. Múchann sé é féin arís."
+#define CEMU_AMIIBO_TAP_LABEL_GA "Tapáil Amiibo"
+#define CEMU_AMIIBO_TAP_INFO_0_GA "Coinnigh an t-amiibo roghnaithe i gcoinne an GamePad arís, nuair a iarrann an cluiche é. Múchfaidh sé é féin arís ina dhiaidh sin."
+#define CEMU_AMIIBO_HOLD_TIME_LABEL_GA "Am Coinneála Amiibo"
+#define CEMU_AMIIBO_HOLD_TIME_INFO_0_GA "An fad a fhanann amiibo ar an GamePad tar éis é a thapáil. I gcás Cemu neamhspleách, is 1.5 soicind an tréimhse. Éilíonn roinnt cluichí tapáil thapa agus fanann siad go dtí go mbaintear an t-amiibo den fheiste (Animal Crossing amiibo Festival: 0.5 soicind); teastaíonn tréimhse níos faide ó chluichí eile chun sonraí a léamh agus a shábháil. Má roghnaítear an rogha \"Until Removed\" (Go dtí go mbaintear é), fanfaidh an t-amiibo i bhfeidhm go dtí go roghnófar \"Remove Amiibo\" nó go ndéanfar tapáil eile."
+#define OPTION_VAL_0_5_GA "0.5 soicind"
+#define OPTION_VAL_1_5_GA "1.5 soicind (ina aonar)"
+#define OPTION_VAL_3_GA "3 soicind"
+#define OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_GA "5 soicind"
+#define OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_GA "10 soicind"
+#define OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_GA "30 soicind"
+#define OPTION_VAL_UNTIL_REMOVED_GA "Go dtí go mbainfear amach é"
+#define CEMU_AMIIBO_OWNER_LABEL_GA "Úinéir do amiibo nach bhfuil úinéir aige"
+#define CEMU_AMIIBO_OWNER_INFO_0_GA "Níl úinéir ar bith ag sonraí amiibo nár socraíodh riamh. Tuairiscítear gur le Mii an chuntais é, oibríonn sé i gcluichí a thógann an t-imreoir ón úinéir (stad Féile amiibo Animal Crossing ar a scáileán fáilte gan ceann). Tuairiscíonn Off é le húinéir folamh, mar a dhéanann Cemu neamhspleách. Ní scríobhtar aon rud ar an amiibo féin."
+#define OPTION_VAL_ACCOUNT_GA "Mii an chuntais"
+#define OPTION_VAL_DISABLED_GA "Dada (mar rud neamhspleách)"
+#define CEMU_AMIIBO_REMOVE_LABEL_GA "Bain Amiibo"
+#define CEMU_AMIIBO_REMOVE_INFO_0_GA "Baintear an amiibo den GamePad anois, mar a dhéanfadh ardú an fhigiúir, i gcluichí a fhanann go mbainfear é. Téann sé as arís leis féin."
+#define CEMU_AMIIBO_TAP_BUTTON_LABEL_GA "Tapáil an Cnaipe Amiibo"
+#define CEMU_AMIIBO_TAP_BUTTON_INFO_0_GA "Comhcheangal cnaipí ar phort 1 a dhéanann sconna ar an amiibo atá roghnaithe. Ní bhraitheann an cluiche aon ionchur fad is atá an comhcheangal á choinneáil síos. Tá sé díchumasaithe de réamhshocrú, ós rud é nach bhfuil a leithéid de ghiorri Bhealach ag an leagan neamhspleách de Cemu."
+#define OPTION_VAL_SELECT_L_GA "Roghnaigh + L"
+#define OPTION_VAL_SELECT_R_GA "Roghnaigh + R"
+#define OPTION_VAL_SELECT_L2_GA "Roghnaigh + L2"
+#define OPTION_VAL_SELECT_R2_GA "Roghnaigh + R2"
 #define CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_GA "Aithris a dhéanamh ar Skylanders Portal of Power (Atosaigh)"
 #define CEMU_EMULATE_INFINITY_BASE_LABEL_GA "Aithris a dhéanamh ar Infinity Base (Atosaigh)"
 #define CEMU_EMULATE_DIMENSIONS_TOYPAD_LABEL_GA "Aithris a dhéanamh ar an Toy Pad de chuid Dimensions (Atosaigh)"
@@ -17304,6 +20597,7 @@ struct retro_core_option_v2_category option_cats_ga[] = {
 	{ "title_manager", CATEGORY_TITLE_MANAGER_LABEL_GA, CATEGORY_TITLE_MANAGER_INFO_0_GA },
 	{ "core", CATEGORY_CORE_LABEL_GA, CATEGORY_CORE_INFO_0_GA },
 	{ "logging", CATEGORY_LOGGING_LABEL_GA, CATEGORY_LOGGING_INFO_0_GA },
+	{ "amiibo", CATEGORY_AMIIBO_LABEL_GA, CATEGORY_AMIIBO_INFO_0_GA },
 	{ "graphic_packs", CATEGORY_GRAPHIC_PACKS_LABEL_GA, CATEGORY_GRAPHIC_PACKS_INFO_0_GA },
 	{ "cheats", CATEGORY_CHEATS_LABEL_GA, CATEGORY_CHEATS_INFO_0_GA },
 	{ NULL, NULL, NULL },
@@ -18039,6 +21333,151 @@ struct retro_core_option_v2_definition option_defs_ga[] = {
 		"disabled"
 	},
 	{
+		"cemu_amiibo_location",
+		CEMU_AMIIBO_LOCATION_LABEL_GA,
+		NULL,
+		CEMU_AMIIBO_LOCATION_INFO_0_GA,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the locations found.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_folder",
+		CEMU_AMIIBO_FOLDER_LABEL_GA,
+		NULL,
+		CEMU_AMIIBO_FOLDER_INFO_0_GA,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the folders found.
+			{ NULL, NULL },
+		},
+		"."
+	},
+	{
+		"cemu_amiibo_group",
+		CEMU_AMIIBO_GROUP_LABEL_GA,
+		NULL,
+		CEMU_AMIIBO_GROUP_INFO_0_GA,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the letters the folder's amiibo start with.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_file",
+		CATEGORY_AMIIBO_LABEL_GA,
+		NULL,
+		CEMU_AMIIBO_FILE_INFO_0_GA,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the .bin files in Amiibo Folder.
+			{ "none", OPTION_VAL_NONE_GA },
+			{ NULL, NULL },
+		},
+		"none"
+	},
+	{
+		"cemu_amiibo_refresh",
+		CEMU_AMIIBO_REFRESH_LABEL_GA,
+		NULL,
+		CEMU_AMIIBO_REFRESH_INFO_0_GA,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap",
+		CEMU_AMIIBO_TAP_LABEL_GA,
+		NULL,
+		CEMU_AMIIBO_TAP_INFO_0_GA,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_hold_time",
+		CEMU_AMIIBO_HOLD_TIME_LABEL_GA,
+		NULL,
+		CEMU_AMIIBO_HOLD_TIME_INFO_0_GA,
+		NULL,
+		"amiibo",
+		{
+			{ "0.5", OPTION_VAL_0_5_GA },
+			{ "1.5", OPTION_VAL_1_5_GA },
+			{ "3", OPTION_VAL_3_GA },
+			{ "5", OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_GA },
+			{ "10", OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_GA },
+			{ "30", OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_GA },
+			{ "until_removed", OPTION_VAL_UNTIL_REMOVED_GA },
+			{ NULL, NULL },
+		},
+		"1.5"
+	},
+	{
+		"cemu_amiibo_owner",
+		CEMU_AMIIBO_OWNER_LABEL_GA,
+		NULL,
+		CEMU_AMIIBO_OWNER_INFO_0_GA,
+		NULL,
+		"amiibo",
+		{
+			{ "account", OPTION_VAL_ACCOUNT_GA },
+			{ "disabled", OPTION_VAL_DISABLED_GA },
+			{ NULL, NULL },
+		},
+		"account"
+	},
+	{
+		"cemu_amiibo_remove",
+		CEMU_AMIIBO_REMOVE_LABEL_GA,
+		NULL,
+		CEMU_AMIIBO_REMOVE_INFO_0_GA,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap_button",
+		CEMU_AMIIBO_TAP_BUTTON_LABEL_GA,
+		NULL,
+		CEMU_AMIIBO_TAP_BUTTON_INFO_0_GA,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "Select + L", OPTION_VAL_SELECT_L_GA },
+			{ "Select + R", OPTION_VAL_SELECT_R_GA },
+			{ "Select + L2", OPTION_VAL_SELECT_L2_GA },
+			{ "Select + R2", OPTION_VAL_SELECT_R2_GA },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
 		"cemu_emulate_skylander_portal",
 		CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_GA,
 		NULL,
@@ -18101,6 +21540,8 @@ struct retro_core_options_v2 options_ga = {
 #define CATEGORY_CORE_INFO_0_GL NULL
 #define CATEGORY_LOGGING_LABEL_GL "Rexistro de eventos"
 #define CATEGORY_LOGGING_INFO_0_GL NULL
+#define CATEGORY_AMIIBO_LABEL_GL NULL
+#define CATEGORY_AMIIBO_INFO_0_GL NULL
 #define CATEGORY_GRAPHIC_PACKS_LABEL_GL NULL
 #define CATEGORY_GRAPHIC_PACKS_INFO_0_GL NULL
 #define CATEGORY_CHEATS_LABEL_GL NULL
@@ -18239,6 +21680,39 @@ struct retro_core_options_v2 options_ga = {
 #define CEMU_LOG_THREAD_TIME_INFO_0_GL NULL
 #define CEMU_DUMP_SHADERS_LABEL_GL NULL
 #define CEMU_DUMP_SHADERS_INFO_0_GL NULL
+#define CEMU_AMIIBO_LOCATION_LABEL_GL NULL
+#define CEMU_AMIIBO_LOCATION_INFO_0_GL NULL
+#define CEMU_AMIIBO_FOLDER_LABEL_GL NULL
+#define CEMU_AMIIBO_FOLDER_INFO_0_GL NULL
+#define CEMU_AMIIBO_GROUP_LABEL_GL NULL
+#define CEMU_AMIIBO_GROUP_INFO_0_GL NULL
+#define CEMU_AMIIBO_FILE_INFO_0_GL NULL
+#define OPTION_VAL_NONE_GL "Ningún"
+#define CEMU_AMIIBO_REFRESH_LABEL_GL NULL
+#define CEMU_AMIIBO_REFRESH_INFO_0_GL NULL
+#define CEMU_AMIIBO_TAP_LABEL_GL NULL
+#define CEMU_AMIIBO_TAP_INFO_0_GL NULL
+#define CEMU_AMIIBO_HOLD_TIME_LABEL_GL NULL
+#define CEMU_AMIIBO_HOLD_TIME_INFO_0_GL NULL
+#define OPTION_VAL_0_5_GL NULL
+#define OPTION_VAL_1_5_GL NULL
+#define OPTION_VAL_3_GL NULL
+#define OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_GL NULL
+#define OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_GL NULL
+#define OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_GL NULL
+#define OPTION_VAL_UNTIL_REMOVED_GL NULL
+#define CEMU_AMIIBO_OWNER_LABEL_GL NULL
+#define CEMU_AMIIBO_OWNER_INFO_0_GL NULL
+#define OPTION_VAL_ACCOUNT_GL NULL
+#define OPTION_VAL_DISABLED_GL NULL
+#define CEMU_AMIIBO_REMOVE_LABEL_GL NULL
+#define CEMU_AMIIBO_REMOVE_INFO_0_GL NULL
+#define CEMU_AMIIBO_TAP_BUTTON_LABEL_GL NULL
+#define CEMU_AMIIBO_TAP_BUTTON_INFO_0_GL NULL
+#define OPTION_VAL_SELECT_L_GL NULL
+#define OPTION_VAL_SELECT_R_GL NULL
+#define OPTION_VAL_SELECT_L2_GL NULL
+#define OPTION_VAL_SELECT_R2_GL NULL
 #define CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_GL NULL
 #define CEMU_EMULATE_INFINITY_BASE_LABEL_GL NULL
 #define CEMU_EMULATE_DIMENSIONS_TOYPAD_LABEL_GL NULL
@@ -18254,6 +21728,7 @@ struct retro_core_option_v2_category option_cats_gl[] = {
 	{ "title_manager", CATEGORY_TITLE_MANAGER_LABEL_GL, CATEGORY_TITLE_MANAGER_INFO_0_GL },
 	{ "core", CATEGORY_CORE_LABEL_GL, CATEGORY_CORE_INFO_0_GL },
 	{ "logging", CATEGORY_LOGGING_LABEL_GL, CATEGORY_LOGGING_INFO_0_GL },
+	{ "amiibo", CATEGORY_AMIIBO_LABEL_GL, CATEGORY_AMIIBO_INFO_0_GL },
 	{ "graphic_packs", CATEGORY_GRAPHIC_PACKS_LABEL_GL, CATEGORY_GRAPHIC_PACKS_INFO_0_GL },
 	{ "cheats", CATEGORY_CHEATS_LABEL_GL, CATEGORY_CHEATS_INFO_0_GL },
 	{ NULL, NULL, NULL },
@@ -18989,6 +22464,151 @@ struct retro_core_option_v2_definition option_defs_gl[] = {
 		"disabled"
 	},
 	{
+		"cemu_amiibo_location",
+		CEMU_AMIIBO_LOCATION_LABEL_GL,
+		NULL,
+		CEMU_AMIIBO_LOCATION_INFO_0_GL,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the locations found.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_folder",
+		CEMU_AMIIBO_FOLDER_LABEL_GL,
+		NULL,
+		CEMU_AMIIBO_FOLDER_INFO_0_GL,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the folders found.
+			{ NULL, NULL },
+		},
+		"."
+	},
+	{
+		"cemu_amiibo_group",
+		CEMU_AMIIBO_GROUP_LABEL_GL,
+		NULL,
+		CEMU_AMIIBO_GROUP_INFO_0_GL,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the letters the folder's amiibo start with.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_file",
+		CATEGORY_AMIIBO_LABEL_GL,
+		NULL,
+		CEMU_AMIIBO_FILE_INFO_0_GL,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the .bin files in Amiibo Folder.
+			{ "none", OPTION_VAL_NONE_GL },
+			{ NULL, NULL },
+		},
+		"none"
+	},
+	{
+		"cemu_amiibo_refresh",
+		CEMU_AMIIBO_REFRESH_LABEL_GL,
+		NULL,
+		CEMU_AMIIBO_REFRESH_INFO_0_GL,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap",
+		CEMU_AMIIBO_TAP_LABEL_GL,
+		NULL,
+		CEMU_AMIIBO_TAP_INFO_0_GL,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_hold_time",
+		CEMU_AMIIBO_HOLD_TIME_LABEL_GL,
+		NULL,
+		CEMU_AMIIBO_HOLD_TIME_INFO_0_GL,
+		NULL,
+		"amiibo",
+		{
+			{ "0.5", OPTION_VAL_0_5_GL },
+			{ "1.5", OPTION_VAL_1_5_GL },
+			{ "3", OPTION_VAL_3_GL },
+			{ "5", OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_GL },
+			{ "10", OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_GL },
+			{ "30", OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_GL },
+			{ "until_removed", OPTION_VAL_UNTIL_REMOVED_GL },
+			{ NULL, NULL },
+		},
+		"1.5"
+	},
+	{
+		"cemu_amiibo_owner",
+		CEMU_AMIIBO_OWNER_LABEL_GL,
+		NULL,
+		CEMU_AMIIBO_OWNER_INFO_0_GL,
+		NULL,
+		"amiibo",
+		{
+			{ "account", OPTION_VAL_ACCOUNT_GL },
+			{ "disabled", OPTION_VAL_DISABLED_GL },
+			{ NULL, NULL },
+		},
+		"account"
+	},
+	{
+		"cemu_amiibo_remove",
+		CEMU_AMIIBO_REMOVE_LABEL_GL,
+		NULL,
+		CEMU_AMIIBO_REMOVE_INFO_0_GL,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap_button",
+		CEMU_AMIIBO_TAP_BUTTON_LABEL_GL,
+		NULL,
+		CEMU_AMIIBO_TAP_BUTTON_INFO_0_GL,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "Select + L", OPTION_VAL_SELECT_L_GL },
+			{ "Select + R", OPTION_VAL_SELECT_R_GL },
+			{ "Select + L2", OPTION_VAL_SELECT_L2_GL },
+			{ "Select + R2", OPTION_VAL_SELECT_R2_GL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
 		"cemu_emulate_skylander_portal",
 		CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_GL,
 		NULL,
@@ -19051,6 +22671,8 @@ struct retro_core_options_v2 options_gl = {
 #define CATEGORY_CORE_INFO_0_HE NULL
 #define CATEGORY_LOGGING_LABEL_HE "רישום ביומן"
 #define CATEGORY_LOGGING_INFO_0_HE NULL
+#define CATEGORY_AMIIBO_LABEL_HE NULL
+#define CATEGORY_AMIIBO_INFO_0_HE NULL
 #define CATEGORY_GRAPHIC_PACKS_LABEL_HE NULL
 #define CATEGORY_GRAPHIC_PACKS_INFO_0_HE NULL
 #define CATEGORY_CHEATS_LABEL_HE NULL
@@ -19189,6 +22811,39 @@ struct retro_core_options_v2 options_gl = {
 #define CEMU_LOG_THREAD_TIME_INFO_0_HE NULL
 #define CEMU_DUMP_SHADERS_LABEL_HE NULL
 #define CEMU_DUMP_SHADERS_INFO_0_HE NULL
+#define CEMU_AMIIBO_LOCATION_LABEL_HE NULL
+#define CEMU_AMIIBO_LOCATION_INFO_0_HE NULL
+#define CEMU_AMIIBO_FOLDER_LABEL_HE NULL
+#define CEMU_AMIIBO_FOLDER_INFO_0_HE NULL
+#define CEMU_AMIIBO_GROUP_LABEL_HE NULL
+#define CEMU_AMIIBO_GROUP_INFO_0_HE NULL
+#define CEMU_AMIIBO_FILE_INFO_0_HE NULL
+#define OPTION_VAL_NONE_HE "ללא"
+#define CEMU_AMIIBO_REFRESH_LABEL_HE NULL
+#define CEMU_AMIIBO_REFRESH_INFO_0_HE NULL
+#define CEMU_AMIIBO_TAP_LABEL_HE NULL
+#define CEMU_AMIIBO_TAP_INFO_0_HE NULL
+#define CEMU_AMIIBO_HOLD_TIME_LABEL_HE NULL
+#define CEMU_AMIIBO_HOLD_TIME_INFO_0_HE NULL
+#define OPTION_VAL_0_5_HE NULL
+#define OPTION_VAL_1_5_HE NULL
+#define OPTION_VAL_3_HE NULL
+#define OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_HE NULL
+#define OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_HE NULL
+#define OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_HE NULL
+#define OPTION_VAL_UNTIL_REMOVED_HE NULL
+#define CEMU_AMIIBO_OWNER_LABEL_HE NULL
+#define CEMU_AMIIBO_OWNER_INFO_0_HE NULL
+#define OPTION_VAL_ACCOUNT_HE NULL
+#define OPTION_VAL_DISABLED_HE NULL
+#define CEMU_AMIIBO_REMOVE_LABEL_HE NULL
+#define CEMU_AMIIBO_REMOVE_INFO_0_HE NULL
+#define CEMU_AMIIBO_TAP_BUTTON_LABEL_HE NULL
+#define CEMU_AMIIBO_TAP_BUTTON_INFO_0_HE NULL
+#define OPTION_VAL_SELECT_L_HE NULL
+#define OPTION_VAL_SELECT_R_HE NULL
+#define OPTION_VAL_SELECT_L2_HE NULL
+#define OPTION_VAL_SELECT_R2_HE NULL
 #define CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_HE NULL
 #define CEMU_EMULATE_INFINITY_BASE_LABEL_HE NULL
 #define CEMU_EMULATE_DIMENSIONS_TOYPAD_LABEL_HE NULL
@@ -19204,6 +22859,7 @@ struct retro_core_option_v2_category option_cats_he[] = {
 	{ "title_manager", CATEGORY_TITLE_MANAGER_LABEL_HE, CATEGORY_TITLE_MANAGER_INFO_0_HE },
 	{ "core", CATEGORY_CORE_LABEL_HE, CATEGORY_CORE_INFO_0_HE },
 	{ "logging", CATEGORY_LOGGING_LABEL_HE, CATEGORY_LOGGING_INFO_0_HE },
+	{ "amiibo", CATEGORY_AMIIBO_LABEL_HE, CATEGORY_AMIIBO_INFO_0_HE },
 	{ "graphic_packs", CATEGORY_GRAPHIC_PACKS_LABEL_HE, CATEGORY_GRAPHIC_PACKS_INFO_0_HE },
 	{ "cheats", CATEGORY_CHEATS_LABEL_HE, CATEGORY_CHEATS_INFO_0_HE },
 	{ NULL, NULL, NULL },
@@ -19939,6 +23595,151 @@ struct retro_core_option_v2_definition option_defs_he[] = {
 		"disabled"
 	},
 	{
+		"cemu_amiibo_location",
+		CEMU_AMIIBO_LOCATION_LABEL_HE,
+		NULL,
+		CEMU_AMIIBO_LOCATION_INFO_0_HE,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the locations found.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_folder",
+		CEMU_AMIIBO_FOLDER_LABEL_HE,
+		NULL,
+		CEMU_AMIIBO_FOLDER_INFO_0_HE,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the folders found.
+			{ NULL, NULL },
+		},
+		"."
+	},
+	{
+		"cemu_amiibo_group",
+		CEMU_AMIIBO_GROUP_LABEL_HE,
+		NULL,
+		CEMU_AMIIBO_GROUP_INFO_0_HE,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the letters the folder's amiibo start with.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_file",
+		CATEGORY_AMIIBO_LABEL_HE,
+		NULL,
+		CEMU_AMIIBO_FILE_INFO_0_HE,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the .bin files in Amiibo Folder.
+			{ "none", OPTION_VAL_NONE_HE },
+			{ NULL, NULL },
+		},
+		"none"
+	},
+	{
+		"cemu_amiibo_refresh",
+		CEMU_AMIIBO_REFRESH_LABEL_HE,
+		NULL,
+		CEMU_AMIIBO_REFRESH_INFO_0_HE,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap",
+		CEMU_AMIIBO_TAP_LABEL_HE,
+		NULL,
+		CEMU_AMIIBO_TAP_INFO_0_HE,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_hold_time",
+		CEMU_AMIIBO_HOLD_TIME_LABEL_HE,
+		NULL,
+		CEMU_AMIIBO_HOLD_TIME_INFO_0_HE,
+		NULL,
+		"amiibo",
+		{
+			{ "0.5", OPTION_VAL_0_5_HE },
+			{ "1.5", OPTION_VAL_1_5_HE },
+			{ "3", OPTION_VAL_3_HE },
+			{ "5", OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_HE },
+			{ "10", OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_HE },
+			{ "30", OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_HE },
+			{ "until_removed", OPTION_VAL_UNTIL_REMOVED_HE },
+			{ NULL, NULL },
+		},
+		"1.5"
+	},
+	{
+		"cemu_amiibo_owner",
+		CEMU_AMIIBO_OWNER_LABEL_HE,
+		NULL,
+		CEMU_AMIIBO_OWNER_INFO_0_HE,
+		NULL,
+		"amiibo",
+		{
+			{ "account", OPTION_VAL_ACCOUNT_HE },
+			{ "disabled", OPTION_VAL_DISABLED_HE },
+			{ NULL, NULL },
+		},
+		"account"
+	},
+	{
+		"cemu_amiibo_remove",
+		CEMU_AMIIBO_REMOVE_LABEL_HE,
+		NULL,
+		CEMU_AMIIBO_REMOVE_INFO_0_HE,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap_button",
+		CEMU_AMIIBO_TAP_BUTTON_LABEL_HE,
+		NULL,
+		CEMU_AMIIBO_TAP_BUTTON_INFO_0_HE,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "Select + L", OPTION_VAL_SELECT_L_HE },
+			{ "Select + R", OPTION_VAL_SELECT_R_HE },
+			{ "Select + L2", OPTION_VAL_SELECT_L2_HE },
+			{ "Select + R2", OPTION_VAL_SELECT_R2_HE },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
 		"cemu_emulate_skylander_portal",
 		CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_HE,
 		NULL,
@@ -20001,6 +23802,8 @@ struct retro_core_options_v2 options_he = {
 #define CATEGORY_CORE_INFO_0_HR NULL
 #define CATEGORY_LOGGING_LABEL_HR "Izvještavanje"
 #define CATEGORY_LOGGING_INFO_0_HR NULL
+#define CATEGORY_AMIIBO_LABEL_HR NULL
+#define CATEGORY_AMIIBO_INFO_0_HR NULL
 #define CATEGORY_GRAPHIC_PACKS_LABEL_HR NULL
 #define CATEGORY_GRAPHIC_PACKS_INFO_0_HR NULL
 #define CATEGORY_CHEATS_LABEL_HR NULL
@@ -20139,6 +23942,39 @@ struct retro_core_options_v2 options_he = {
 #define CEMU_LOG_THREAD_TIME_INFO_0_HR NULL
 #define CEMU_DUMP_SHADERS_LABEL_HR NULL
 #define CEMU_DUMP_SHADERS_INFO_0_HR NULL
+#define CEMU_AMIIBO_LOCATION_LABEL_HR NULL
+#define CEMU_AMIIBO_LOCATION_INFO_0_HR NULL
+#define CEMU_AMIIBO_FOLDER_LABEL_HR NULL
+#define CEMU_AMIIBO_FOLDER_INFO_0_HR NULL
+#define CEMU_AMIIBO_GROUP_LABEL_HR NULL
+#define CEMU_AMIIBO_GROUP_INFO_0_HR NULL
+#define CEMU_AMIIBO_FILE_INFO_0_HR NULL
+#define OPTION_VAL_NONE_HR "Ništa"
+#define CEMU_AMIIBO_REFRESH_LABEL_HR NULL
+#define CEMU_AMIIBO_REFRESH_INFO_0_HR NULL
+#define CEMU_AMIIBO_TAP_LABEL_HR NULL
+#define CEMU_AMIIBO_TAP_INFO_0_HR NULL
+#define CEMU_AMIIBO_HOLD_TIME_LABEL_HR NULL
+#define CEMU_AMIIBO_HOLD_TIME_INFO_0_HR NULL
+#define OPTION_VAL_0_5_HR NULL
+#define OPTION_VAL_1_5_HR NULL
+#define OPTION_VAL_3_HR NULL
+#define OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_HR NULL
+#define OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_HR NULL
+#define OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_HR NULL
+#define OPTION_VAL_UNTIL_REMOVED_HR NULL
+#define CEMU_AMIIBO_OWNER_LABEL_HR NULL
+#define CEMU_AMIIBO_OWNER_INFO_0_HR NULL
+#define OPTION_VAL_ACCOUNT_HR NULL
+#define OPTION_VAL_DISABLED_HR NULL
+#define CEMU_AMIIBO_REMOVE_LABEL_HR NULL
+#define CEMU_AMIIBO_REMOVE_INFO_0_HR NULL
+#define CEMU_AMIIBO_TAP_BUTTON_LABEL_HR NULL
+#define CEMU_AMIIBO_TAP_BUTTON_INFO_0_HR NULL
+#define OPTION_VAL_SELECT_L_HR NULL
+#define OPTION_VAL_SELECT_R_HR NULL
+#define OPTION_VAL_SELECT_L2_HR NULL
+#define OPTION_VAL_SELECT_R2_HR NULL
 #define CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_HR NULL
 #define CEMU_EMULATE_INFINITY_BASE_LABEL_HR NULL
 #define CEMU_EMULATE_DIMENSIONS_TOYPAD_LABEL_HR NULL
@@ -20154,6 +23990,7 @@ struct retro_core_option_v2_category option_cats_hr[] = {
 	{ "title_manager", CATEGORY_TITLE_MANAGER_LABEL_HR, CATEGORY_TITLE_MANAGER_INFO_0_HR },
 	{ "core", CATEGORY_CORE_LABEL_HR, CATEGORY_CORE_INFO_0_HR },
 	{ "logging", CATEGORY_LOGGING_LABEL_HR, CATEGORY_LOGGING_INFO_0_HR },
+	{ "amiibo", CATEGORY_AMIIBO_LABEL_HR, CATEGORY_AMIIBO_INFO_0_HR },
 	{ "graphic_packs", CATEGORY_GRAPHIC_PACKS_LABEL_HR, CATEGORY_GRAPHIC_PACKS_INFO_0_HR },
 	{ "cheats", CATEGORY_CHEATS_LABEL_HR, CATEGORY_CHEATS_INFO_0_HR },
 	{ NULL, NULL, NULL },
@@ -20889,6 +24726,151 @@ struct retro_core_option_v2_definition option_defs_hr[] = {
 		"disabled"
 	},
 	{
+		"cemu_amiibo_location",
+		CEMU_AMIIBO_LOCATION_LABEL_HR,
+		NULL,
+		CEMU_AMIIBO_LOCATION_INFO_0_HR,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the locations found.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_folder",
+		CEMU_AMIIBO_FOLDER_LABEL_HR,
+		NULL,
+		CEMU_AMIIBO_FOLDER_INFO_0_HR,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the folders found.
+			{ NULL, NULL },
+		},
+		"."
+	},
+	{
+		"cemu_amiibo_group",
+		CEMU_AMIIBO_GROUP_LABEL_HR,
+		NULL,
+		CEMU_AMIIBO_GROUP_INFO_0_HR,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the letters the folder's amiibo start with.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_file",
+		CATEGORY_AMIIBO_LABEL_HR,
+		NULL,
+		CEMU_AMIIBO_FILE_INFO_0_HR,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the .bin files in Amiibo Folder.
+			{ "none", OPTION_VAL_NONE_HR },
+			{ NULL, NULL },
+		},
+		"none"
+	},
+	{
+		"cemu_amiibo_refresh",
+		CEMU_AMIIBO_REFRESH_LABEL_HR,
+		NULL,
+		CEMU_AMIIBO_REFRESH_INFO_0_HR,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap",
+		CEMU_AMIIBO_TAP_LABEL_HR,
+		NULL,
+		CEMU_AMIIBO_TAP_INFO_0_HR,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_hold_time",
+		CEMU_AMIIBO_HOLD_TIME_LABEL_HR,
+		NULL,
+		CEMU_AMIIBO_HOLD_TIME_INFO_0_HR,
+		NULL,
+		"amiibo",
+		{
+			{ "0.5", OPTION_VAL_0_5_HR },
+			{ "1.5", OPTION_VAL_1_5_HR },
+			{ "3", OPTION_VAL_3_HR },
+			{ "5", OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_HR },
+			{ "10", OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_HR },
+			{ "30", OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_HR },
+			{ "until_removed", OPTION_VAL_UNTIL_REMOVED_HR },
+			{ NULL, NULL },
+		},
+		"1.5"
+	},
+	{
+		"cemu_amiibo_owner",
+		CEMU_AMIIBO_OWNER_LABEL_HR,
+		NULL,
+		CEMU_AMIIBO_OWNER_INFO_0_HR,
+		NULL,
+		"amiibo",
+		{
+			{ "account", OPTION_VAL_ACCOUNT_HR },
+			{ "disabled", OPTION_VAL_DISABLED_HR },
+			{ NULL, NULL },
+		},
+		"account"
+	},
+	{
+		"cemu_amiibo_remove",
+		CEMU_AMIIBO_REMOVE_LABEL_HR,
+		NULL,
+		CEMU_AMIIBO_REMOVE_INFO_0_HR,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap_button",
+		CEMU_AMIIBO_TAP_BUTTON_LABEL_HR,
+		NULL,
+		CEMU_AMIIBO_TAP_BUTTON_INFO_0_HR,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "Select + L", OPTION_VAL_SELECT_L_HR },
+			{ "Select + R", OPTION_VAL_SELECT_R_HR },
+			{ "Select + L2", OPTION_VAL_SELECT_L2_HR },
+			{ "Select + R2", OPTION_VAL_SELECT_R2_HR },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
 		"cemu_emulate_skylander_portal",
 		CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_HR,
 		NULL,
@@ -20951,6 +24933,8 @@ struct retro_core_options_v2 options_hr = {
 #define CATEGORY_CORE_INFO_0_HU NULL
 #define CATEGORY_LOGGING_LABEL_HU "Naplózás"
 #define CATEGORY_LOGGING_INFO_0_HU NULL
+#define CATEGORY_AMIIBO_LABEL_HU NULL
+#define CATEGORY_AMIIBO_INFO_0_HU NULL
 #define CATEGORY_GRAPHIC_PACKS_LABEL_HU NULL
 #define CATEGORY_GRAPHIC_PACKS_INFO_0_HU NULL
 #define CATEGORY_CHEATS_LABEL_HU NULL
@@ -21089,6 +25073,39 @@ struct retro_core_options_v2 options_hr = {
 #define CEMU_LOG_THREAD_TIME_INFO_0_HU NULL
 #define CEMU_DUMP_SHADERS_LABEL_HU NULL
 #define CEMU_DUMP_SHADERS_INFO_0_HU NULL
+#define CEMU_AMIIBO_LOCATION_LABEL_HU NULL
+#define CEMU_AMIIBO_LOCATION_INFO_0_HU NULL
+#define CEMU_AMIIBO_FOLDER_LABEL_HU NULL
+#define CEMU_AMIIBO_FOLDER_INFO_0_HU NULL
+#define CEMU_AMIIBO_GROUP_LABEL_HU NULL
+#define CEMU_AMIIBO_GROUP_INFO_0_HU NULL
+#define CEMU_AMIIBO_FILE_INFO_0_HU NULL
+#define OPTION_VAL_NONE_HU "Nincs"
+#define CEMU_AMIIBO_REFRESH_LABEL_HU NULL
+#define CEMU_AMIIBO_REFRESH_INFO_0_HU NULL
+#define CEMU_AMIIBO_TAP_LABEL_HU NULL
+#define CEMU_AMIIBO_TAP_INFO_0_HU NULL
+#define CEMU_AMIIBO_HOLD_TIME_LABEL_HU NULL
+#define CEMU_AMIIBO_HOLD_TIME_INFO_0_HU NULL
+#define OPTION_VAL_0_5_HU NULL
+#define OPTION_VAL_1_5_HU NULL
+#define OPTION_VAL_3_HU NULL
+#define OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_HU NULL
+#define OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_HU NULL
+#define OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_HU NULL
+#define OPTION_VAL_UNTIL_REMOVED_HU NULL
+#define CEMU_AMIIBO_OWNER_LABEL_HU NULL
+#define CEMU_AMIIBO_OWNER_INFO_0_HU NULL
+#define OPTION_VAL_ACCOUNT_HU NULL
+#define OPTION_VAL_DISABLED_HU NULL
+#define CEMU_AMIIBO_REMOVE_LABEL_HU NULL
+#define CEMU_AMIIBO_REMOVE_INFO_0_HU NULL
+#define CEMU_AMIIBO_TAP_BUTTON_LABEL_HU NULL
+#define CEMU_AMIIBO_TAP_BUTTON_INFO_0_HU NULL
+#define OPTION_VAL_SELECT_L_HU NULL
+#define OPTION_VAL_SELECT_R_HU NULL
+#define OPTION_VAL_SELECT_L2_HU NULL
+#define OPTION_VAL_SELECT_R2_HU NULL
 #define CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_HU NULL
 #define CEMU_EMULATE_INFINITY_BASE_LABEL_HU NULL
 #define CEMU_EMULATE_DIMENSIONS_TOYPAD_LABEL_HU NULL
@@ -21104,6 +25121,7 @@ struct retro_core_option_v2_category option_cats_hu[] = {
 	{ "title_manager", CATEGORY_TITLE_MANAGER_LABEL_HU, CATEGORY_TITLE_MANAGER_INFO_0_HU },
 	{ "core", CATEGORY_CORE_LABEL_HU, CATEGORY_CORE_INFO_0_HU },
 	{ "logging", CATEGORY_LOGGING_LABEL_HU, CATEGORY_LOGGING_INFO_0_HU },
+	{ "amiibo", CATEGORY_AMIIBO_LABEL_HU, CATEGORY_AMIIBO_INFO_0_HU },
 	{ "graphic_packs", CATEGORY_GRAPHIC_PACKS_LABEL_HU, CATEGORY_GRAPHIC_PACKS_INFO_0_HU },
 	{ "cheats", CATEGORY_CHEATS_LABEL_HU, CATEGORY_CHEATS_INFO_0_HU },
 	{ NULL, NULL, NULL },
@@ -21839,6 +25857,151 @@ struct retro_core_option_v2_definition option_defs_hu[] = {
 		"disabled"
 	},
 	{
+		"cemu_amiibo_location",
+		CEMU_AMIIBO_LOCATION_LABEL_HU,
+		NULL,
+		CEMU_AMIIBO_LOCATION_INFO_0_HU,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the locations found.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_folder",
+		CEMU_AMIIBO_FOLDER_LABEL_HU,
+		NULL,
+		CEMU_AMIIBO_FOLDER_INFO_0_HU,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the folders found.
+			{ NULL, NULL },
+		},
+		"."
+	},
+	{
+		"cemu_amiibo_group",
+		CEMU_AMIIBO_GROUP_LABEL_HU,
+		NULL,
+		CEMU_AMIIBO_GROUP_INFO_0_HU,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the letters the folder's amiibo start with.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_file",
+		CATEGORY_AMIIBO_LABEL_HU,
+		NULL,
+		CEMU_AMIIBO_FILE_INFO_0_HU,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the .bin files in Amiibo Folder.
+			{ "none", OPTION_VAL_NONE_HU },
+			{ NULL, NULL },
+		},
+		"none"
+	},
+	{
+		"cemu_amiibo_refresh",
+		CEMU_AMIIBO_REFRESH_LABEL_HU,
+		NULL,
+		CEMU_AMIIBO_REFRESH_INFO_0_HU,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap",
+		CEMU_AMIIBO_TAP_LABEL_HU,
+		NULL,
+		CEMU_AMIIBO_TAP_INFO_0_HU,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_hold_time",
+		CEMU_AMIIBO_HOLD_TIME_LABEL_HU,
+		NULL,
+		CEMU_AMIIBO_HOLD_TIME_INFO_0_HU,
+		NULL,
+		"amiibo",
+		{
+			{ "0.5", OPTION_VAL_0_5_HU },
+			{ "1.5", OPTION_VAL_1_5_HU },
+			{ "3", OPTION_VAL_3_HU },
+			{ "5", OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_HU },
+			{ "10", OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_HU },
+			{ "30", OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_HU },
+			{ "until_removed", OPTION_VAL_UNTIL_REMOVED_HU },
+			{ NULL, NULL },
+		},
+		"1.5"
+	},
+	{
+		"cemu_amiibo_owner",
+		CEMU_AMIIBO_OWNER_LABEL_HU,
+		NULL,
+		CEMU_AMIIBO_OWNER_INFO_0_HU,
+		NULL,
+		"amiibo",
+		{
+			{ "account", OPTION_VAL_ACCOUNT_HU },
+			{ "disabled", OPTION_VAL_DISABLED_HU },
+			{ NULL, NULL },
+		},
+		"account"
+	},
+	{
+		"cemu_amiibo_remove",
+		CEMU_AMIIBO_REMOVE_LABEL_HU,
+		NULL,
+		CEMU_AMIIBO_REMOVE_INFO_0_HU,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap_button",
+		CEMU_AMIIBO_TAP_BUTTON_LABEL_HU,
+		NULL,
+		CEMU_AMIIBO_TAP_BUTTON_INFO_0_HU,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "Select + L", OPTION_VAL_SELECT_L_HU },
+			{ "Select + R", OPTION_VAL_SELECT_R_HU },
+			{ "Select + L2", OPTION_VAL_SELECT_L2_HU },
+			{ "Select + R2", OPTION_VAL_SELECT_R2_HU },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
 		"cemu_emulate_skylander_portal",
 		CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_HU,
 		NULL,
@@ -21901,6 +26064,8 @@ struct retro_core_options_v2 options_hu = {
 #define CATEGORY_CORE_INFO_0_ID NULL
 #define CATEGORY_LOGGING_LABEL_ID "Pencatatan Log"
 #define CATEGORY_LOGGING_INFO_0_ID NULL
+#define CATEGORY_AMIIBO_LABEL_ID NULL
+#define CATEGORY_AMIIBO_INFO_0_ID NULL
 #define CATEGORY_GRAPHIC_PACKS_LABEL_ID NULL
 #define CATEGORY_GRAPHIC_PACKS_INFO_0_ID NULL
 #define CATEGORY_CHEATS_LABEL_ID NULL
@@ -22039,6 +26204,39 @@ struct retro_core_options_v2 options_hu = {
 #define CEMU_LOG_THREAD_TIME_INFO_0_ID NULL
 #define CEMU_DUMP_SHADERS_LABEL_ID NULL
 #define CEMU_DUMP_SHADERS_INFO_0_ID NULL
+#define CEMU_AMIIBO_LOCATION_LABEL_ID NULL
+#define CEMU_AMIIBO_LOCATION_INFO_0_ID NULL
+#define CEMU_AMIIBO_FOLDER_LABEL_ID NULL
+#define CEMU_AMIIBO_FOLDER_INFO_0_ID NULL
+#define CEMU_AMIIBO_GROUP_LABEL_ID NULL
+#define CEMU_AMIIBO_GROUP_INFO_0_ID NULL
+#define CEMU_AMIIBO_FILE_INFO_0_ID NULL
+#define OPTION_VAL_NONE_ID "Tak ada"
+#define CEMU_AMIIBO_REFRESH_LABEL_ID NULL
+#define CEMU_AMIIBO_REFRESH_INFO_0_ID NULL
+#define CEMU_AMIIBO_TAP_LABEL_ID NULL
+#define CEMU_AMIIBO_TAP_INFO_0_ID NULL
+#define CEMU_AMIIBO_HOLD_TIME_LABEL_ID NULL
+#define CEMU_AMIIBO_HOLD_TIME_INFO_0_ID NULL
+#define OPTION_VAL_0_5_ID NULL
+#define OPTION_VAL_1_5_ID NULL
+#define OPTION_VAL_3_ID NULL
+#define OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_ID NULL
+#define OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_ID NULL
+#define OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_ID NULL
+#define OPTION_VAL_UNTIL_REMOVED_ID NULL
+#define CEMU_AMIIBO_OWNER_LABEL_ID NULL
+#define CEMU_AMIIBO_OWNER_INFO_0_ID NULL
+#define OPTION_VAL_ACCOUNT_ID NULL
+#define OPTION_VAL_DISABLED_ID NULL
+#define CEMU_AMIIBO_REMOVE_LABEL_ID NULL
+#define CEMU_AMIIBO_REMOVE_INFO_0_ID NULL
+#define CEMU_AMIIBO_TAP_BUTTON_LABEL_ID NULL
+#define CEMU_AMIIBO_TAP_BUTTON_INFO_0_ID NULL
+#define OPTION_VAL_SELECT_L_ID NULL
+#define OPTION_VAL_SELECT_R_ID NULL
+#define OPTION_VAL_SELECT_L2_ID NULL
+#define OPTION_VAL_SELECT_R2_ID NULL
 #define CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_ID NULL
 #define CEMU_EMULATE_INFINITY_BASE_LABEL_ID NULL
 #define CEMU_EMULATE_DIMENSIONS_TOYPAD_LABEL_ID NULL
@@ -22054,6 +26252,7 @@ struct retro_core_option_v2_category option_cats_id[] = {
 	{ "title_manager", CATEGORY_TITLE_MANAGER_LABEL_ID, CATEGORY_TITLE_MANAGER_INFO_0_ID },
 	{ "core", CATEGORY_CORE_LABEL_ID, CATEGORY_CORE_INFO_0_ID },
 	{ "logging", CATEGORY_LOGGING_LABEL_ID, CATEGORY_LOGGING_INFO_0_ID },
+	{ "amiibo", CATEGORY_AMIIBO_LABEL_ID, CATEGORY_AMIIBO_INFO_0_ID },
 	{ "graphic_packs", CATEGORY_GRAPHIC_PACKS_LABEL_ID, CATEGORY_GRAPHIC_PACKS_INFO_0_ID },
 	{ "cheats", CATEGORY_CHEATS_LABEL_ID, CATEGORY_CHEATS_INFO_0_ID },
 	{ NULL, NULL, NULL },
@@ -22789,6 +26988,151 @@ struct retro_core_option_v2_definition option_defs_id[] = {
 		"disabled"
 	},
 	{
+		"cemu_amiibo_location",
+		CEMU_AMIIBO_LOCATION_LABEL_ID,
+		NULL,
+		CEMU_AMIIBO_LOCATION_INFO_0_ID,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the locations found.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_folder",
+		CEMU_AMIIBO_FOLDER_LABEL_ID,
+		NULL,
+		CEMU_AMIIBO_FOLDER_INFO_0_ID,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the folders found.
+			{ NULL, NULL },
+		},
+		"."
+	},
+	{
+		"cemu_amiibo_group",
+		CEMU_AMIIBO_GROUP_LABEL_ID,
+		NULL,
+		CEMU_AMIIBO_GROUP_INFO_0_ID,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the letters the folder's amiibo start with.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_file",
+		CATEGORY_AMIIBO_LABEL_ID,
+		NULL,
+		CEMU_AMIIBO_FILE_INFO_0_ID,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the .bin files in Amiibo Folder.
+			{ "none", OPTION_VAL_NONE_ID },
+			{ NULL, NULL },
+		},
+		"none"
+	},
+	{
+		"cemu_amiibo_refresh",
+		CEMU_AMIIBO_REFRESH_LABEL_ID,
+		NULL,
+		CEMU_AMIIBO_REFRESH_INFO_0_ID,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap",
+		CEMU_AMIIBO_TAP_LABEL_ID,
+		NULL,
+		CEMU_AMIIBO_TAP_INFO_0_ID,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_hold_time",
+		CEMU_AMIIBO_HOLD_TIME_LABEL_ID,
+		NULL,
+		CEMU_AMIIBO_HOLD_TIME_INFO_0_ID,
+		NULL,
+		"amiibo",
+		{
+			{ "0.5", OPTION_VAL_0_5_ID },
+			{ "1.5", OPTION_VAL_1_5_ID },
+			{ "3", OPTION_VAL_3_ID },
+			{ "5", OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_ID },
+			{ "10", OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_ID },
+			{ "30", OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_ID },
+			{ "until_removed", OPTION_VAL_UNTIL_REMOVED_ID },
+			{ NULL, NULL },
+		},
+		"1.5"
+	},
+	{
+		"cemu_amiibo_owner",
+		CEMU_AMIIBO_OWNER_LABEL_ID,
+		NULL,
+		CEMU_AMIIBO_OWNER_INFO_0_ID,
+		NULL,
+		"amiibo",
+		{
+			{ "account", OPTION_VAL_ACCOUNT_ID },
+			{ "disabled", OPTION_VAL_DISABLED_ID },
+			{ NULL, NULL },
+		},
+		"account"
+	},
+	{
+		"cemu_amiibo_remove",
+		CEMU_AMIIBO_REMOVE_LABEL_ID,
+		NULL,
+		CEMU_AMIIBO_REMOVE_INFO_0_ID,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap_button",
+		CEMU_AMIIBO_TAP_BUTTON_LABEL_ID,
+		NULL,
+		CEMU_AMIIBO_TAP_BUTTON_INFO_0_ID,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "Select + L", OPTION_VAL_SELECT_L_ID },
+			{ "Select + R", OPTION_VAL_SELECT_R_ID },
+			{ "Select + L2", OPTION_VAL_SELECT_L2_ID },
+			{ "Select + R2", OPTION_VAL_SELECT_R2_ID },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
 		"cemu_emulate_skylander_portal",
 		CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_ID,
 		NULL,
@@ -22851,6 +27195,8 @@ struct retro_core_options_v2 options_id = {
 #define CATEGORY_CORE_INFO_0_IT NULL
 #define CATEGORY_LOGGING_LABEL_IT "Registrazione dei log"
 #define CATEGORY_LOGGING_INFO_0_IT NULL
+#define CATEGORY_AMIIBO_LABEL_IT NULL
+#define CATEGORY_AMIIBO_INFO_0_IT NULL
 #define CATEGORY_GRAPHIC_PACKS_LABEL_IT NULL
 #define CATEGORY_GRAPHIC_PACKS_INFO_0_IT NULL
 #define CATEGORY_CHEATS_LABEL_IT NULL
@@ -22989,6 +27335,39 @@ struct retro_core_options_v2 options_id = {
 #define CEMU_LOG_THREAD_TIME_INFO_0_IT NULL
 #define CEMU_DUMP_SHADERS_LABEL_IT NULL
 #define CEMU_DUMP_SHADERS_INFO_0_IT NULL
+#define CEMU_AMIIBO_LOCATION_LABEL_IT NULL
+#define CEMU_AMIIBO_LOCATION_INFO_0_IT NULL
+#define CEMU_AMIIBO_FOLDER_LABEL_IT NULL
+#define CEMU_AMIIBO_FOLDER_INFO_0_IT NULL
+#define CEMU_AMIIBO_GROUP_LABEL_IT NULL
+#define CEMU_AMIIBO_GROUP_INFO_0_IT NULL
+#define CEMU_AMIIBO_FILE_INFO_0_IT NULL
+#define OPTION_VAL_NONE_IT "Nessuno"
+#define CEMU_AMIIBO_REFRESH_LABEL_IT NULL
+#define CEMU_AMIIBO_REFRESH_INFO_0_IT NULL
+#define CEMU_AMIIBO_TAP_LABEL_IT NULL
+#define CEMU_AMIIBO_TAP_INFO_0_IT NULL
+#define CEMU_AMIIBO_HOLD_TIME_LABEL_IT NULL
+#define CEMU_AMIIBO_HOLD_TIME_INFO_0_IT NULL
+#define OPTION_VAL_0_5_IT NULL
+#define OPTION_VAL_1_5_IT NULL
+#define OPTION_VAL_3_IT NULL
+#define OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_IT NULL
+#define OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_IT NULL
+#define OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_IT NULL
+#define OPTION_VAL_UNTIL_REMOVED_IT NULL
+#define CEMU_AMIIBO_OWNER_LABEL_IT NULL
+#define CEMU_AMIIBO_OWNER_INFO_0_IT NULL
+#define OPTION_VAL_ACCOUNT_IT NULL
+#define OPTION_VAL_DISABLED_IT NULL
+#define CEMU_AMIIBO_REMOVE_LABEL_IT NULL
+#define CEMU_AMIIBO_REMOVE_INFO_0_IT NULL
+#define CEMU_AMIIBO_TAP_BUTTON_LABEL_IT NULL
+#define CEMU_AMIIBO_TAP_BUTTON_INFO_0_IT NULL
+#define OPTION_VAL_SELECT_L_IT NULL
+#define OPTION_VAL_SELECT_R_IT NULL
+#define OPTION_VAL_SELECT_L2_IT NULL
+#define OPTION_VAL_SELECT_R2_IT NULL
 #define CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_IT NULL
 #define CEMU_EMULATE_INFINITY_BASE_LABEL_IT NULL
 #define CEMU_EMULATE_DIMENSIONS_TOYPAD_LABEL_IT NULL
@@ -23004,6 +27383,7 @@ struct retro_core_option_v2_category option_cats_it[] = {
 	{ "title_manager", CATEGORY_TITLE_MANAGER_LABEL_IT, CATEGORY_TITLE_MANAGER_INFO_0_IT },
 	{ "core", CATEGORY_CORE_LABEL_IT, CATEGORY_CORE_INFO_0_IT },
 	{ "logging", CATEGORY_LOGGING_LABEL_IT, CATEGORY_LOGGING_INFO_0_IT },
+	{ "amiibo", CATEGORY_AMIIBO_LABEL_IT, CATEGORY_AMIIBO_INFO_0_IT },
 	{ "graphic_packs", CATEGORY_GRAPHIC_PACKS_LABEL_IT, CATEGORY_GRAPHIC_PACKS_INFO_0_IT },
 	{ "cheats", CATEGORY_CHEATS_LABEL_IT, CATEGORY_CHEATS_INFO_0_IT },
 	{ NULL, NULL, NULL },
@@ -23739,6 +28119,151 @@ struct retro_core_option_v2_definition option_defs_it[] = {
 		"disabled"
 	},
 	{
+		"cemu_amiibo_location",
+		CEMU_AMIIBO_LOCATION_LABEL_IT,
+		NULL,
+		CEMU_AMIIBO_LOCATION_INFO_0_IT,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the locations found.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_folder",
+		CEMU_AMIIBO_FOLDER_LABEL_IT,
+		NULL,
+		CEMU_AMIIBO_FOLDER_INFO_0_IT,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the folders found.
+			{ NULL, NULL },
+		},
+		"."
+	},
+	{
+		"cemu_amiibo_group",
+		CEMU_AMIIBO_GROUP_LABEL_IT,
+		NULL,
+		CEMU_AMIIBO_GROUP_INFO_0_IT,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the letters the folder's amiibo start with.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_file",
+		CATEGORY_AMIIBO_LABEL_IT,
+		NULL,
+		CEMU_AMIIBO_FILE_INFO_0_IT,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the .bin files in Amiibo Folder.
+			{ "none", OPTION_VAL_NONE_IT },
+			{ NULL, NULL },
+		},
+		"none"
+	},
+	{
+		"cemu_amiibo_refresh",
+		CEMU_AMIIBO_REFRESH_LABEL_IT,
+		NULL,
+		CEMU_AMIIBO_REFRESH_INFO_0_IT,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap",
+		CEMU_AMIIBO_TAP_LABEL_IT,
+		NULL,
+		CEMU_AMIIBO_TAP_INFO_0_IT,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_hold_time",
+		CEMU_AMIIBO_HOLD_TIME_LABEL_IT,
+		NULL,
+		CEMU_AMIIBO_HOLD_TIME_INFO_0_IT,
+		NULL,
+		"amiibo",
+		{
+			{ "0.5", OPTION_VAL_0_5_IT },
+			{ "1.5", OPTION_VAL_1_5_IT },
+			{ "3", OPTION_VAL_3_IT },
+			{ "5", OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_IT },
+			{ "10", OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_IT },
+			{ "30", OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_IT },
+			{ "until_removed", OPTION_VAL_UNTIL_REMOVED_IT },
+			{ NULL, NULL },
+		},
+		"1.5"
+	},
+	{
+		"cemu_amiibo_owner",
+		CEMU_AMIIBO_OWNER_LABEL_IT,
+		NULL,
+		CEMU_AMIIBO_OWNER_INFO_0_IT,
+		NULL,
+		"amiibo",
+		{
+			{ "account", OPTION_VAL_ACCOUNT_IT },
+			{ "disabled", OPTION_VAL_DISABLED_IT },
+			{ NULL, NULL },
+		},
+		"account"
+	},
+	{
+		"cemu_amiibo_remove",
+		CEMU_AMIIBO_REMOVE_LABEL_IT,
+		NULL,
+		CEMU_AMIIBO_REMOVE_INFO_0_IT,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap_button",
+		CEMU_AMIIBO_TAP_BUTTON_LABEL_IT,
+		NULL,
+		CEMU_AMIIBO_TAP_BUTTON_INFO_0_IT,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "Select + L", OPTION_VAL_SELECT_L_IT },
+			{ "Select + R", OPTION_VAL_SELECT_R_IT },
+			{ "Select + L2", OPTION_VAL_SELECT_L2_IT },
+			{ "Select + R2", OPTION_VAL_SELECT_R2_IT },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
 		"cemu_emulate_skylander_portal",
 		CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_IT,
 		NULL,
@@ -23801,6 +28326,8 @@ struct retro_core_options_v2 options_it = {
 #define CATEGORY_CORE_INFO_0_JA NULL
 #define CATEGORY_LOGGING_LABEL_JA "ログ"
 #define CATEGORY_LOGGING_INFO_0_JA NULL
+#define CATEGORY_AMIIBO_LABEL_JA NULL
+#define CATEGORY_AMIIBO_INFO_0_JA NULL
 #define CATEGORY_GRAPHIC_PACKS_LABEL_JA NULL
 #define CATEGORY_GRAPHIC_PACKS_INFO_0_JA NULL
 #define CATEGORY_CHEATS_LABEL_JA NULL
@@ -23939,6 +28466,39 @@ struct retro_core_options_v2 options_it = {
 #define CEMU_LOG_THREAD_TIME_INFO_0_JA NULL
 #define CEMU_DUMP_SHADERS_LABEL_JA NULL
 #define CEMU_DUMP_SHADERS_INFO_0_JA NULL
+#define CEMU_AMIIBO_LOCATION_LABEL_JA NULL
+#define CEMU_AMIIBO_LOCATION_INFO_0_JA NULL
+#define CEMU_AMIIBO_FOLDER_LABEL_JA NULL
+#define CEMU_AMIIBO_FOLDER_INFO_0_JA NULL
+#define CEMU_AMIIBO_GROUP_LABEL_JA NULL
+#define CEMU_AMIIBO_GROUP_INFO_0_JA NULL
+#define CEMU_AMIIBO_FILE_INFO_0_JA NULL
+#define OPTION_VAL_NONE_JA "なし"
+#define CEMU_AMIIBO_REFRESH_LABEL_JA NULL
+#define CEMU_AMIIBO_REFRESH_INFO_0_JA NULL
+#define CEMU_AMIIBO_TAP_LABEL_JA NULL
+#define CEMU_AMIIBO_TAP_INFO_0_JA NULL
+#define CEMU_AMIIBO_HOLD_TIME_LABEL_JA NULL
+#define CEMU_AMIIBO_HOLD_TIME_INFO_0_JA NULL
+#define OPTION_VAL_0_5_JA NULL
+#define OPTION_VAL_1_5_JA NULL
+#define OPTION_VAL_3_JA NULL
+#define OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_JA NULL
+#define OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_JA NULL
+#define OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_JA NULL
+#define OPTION_VAL_UNTIL_REMOVED_JA NULL
+#define CEMU_AMIIBO_OWNER_LABEL_JA NULL
+#define CEMU_AMIIBO_OWNER_INFO_0_JA NULL
+#define OPTION_VAL_ACCOUNT_JA NULL
+#define OPTION_VAL_DISABLED_JA NULL
+#define CEMU_AMIIBO_REMOVE_LABEL_JA NULL
+#define CEMU_AMIIBO_REMOVE_INFO_0_JA NULL
+#define CEMU_AMIIBO_TAP_BUTTON_LABEL_JA NULL
+#define CEMU_AMIIBO_TAP_BUTTON_INFO_0_JA NULL
+#define OPTION_VAL_SELECT_L_JA NULL
+#define OPTION_VAL_SELECT_R_JA NULL
+#define OPTION_VAL_SELECT_L2_JA NULL
+#define OPTION_VAL_SELECT_R2_JA NULL
 #define CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_JA NULL
 #define CEMU_EMULATE_INFINITY_BASE_LABEL_JA NULL
 #define CEMU_EMULATE_DIMENSIONS_TOYPAD_LABEL_JA NULL
@@ -23954,6 +28514,7 @@ struct retro_core_option_v2_category option_cats_ja[] = {
 	{ "title_manager", CATEGORY_TITLE_MANAGER_LABEL_JA, CATEGORY_TITLE_MANAGER_INFO_0_JA },
 	{ "core", CATEGORY_CORE_LABEL_JA, CATEGORY_CORE_INFO_0_JA },
 	{ "logging", CATEGORY_LOGGING_LABEL_JA, CATEGORY_LOGGING_INFO_0_JA },
+	{ "amiibo", CATEGORY_AMIIBO_LABEL_JA, CATEGORY_AMIIBO_INFO_0_JA },
 	{ "graphic_packs", CATEGORY_GRAPHIC_PACKS_LABEL_JA, CATEGORY_GRAPHIC_PACKS_INFO_0_JA },
 	{ "cheats", CATEGORY_CHEATS_LABEL_JA, CATEGORY_CHEATS_INFO_0_JA },
 	{ NULL, NULL, NULL },
@@ -24689,6 +29250,151 @@ struct retro_core_option_v2_definition option_defs_ja[] = {
 		"disabled"
 	},
 	{
+		"cemu_amiibo_location",
+		CEMU_AMIIBO_LOCATION_LABEL_JA,
+		NULL,
+		CEMU_AMIIBO_LOCATION_INFO_0_JA,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the locations found.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_folder",
+		CEMU_AMIIBO_FOLDER_LABEL_JA,
+		NULL,
+		CEMU_AMIIBO_FOLDER_INFO_0_JA,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the folders found.
+			{ NULL, NULL },
+		},
+		"."
+	},
+	{
+		"cemu_amiibo_group",
+		CEMU_AMIIBO_GROUP_LABEL_JA,
+		NULL,
+		CEMU_AMIIBO_GROUP_INFO_0_JA,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the letters the folder's amiibo start with.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_file",
+		CATEGORY_AMIIBO_LABEL_JA,
+		NULL,
+		CEMU_AMIIBO_FILE_INFO_0_JA,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the .bin files in Amiibo Folder.
+			{ "none", OPTION_VAL_NONE_JA },
+			{ NULL, NULL },
+		},
+		"none"
+	},
+	{
+		"cemu_amiibo_refresh",
+		CEMU_AMIIBO_REFRESH_LABEL_JA,
+		NULL,
+		CEMU_AMIIBO_REFRESH_INFO_0_JA,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap",
+		CEMU_AMIIBO_TAP_LABEL_JA,
+		NULL,
+		CEMU_AMIIBO_TAP_INFO_0_JA,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_hold_time",
+		CEMU_AMIIBO_HOLD_TIME_LABEL_JA,
+		NULL,
+		CEMU_AMIIBO_HOLD_TIME_INFO_0_JA,
+		NULL,
+		"amiibo",
+		{
+			{ "0.5", OPTION_VAL_0_5_JA },
+			{ "1.5", OPTION_VAL_1_5_JA },
+			{ "3", OPTION_VAL_3_JA },
+			{ "5", OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_JA },
+			{ "10", OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_JA },
+			{ "30", OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_JA },
+			{ "until_removed", OPTION_VAL_UNTIL_REMOVED_JA },
+			{ NULL, NULL },
+		},
+		"1.5"
+	},
+	{
+		"cemu_amiibo_owner",
+		CEMU_AMIIBO_OWNER_LABEL_JA,
+		NULL,
+		CEMU_AMIIBO_OWNER_INFO_0_JA,
+		NULL,
+		"amiibo",
+		{
+			{ "account", OPTION_VAL_ACCOUNT_JA },
+			{ "disabled", OPTION_VAL_DISABLED_JA },
+			{ NULL, NULL },
+		},
+		"account"
+	},
+	{
+		"cemu_amiibo_remove",
+		CEMU_AMIIBO_REMOVE_LABEL_JA,
+		NULL,
+		CEMU_AMIIBO_REMOVE_INFO_0_JA,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap_button",
+		CEMU_AMIIBO_TAP_BUTTON_LABEL_JA,
+		NULL,
+		CEMU_AMIIBO_TAP_BUTTON_INFO_0_JA,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "Select + L", OPTION_VAL_SELECT_L_JA },
+			{ "Select + R", OPTION_VAL_SELECT_R_JA },
+			{ "Select + L2", OPTION_VAL_SELECT_L2_JA },
+			{ "Select + R2", OPTION_VAL_SELECT_R2_JA },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
 		"cemu_emulate_skylander_portal",
 		CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_JA,
 		NULL,
@@ -24740,30 +29446,32 @@ struct retro_core_options_v2 options_ja = {
 /* RETRO_LANGUAGE_KO */
 
 #define CATEGORY_SYSTEM_LABEL_KO "시스템"
-#define CATEGORY_SYSTEM_INFO_0_KO NULL
-#define CATEGORY_GRAPHICS_LABEL_KO NULL
-#define CATEGORY_GRAPHICS_INFO_0_KO NULL
+#define CATEGORY_SYSTEM_INFO_0_KO "CPU, 언어, 오디오 채널, 계정을 설정합니다."
+#define CATEGORY_GRAPHICS_LABEL_KO "그래픽 (재시작 필요)"
+#define CATEGORY_GRAPHICS_INFO_0_KO "그래픽 API와 셰이더를 설정합니다. 게임이 재시작될 때 적용되며, 재시작 전까지는 기존 설정이 유지됩니다."
 #define CATEGORY_CONTROLLER_LABEL_KO "컨트롤러 드라이버"
-#define CATEGORY_CONTROLLER_INFO_0_KO NULL
-#define CATEGORY_TITLE_MANAGER_LABEL_KO NULL
-#define CATEGORY_TITLE_MANAGER_INFO_0_KO NULL
+#define CATEGORY_CONTROLLER_INFO_0_KO "진동, 모션, 어떤 Wii U 화면을 어떻게 표시할 지를 설정합니다."
+#define CATEGORY_TITLE_MANAGER_LABEL_KO "타이틀 관리자"
+#define CATEGORY_TITLE_MANAGER_INFO_0_KO "saves/Cemu/mlc01, 에뮬레이트되는 게임의 저장소에 게임, 타이틀 업데이트, DLC를 설치 또는 제거하고, 불러와진 타이틀을 .wua 파일로 변환합니다."
 #define CATEGORY_CORE_LABEL_KO "코어"
-#define CATEGORY_CORE_INFO_0_KO NULL
+#define CATEGORY_CORE_INFO_0_KO "스탠드얼론 Cemu에는 존재하지 않는 이 코어만의 설정입니다."
 #define CATEGORY_LOGGING_LABEL_KO "로그"
 #define CATEGORY_LOGGING_INFO_0_KO "문제 해결을 위한 추가 로그 출력 설정입니다."
-#define CATEGORY_GRAPHIC_PACKS_LABEL_KO NULL
-#define CATEGORY_GRAPHIC_PACKS_INFO_0_KO NULL
-#define CATEGORY_CHEATS_LABEL_KO NULL
-#define CATEGORY_CHEATS_INFO_0_KO NULL
-#define CEMU_CPU_MODE_LABEL_KO NULL
-#define CEMU_CPU_MODE_INFO_0_KO NULL
+#define CATEGORY_AMIIBO_LABEL_KO NULL
+#define CATEGORY_AMIIBO_INFO_0_KO "GamePad의 NFC 리더에 입력될 Amiibo입니다. system/Cemu/amiibo, SD 카드 또는 내부 저장소에서의 .bin 덤프가 필요합니다."
+#define CATEGORY_GRAPHIC_PACKS_LABEL_KO "그래픽 팩 (재시작 필요)"
+#define CATEGORY_GRAPHIC_PACKS_INFO_0_KO "불러올 게임의 그래픽 팩과 프리셋입니다. 직접 만든 팩이나, 내장 그래픽을 수정한 팩 등은 system/Cemu/customGraphicPacks에 배치되어 있어야 합니다."
+#define CATEGORY_CHEATS_LABEL_KO "치트 (재시작 필요)"
+#define CATEGORY_CHEATS_INFO_0_KO "그래픽 팩의 치트 폴더에 포함된, 불러와진 게임의 치트 팩입니다."
+#define CEMU_CPU_MODE_LABEL_KO "CPU 모드 (재시작 필요)"
+#define CEMU_CPU_MODE_INFO_0_KO "Wii U의 PowerPC 코어가 어떻게 에뮬레이트될지 설정합니다. 자동은 스탠드얼론과 동일하게 게임 프로필에 모드가 있을 경우 이를 따르고, CPU 물리 코어가 4개 이상일 경우 멀티코어 리컴파일러, 이외에는 싱글코어 리컴파일러를 사용합니다. 인터프리터는 훨씬 느리며 디버깅 용도로 사용됩니다."
 #define OPTION_VAL_AUTO_KO "자동"
 #define OPTION_VAL_SINGLECORE_INTERPRETER_KO "싱글코어 인터프리터"
 #define OPTION_VAL_SINGLECORE_RECOMPILER_KO "싱글코어 리컴파일러"
 #define OPTION_VAL_MULTICORE_RECOMPILER_KO "멀티코어 리컴파일러"
 #define OPTION_VAL_MULTICORE_INTERPRETER_KO "멀티코어 인터프리터"
 #define CEMU_THREAD_QUANTUM_LABEL_KO "스레드 퀀텀"
-#define CEMU_CONSOLE_LANGUAGE_LABEL_KO NULL
+#define CEMU_CONSOLE_LANGUAGE_LABEL_KO "콘솔 언어 (재시작 필요)"
 #define OPTION_VAL_ENGLISH_KO "영어"
 #define OPTION_VAL_JAPANESE_KO "일본어"
 #define OPTION_VAL_FRENCH_KO "프랑스어"
@@ -24776,30 +29484,30 @@ struct retro_core_options_v2 options_ja = {
 #define OPTION_VAL_PORTUGUESE_KO "포르투갈어"
 #define OPTION_VAL_RUSSIAN_KO "러시아어"
 #define OPTION_VAL_TAIWANESE_KO "중국어 번체"
-#define CEMU_AUDIO_CHANNELS_LABEL_KO NULL
-#define CEMU_AUDIO_CHANNELS_INFO_0_KO NULL
+#define CEMU_AUDIO_CHANNELS_LABEL_KO "오디오 채널 (재시작 필요)"
+#define CEMU_AUDIO_CHANNELS_INFO_0_KO "스탠드얼론의 TV 채널 설정에 해당하는, 콘솔이 게임에 보고할 TV의 형식입니다. 지원하는 게임은 여러 스피커를 활용할 수 있습니다. 서라운드 5.1은 RetroArch가 멀티채널 오디오 출력을 지원할 경우 6개의 채널로 전달되며, 아닐 경우 스테레오로 믹스되어 전달됩니다."
 #define OPTION_VAL_MONO_KO "모노"
 #define OPTION_VAL_STEREO_KO "스테레오"
-#define OPTION_VAL_SURROUND_KO NULL
-#define CEMU_ACCOUNT_LABEL_KO NULL
-#define CEMU_ACCOUNT_INFO_0_KO NULL
-#define CEMU_CREATE_ACCOUNT_LABEL_KO NULL
-#define CEMU_CREATE_ACCOUNT_INFO_0_KO NULL
-#define CEMU_RENAME_ACCOUNT_LABEL_KO NULL
-#define CEMU_RENAME_ACCOUNT_INFO_0_KO NULL
-#define CEMU_REMOVE_ACCOUNT_LABEL_KO NULL
-#define CEMU_REMOVE_ACCOUNT_INFO_0_KO NULL
+#define OPTION_VAL_SURROUND_KO "서라운드 5.1"
+#define CEMU_ACCOUNT_LABEL_KO "활성 계정 (재시작 필요)"
+#define CEMU_ACCOUNT_INFO_0_KO "Wii U가 게임을 실행할 계정으로, 각 계정은 독자적인 게임 저장과 Mii를 가집니다. 계정 디렉토리의 목록이 표시됩니다.\n\n게임이 재시작될 때까지 현재 실행중인 게임은 시작할 때 설정된 계정으로 계속 실행됩니다."
+#define CEMU_CREATE_ACCOUNT_LABEL_KO "계정 만들기"
+#define CEMU_CREATE_ACCOUNT_INFO_0_KO "Player 2, Player 3 등으로 이어지는 이름의 새로운 계정을 만들고, 해당 계정을 활성 계정으로 만듭니다. 이후 이 옵션은 비활성화됩니다. 새로 생성된 계정은 이 메뉴를 나갔다 다시 들어오면 계정 목록에 나타날 것입니다. 콘솔에 계정은 최대 12개까지 생성할 수 있습니다."
+#define CEMU_RENAME_ACCOUNT_LABEL_KO "활성 계정 이름 변경"
+#define CEMU_RENAME_ACCOUNT_INFO_0_KO "메뉴를 종료할 때 현재 활성 계정의 이름을 변경하는 화면을 표시하고, 이 설정을 비활성화합니다. 현재의 이름은 오버레이 알림으로 표시되므로, 프론트엔드에 온스크린 알림이 활성화되어 있어야 합니다.\n\n패드: 위/아래로 마지막 글자를 바꾸고, 오른쪽으로 새로운 글자를 더하고, 왼쪽으로 마지막 글자를 지우고, Start로 저장, Select로 취소합니다.\n\n키보드: 이름을 직접 입력할 수 있고, 백스페이스로 지우고, Enter로 저장, Escape로 취소합니다. (프론트엔드에 게임 포커스 기능이 켜져있어야 할 수 있습니다.)\n\n이름은 최대 10자까지 설정 가능합니다. 이름 변경이 완료될 때까지 게임은 입력을 받지 못하며, 실행중인 게임에는 재시작될 때 새로운 이름이 적용됩니다."
+#define CEMU_REMOVE_ACCOUNT_LABEL_KO "계정 제거"
+#define CEMU_REMOVE_ACCOUNT_INFO_0_KO "메뉴를 종료할 때 콘솔에서 계정이 삭제되듯이 선택된 계정을 계정 디렉토리(saves/Cemu/mlc01/usr/save/system/act)에서 제거합니다. 메뉴로 돌아갈 때 이 설정은 비활성화됩니다.\n\n활성 계정과 현재 실행중인 게임을 실행중인 계정은 제거될 수 없습니다.\n\n경고: 계정을 제거하면 해당 계정 아래 생성된 세이브도 모두 제거됩니다. 계정을 제거하기 전에 중요한 세이브를 백업하십시오."
 #define CEMU_GPU_API_LABEL_KO "그래픽스 API"
-#define CEMU_GPU_API_INFO_0_KO NULL
+#define CEMU_GPU_API_INFO_0_KO "Cemu가 렌더링에 사용할 그래픽 API입니다."
 #define OPTION_VAL_OPENGL_KO NULL
 #define OPTION_VAL_VULKAN_KO NULL
-#define CEMU_PRECOMPILED_SHADERS_LABEL_KO NULL
-#define CEMU_PRECOMPILED_SHADERS_INFO_0_KO NULL
-#define CEMU_ASYNC_SHADER_COMPILE_LABEL_KO NULL
+#define CEMU_PRECOMPILED_SHADERS_LABEL_KO "셰이더 미리 컴파일 (OpenGL)"
+#define CEMU_PRECOMPILED_SHADERS_INFO_0_KO "컴파일한 셰이더 프로그램의 캐시를 유지합니다. 자동: 스탠드얼론과 동일하게 게임의 프로필이 사용할 경우 캐시를 사용하고, 아닐 경우 드라이버가 자체적으로 캐시를 구축하는 Nvidia에서는 비활성화, 나머지에서는 활성화합니다."
+#define CEMU_ASYNC_SHADER_COMPILE_LABEL_KO "비동기 셰이더 컴파일 (Vulkan)"
 #define CEMU_ACCURATE_SHADER_MUL_LABEL_KO "정확한 셰이더 곱연산"
-#define CEMU_ACCURATE_SHADER_MUL_INFO_0_KO NULL
+#define CEMU_ACCURATE_SHADER_MUL_INFO_0_KO "GPU 곱연산을 정확하게 수행합니다. 대부분의 게임이 필요로 합니다. 자동: 스탠드얼론과 동일하게 게임의 프로필에 정의된 값이 있을 경우 따르고(Super Mario 3D World, Captain Toad, Xenoblade Chronicles X에서는 비활성화되어야 합니다), 아닐 경우 활성화합니다."
 #define CEMU_GX2DRAWDONE_SYNC_LABEL_KO "GX2DrawDone 동기화"
-#define CEMU_GX2DRAWDONE_SYNC_INFO_0_KO NULL
+#define CEMU_GX2DRAWDONE_SYNC_INFO_0_KO "스탠드얼론의 GX2DrawDone에서 전체 동기화 옵션과 마찬가지로, 게임이 GX2DrawDone을 호출할 때마다 GPU가 작업을 마칠 때까지 기다리도록 합니다. 일부 게임은 올바른 표시를 위해 이 기능을 필요로 하며, 비활성화할 경우 실행 속도가 향상됩니다. 게임 실행 도중에 변경할 수 있습니다."
 #define CEMU_VK_ACCURATE_BARRIERS_LABEL_KO NULL
 #define CEMU_VK_ACCURATE_BARRIERS_INFO_0_KO NULL
 #define CEMU_RUMBLE_STRENGTH_LABEL_KO "진동 강도"
@@ -24823,8 +29531,8 @@ struct retro_core_options_v2 options_ja = {
 #define OPTION_VAL_45_KO NULL
 #define CEMU_STICK_DEADZONE_P2_LABEL_KO NULL
 #define CEMU_STICK_DEADZONE_P2_INFO_0_KO NULL
-#define CEMU_GAMEPAD_MOTION_LABEL_KO NULL
-#define CEMU_GAMEPAD_MOTION_INFO_0_KO NULL
+#define CEMU_GAMEPAD_MOTION_LABEL_KO "GamePad 모션"
+#define CEMU_GAMEPAD_MOTION_INFO_0_KO "1번 포트의 GamePad의 자이로스코프와 가속도계 입력을 읽어올 센서를 설정합니다. 휴대폰이나 태블릿의 본체 센서, 또는 해당 센서를 제공하는 컨트롤러(DualShock 4, DualSense 등)의 입력을 사용할 수 있습니다. GamePad를 기울이거나 돌려서 조준하는 게임에 필요합니다. 비활성화할 경우, 스탠드얼론에서 모션 기능을 비활성화한 것과 동일하게 GamePad는 평면으로 누워있게 됩니다."
 #define CEMU_NUMBER_OF_SCREEN_LAYOUTS_LABEL_KO "화면 레이아웃 개수"
 #define CEMU_SCREEN_LAYOUT1_LABEL_KO "레이아웃 1"
 #define OPTION_VAL_DEFAULT_SCREEN_KO "기본 화면"
@@ -24860,13 +29568,13 @@ struct retro_core_options_v2 options_ja = {
 #define CEMU_CONVERT_TO_WUA_INFO_0_KO "출력 디렉토리에 .wua 파일 작성을 시작합니다. 변환이 진행되는 동안에도 게임은 계속 실행됩니다."
 #define CEMU_INTERNAL_RESOLUTION_LABEL_KO NULL
 #define CEMU_INTERNAL_RESOLUTION_INFO_0_KO NULL
-#define OPTION_VAL_0_25X_KO NULL
-#define OPTION_VAL_0_5X_KO NULL
-#define OPTION_VAL_0_75X_KO NULL
+#define OPTION_VAL_0_25X_KO "0.25x (720p에서 320x180)"
+#define OPTION_VAL_0_5X_KO "0.5x (720p에서 640x360)"
+#define OPTION_VAL_0_75X_KO "0.75x (720p에서 960x540)"
 #define OPTION_VAL_NATIVE_KO "기본"
-#define OPTION_VAL_1_5X_KO NULL
-#define OPTION_VAL_2X_KO NULL
-#define OPTION_VAL_3X_KO NULL
+#define OPTION_VAL_1_5X_KO "1.5x (720p에서 1920x1080)"
+#define OPTION_VAL_2X_KO "2x (720p에서 2560x1440)"
+#define OPTION_VAL_3X_KO "3x (720p에서 3840x2160)"
 #define CEMU_RENDER_AHEAD_LABEL_KO NULL
 #define CEMU_RENDER_AHEAD_INFO_0_KO NULL
 #define CEMU_AUDIO_THREAD_LABEL_KO NULL
@@ -24889,6 +29597,39 @@ struct retro_core_options_v2 options_ja = {
 #define CEMU_LOG_THREAD_TIME_INFO_0_KO NULL
 #define CEMU_DUMP_SHADERS_LABEL_KO "셰이더 덤프 (디버그용)"
 #define CEMU_DUMP_SHADERS_INFO_0_KO "게임이 사용하는 모든 셰이더를 log.txt에 기록된 해시를 파일명으로 하여 system/Cemu/dump/shaders에 덤프합니다. 특정 GPU에서 잘못된 방식으로 렌더되거나 작동하지 않는 셰이더를 제보하기 위한 용도입니다. 셰이더 컴파일이 느려지고 폴더가 순식간에 차오르므로, 필요한 셰이더를 얻고 나면 즉시 비활성화하십시오."
+#define CEMU_AMIIBO_LOCATION_LABEL_KO NULL
+#define CEMU_AMIIBO_LOCATION_INFO_0_KO NULL
+#define CEMU_AMIIBO_FOLDER_LABEL_KO NULL
+#define CEMU_AMIIBO_FOLDER_INFO_0_KO NULL
+#define CEMU_AMIIBO_GROUP_LABEL_KO NULL
+#define CEMU_AMIIBO_GROUP_INFO_0_KO NULL
+#define CEMU_AMIIBO_FILE_INFO_0_KO NULL
+#define OPTION_VAL_NONE_KO "없음"
+#define CEMU_AMIIBO_REFRESH_LABEL_KO NULL
+#define CEMU_AMIIBO_REFRESH_INFO_0_KO NULL
+#define CEMU_AMIIBO_TAP_LABEL_KO NULL
+#define CEMU_AMIIBO_TAP_INFO_0_KO NULL
+#define CEMU_AMIIBO_HOLD_TIME_LABEL_KO "Amiibo 홀드 시간"
+#define CEMU_AMIIBO_HOLD_TIME_INFO_0_KO "amiibo 입력이 GamePad에 얼마나 오래 유지될 지 설정합니다. 스탠드얼론 Cemu에서는 1.5초를 사용합니다. 몇몇 게임들은 빠르게 붙었다 떨어지는 입력을 원하고(동물의 숲 amiibo 페스티벌: 0.5초), 다른 게임들은 데이터를 읽고 쓰는 동안 오래 붙어있는 입력을 원합니다. 제거할 때까지로 설정하면 Amiibo 제거 또는 다음 입력이 들어올 때까지 접촉을 유지합니다."
+#define OPTION_VAL_0_5_KO "0.5초"
+#define OPTION_VAL_1_5_KO "1.5초 (스탠드얼론)"
+#define OPTION_VAL_3_KO "3초"
+#define OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_KO "5초"
+#define OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_KO "10초"
+#define OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_KO "30초"
+#define OPTION_VAL_UNTIL_REMOVED_KO "제거할 때까지"
+#define CEMU_AMIIBO_OWNER_LABEL_KO NULL
+#define CEMU_AMIIBO_OWNER_INFO_0_KO NULL
+#define OPTION_VAL_ACCOUNT_KO NULL
+#define OPTION_VAL_DISABLED_KO NULL
+#define CEMU_AMIIBO_REMOVE_LABEL_KO NULL
+#define CEMU_AMIIBO_REMOVE_INFO_0_KO NULL
+#define CEMU_AMIIBO_TAP_BUTTON_LABEL_KO NULL
+#define CEMU_AMIIBO_TAP_BUTTON_INFO_0_KO NULL
+#define OPTION_VAL_SELECT_L_KO NULL
+#define OPTION_VAL_SELECT_R_KO NULL
+#define OPTION_VAL_SELECT_L2_KO NULL
+#define OPTION_VAL_SELECT_R2_KO NULL
 #define CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_KO NULL
 #define CEMU_EMULATE_INFINITY_BASE_LABEL_KO NULL
 #define CEMU_EMULATE_DIMENSIONS_TOYPAD_LABEL_KO NULL
@@ -24904,6 +29645,7 @@ struct retro_core_option_v2_category option_cats_ko[] = {
 	{ "title_manager", CATEGORY_TITLE_MANAGER_LABEL_KO, CATEGORY_TITLE_MANAGER_INFO_0_KO },
 	{ "core", CATEGORY_CORE_LABEL_KO, CATEGORY_CORE_INFO_0_KO },
 	{ "logging", CATEGORY_LOGGING_LABEL_KO, CATEGORY_LOGGING_INFO_0_KO },
+	{ "amiibo", CATEGORY_AMIIBO_LABEL_KO, CATEGORY_AMIIBO_INFO_0_KO },
 	{ "graphic_packs", CATEGORY_GRAPHIC_PACKS_LABEL_KO, CATEGORY_GRAPHIC_PACKS_INFO_0_KO },
 	{ "cheats", CATEGORY_CHEATS_LABEL_KO, CATEGORY_CHEATS_INFO_0_KO },
 	{ NULL, NULL, NULL },
@@ -25639,6 +30381,151 @@ struct retro_core_option_v2_definition option_defs_ko[] = {
 		"disabled"
 	},
 	{
+		"cemu_amiibo_location",
+		CEMU_AMIIBO_LOCATION_LABEL_KO,
+		NULL,
+		CEMU_AMIIBO_LOCATION_INFO_0_KO,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the locations found.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_folder",
+		CEMU_AMIIBO_FOLDER_LABEL_KO,
+		NULL,
+		CEMU_AMIIBO_FOLDER_INFO_0_KO,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the folders found.
+			{ NULL, NULL },
+		},
+		"."
+	},
+	{
+		"cemu_amiibo_group",
+		CEMU_AMIIBO_GROUP_LABEL_KO,
+		NULL,
+		CEMU_AMIIBO_GROUP_INFO_0_KO,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the letters the folder's amiibo start with.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_file",
+		CATEGORY_AMIIBO_LABEL_KO,
+		NULL,
+		CEMU_AMIIBO_FILE_INFO_0_KO,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the .bin files in Amiibo Folder.
+			{ "none", OPTION_VAL_NONE_KO },
+			{ NULL, NULL },
+		},
+		"none"
+	},
+	{
+		"cemu_amiibo_refresh",
+		CEMU_AMIIBO_REFRESH_LABEL_KO,
+		NULL,
+		CEMU_AMIIBO_REFRESH_INFO_0_KO,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap",
+		CEMU_AMIIBO_TAP_LABEL_KO,
+		NULL,
+		CEMU_AMIIBO_TAP_INFO_0_KO,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_hold_time",
+		CEMU_AMIIBO_HOLD_TIME_LABEL_KO,
+		NULL,
+		CEMU_AMIIBO_HOLD_TIME_INFO_0_KO,
+		NULL,
+		"amiibo",
+		{
+			{ "0.5", OPTION_VAL_0_5_KO },
+			{ "1.5", OPTION_VAL_1_5_KO },
+			{ "3", OPTION_VAL_3_KO },
+			{ "5", OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_KO },
+			{ "10", OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_KO },
+			{ "30", OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_KO },
+			{ "until_removed", OPTION_VAL_UNTIL_REMOVED_KO },
+			{ NULL, NULL },
+		},
+		"1.5"
+	},
+	{
+		"cemu_amiibo_owner",
+		CEMU_AMIIBO_OWNER_LABEL_KO,
+		NULL,
+		CEMU_AMIIBO_OWNER_INFO_0_KO,
+		NULL,
+		"amiibo",
+		{
+			{ "account", OPTION_VAL_ACCOUNT_KO },
+			{ "disabled", OPTION_VAL_DISABLED_KO },
+			{ NULL, NULL },
+		},
+		"account"
+	},
+	{
+		"cemu_amiibo_remove",
+		CEMU_AMIIBO_REMOVE_LABEL_KO,
+		NULL,
+		CEMU_AMIIBO_REMOVE_INFO_0_KO,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap_button",
+		CEMU_AMIIBO_TAP_BUTTON_LABEL_KO,
+		NULL,
+		CEMU_AMIIBO_TAP_BUTTON_INFO_0_KO,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "Select + L", OPTION_VAL_SELECT_L_KO },
+			{ "Select + R", OPTION_VAL_SELECT_R_KO },
+			{ "Select + L2", OPTION_VAL_SELECT_L2_KO },
+			{ "Select + R2", OPTION_VAL_SELECT_R2_KO },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
 		"cemu_emulate_skylander_portal",
 		CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_KO,
 		NULL,
@@ -25701,6 +30588,8 @@ struct retro_core_options_v2 options_ko = {
 #define CATEGORY_CORE_INFO_0_NL NULL
 #define CATEGORY_LOGGING_LABEL_NL "Loggen"
 #define CATEGORY_LOGGING_INFO_0_NL NULL
+#define CATEGORY_AMIIBO_LABEL_NL NULL
+#define CATEGORY_AMIIBO_INFO_0_NL NULL
 #define CATEGORY_GRAPHIC_PACKS_LABEL_NL NULL
 #define CATEGORY_GRAPHIC_PACKS_INFO_0_NL NULL
 #define CATEGORY_CHEATS_LABEL_NL NULL
@@ -25839,6 +30728,39 @@ struct retro_core_options_v2 options_ko = {
 #define CEMU_LOG_THREAD_TIME_INFO_0_NL NULL
 #define CEMU_DUMP_SHADERS_LABEL_NL NULL
 #define CEMU_DUMP_SHADERS_INFO_0_NL NULL
+#define CEMU_AMIIBO_LOCATION_LABEL_NL NULL
+#define CEMU_AMIIBO_LOCATION_INFO_0_NL NULL
+#define CEMU_AMIIBO_FOLDER_LABEL_NL NULL
+#define CEMU_AMIIBO_FOLDER_INFO_0_NL NULL
+#define CEMU_AMIIBO_GROUP_LABEL_NL NULL
+#define CEMU_AMIIBO_GROUP_INFO_0_NL NULL
+#define CEMU_AMIIBO_FILE_INFO_0_NL NULL
+#define OPTION_VAL_NONE_NL "Geen"
+#define CEMU_AMIIBO_REFRESH_LABEL_NL NULL
+#define CEMU_AMIIBO_REFRESH_INFO_0_NL NULL
+#define CEMU_AMIIBO_TAP_LABEL_NL NULL
+#define CEMU_AMIIBO_TAP_INFO_0_NL NULL
+#define CEMU_AMIIBO_HOLD_TIME_LABEL_NL NULL
+#define CEMU_AMIIBO_HOLD_TIME_INFO_0_NL NULL
+#define OPTION_VAL_0_5_NL NULL
+#define OPTION_VAL_1_5_NL NULL
+#define OPTION_VAL_3_NL NULL
+#define OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_NL NULL
+#define OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_NL NULL
+#define OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_NL NULL
+#define OPTION_VAL_UNTIL_REMOVED_NL NULL
+#define CEMU_AMIIBO_OWNER_LABEL_NL NULL
+#define CEMU_AMIIBO_OWNER_INFO_0_NL NULL
+#define OPTION_VAL_ACCOUNT_NL NULL
+#define OPTION_VAL_DISABLED_NL NULL
+#define CEMU_AMIIBO_REMOVE_LABEL_NL NULL
+#define CEMU_AMIIBO_REMOVE_INFO_0_NL NULL
+#define CEMU_AMIIBO_TAP_BUTTON_LABEL_NL NULL
+#define CEMU_AMIIBO_TAP_BUTTON_INFO_0_NL NULL
+#define OPTION_VAL_SELECT_L_NL NULL
+#define OPTION_VAL_SELECT_R_NL NULL
+#define OPTION_VAL_SELECT_L2_NL NULL
+#define OPTION_VAL_SELECT_R2_NL NULL
 #define CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_NL NULL
 #define CEMU_EMULATE_INFINITY_BASE_LABEL_NL NULL
 #define CEMU_EMULATE_DIMENSIONS_TOYPAD_LABEL_NL NULL
@@ -25854,6 +30776,7 @@ struct retro_core_option_v2_category option_cats_nl[] = {
 	{ "title_manager", CATEGORY_TITLE_MANAGER_LABEL_NL, CATEGORY_TITLE_MANAGER_INFO_0_NL },
 	{ "core", CATEGORY_CORE_LABEL_NL, CATEGORY_CORE_INFO_0_NL },
 	{ "logging", CATEGORY_LOGGING_LABEL_NL, CATEGORY_LOGGING_INFO_0_NL },
+	{ "amiibo", CATEGORY_AMIIBO_LABEL_NL, CATEGORY_AMIIBO_INFO_0_NL },
 	{ "graphic_packs", CATEGORY_GRAPHIC_PACKS_LABEL_NL, CATEGORY_GRAPHIC_PACKS_INFO_0_NL },
 	{ "cheats", CATEGORY_CHEATS_LABEL_NL, CATEGORY_CHEATS_INFO_0_NL },
 	{ NULL, NULL, NULL },
@@ -26589,6 +31512,151 @@ struct retro_core_option_v2_definition option_defs_nl[] = {
 		"disabled"
 	},
 	{
+		"cemu_amiibo_location",
+		CEMU_AMIIBO_LOCATION_LABEL_NL,
+		NULL,
+		CEMU_AMIIBO_LOCATION_INFO_0_NL,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the locations found.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_folder",
+		CEMU_AMIIBO_FOLDER_LABEL_NL,
+		NULL,
+		CEMU_AMIIBO_FOLDER_INFO_0_NL,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the folders found.
+			{ NULL, NULL },
+		},
+		"."
+	},
+	{
+		"cemu_amiibo_group",
+		CEMU_AMIIBO_GROUP_LABEL_NL,
+		NULL,
+		CEMU_AMIIBO_GROUP_INFO_0_NL,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the letters the folder's amiibo start with.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_file",
+		CATEGORY_AMIIBO_LABEL_NL,
+		NULL,
+		CEMU_AMIIBO_FILE_INFO_0_NL,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the .bin files in Amiibo Folder.
+			{ "none", OPTION_VAL_NONE_NL },
+			{ NULL, NULL },
+		},
+		"none"
+	},
+	{
+		"cemu_amiibo_refresh",
+		CEMU_AMIIBO_REFRESH_LABEL_NL,
+		NULL,
+		CEMU_AMIIBO_REFRESH_INFO_0_NL,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap",
+		CEMU_AMIIBO_TAP_LABEL_NL,
+		NULL,
+		CEMU_AMIIBO_TAP_INFO_0_NL,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_hold_time",
+		CEMU_AMIIBO_HOLD_TIME_LABEL_NL,
+		NULL,
+		CEMU_AMIIBO_HOLD_TIME_INFO_0_NL,
+		NULL,
+		"amiibo",
+		{
+			{ "0.5", OPTION_VAL_0_5_NL },
+			{ "1.5", OPTION_VAL_1_5_NL },
+			{ "3", OPTION_VAL_3_NL },
+			{ "5", OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_NL },
+			{ "10", OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_NL },
+			{ "30", OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_NL },
+			{ "until_removed", OPTION_VAL_UNTIL_REMOVED_NL },
+			{ NULL, NULL },
+		},
+		"1.5"
+	},
+	{
+		"cemu_amiibo_owner",
+		CEMU_AMIIBO_OWNER_LABEL_NL,
+		NULL,
+		CEMU_AMIIBO_OWNER_INFO_0_NL,
+		NULL,
+		"amiibo",
+		{
+			{ "account", OPTION_VAL_ACCOUNT_NL },
+			{ "disabled", OPTION_VAL_DISABLED_NL },
+			{ NULL, NULL },
+		},
+		"account"
+	},
+	{
+		"cemu_amiibo_remove",
+		CEMU_AMIIBO_REMOVE_LABEL_NL,
+		NULL,
+		CEMU_AMIIBO_REMOVE_INFO_0_NL,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap_button",
+		CEMU_AMIIBO_TAP_BUTTON_LABEL_NL,
+		NULL,
+		CEMU_AMIIBO_TAP_BUTTON_INFO_0_NL,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "Select + L", OPTION_VAL_SELECT_L_NL },
+			{ "Select + R", OPTION_VAL_SELECT_R_NL },
+			{ "Select + L2", OPTION_VAL_SELECT_L2_NL },
+			{ "Select + R2", OPTION_VAL_SELECT_R2_NL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
 		"cemu_emulate_skylander_portal",
 		CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_NL,
 		NULL,
@@ -26651,6 +31719,8 @@ struct retro_core_options_v2 options_nl = {
 #define CATEGORY_CORE_INFO_0_NO NULL
 #define CATEGORY_LOGGING_LABEL_NO NULL
 #define CATEGORY_LOGGING_INFO_0_NO NULL
+#define CATEGORY_AMIIBO_LABEL_NO NULL
+#define CATEGORY_AMIIBO_INFO_0_NO NULL
 #define CATEGORY_GRAPHIC_PACKS_LABEL_NO NULL
 #define CATEGORY_GRAPHIC_PACKS_INFO_0_NO NULL
 #define CATEGORY_CHEATS_LABEL_NO NULL
@@ -26789,6 +31859,39 @@ struct retro_core_options_v2 options_nl = {
 #define CEMU_LOG_THREAD_TIME_INFO_0_NO NULL
 #define CEMU_DUMP_SHADERS_LABEL_NO NULL
 #define CEMU_DUMP_SHADERS_INFO_0_NO NULL
+#define CEMU_AMIIBO_LOCATION_LABEL_NO NULL
+#define CEMU_AMIIBO_LOCATION_INFO_0_NO NULL
+#define CEMU_AMIIBO_FOLDER_LABEL_NO NULL
+#define CEMU_AMIIBO_FOLDER_INFO_0_NO NULL
+#define CEMU_AMIIBO_GROUP_LABEL_NO NULL
+#define CEMU_AMIIBO_GROUP_INFO_0_NO NULL
+#define CEMU_AMIIBO_FILE_INFO_0_NO NULL
+#define OPTION_VAL_NONE_NO "Ingen"
+#define CEMU_AMIIBO_REFRESH_LABEL_NO NULL
+#define CEMU_AMIIBO_REFRESH_INFO_0_NO NULL
+#define CEMU_AMIIBO_TAP_LABEL_NO NULL
+#define CEMU_AMIIBO_TAP_INFO_0_NO NULL
+#define CEMU_AMIIBO_HOLD_TIME_LABEL_NO NULL
+#define CEMU_AMIIBO_HOLD_TIME_INFO_0_NO NULL
+#define OPTION_VAL_0_5_NO NULL
+#define OPTION_VAL_1_5_NO NULL
+#define OPTION_VAL_3_NO NULL
+#define OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_NO NULL
+#define OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_NO NULL
+#define OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_NO NULL
+#define OPTION_VAL_UNTIL_REMOVED_NO NULL
+#define CEMU_AMIIBO_OWNER_LABEL_NO NULL
+#define CEMU_AMIIBO_OWNER_INFO_0_NO NULL
+#define OPTION_VAL_ACCOUNT_NO NULL
+#define OPTION_VAL_DISABLED_NO NULL
+#define CEMU_AMIIBO_REMOVE_LABEL_NO NULL
+#define CEMU_AMIIBO_REMOVE_INFO_0_NO NULL
+#define CEMU_AMIIBO_TAP_BUTTON_LABEL_NO NULL
+#define CEMU_AMIIBO_TAP_BUTTON_INFO_0_NO NULL
+#define OPTION_VAL_SELECT_L_NO NULL
+#define OPTION_VAL_SELECT_R_NO NULL
+#define OPTION_VAL_SELECT_L2_NO NULL
+#define OPTION_VAL_SELECT_R2_NO NULL
 #define CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_NO NULL
 #define CEMU_EMULATE_INFINITY_BASE_LABEL_NO NULL
 #define CEMU_EMULATE_DIMENSIONS_TOYPAD_LABEL_NO NULL
@@ -26804,6 +31907,7 @@ struct retro_core_option_v2_category option_cats_no[] = {
 	{ "title_manager", CATEGORY_TITLE_MANAGER_LABEL_NO, CATEGORY_TITLE_MANAGER_INFO_0_NO },
 	{ "core", CATEGORY_CORE_LABEL_NO, CATEGORY_CORE_INFO_0_NO },
 	{ "logging", CATEGORY_LOGGING_LABEL_NO, CATEGORY_LOGGING_INFO_0_NO },
+	{ "amiibo", CATEGORY_AMIIBO_LABEL_NO, CATEGORY_AMIIBO_INFO_0_NO },
 	{ "graphic_packs", CATEGORY_GRAPHIC_PACKS_LABEL_NO, CATEGORY_GRAPHIC_PACKS_INFO_0_NO },
 	{ "cheats", CATEGORY_CHEATS_LABEL_NO, CATEGORY_CHEATS_INFO_0_NO },
 	{ NULL, NULL, NULL },
@@ -27539,6 +32643,151 @@ struct retro_core_option_v2_definition option_defs_no[] = {
 		"disabled"
 	},
 	{
+		"cemu_amiibo_location",
+		CEMU_AMIIBO_LOCATION_LABEL_NO,
+		NULL,
+		CEMU_AMIIBO_LOCATION_INFO_0_NO,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the locations found.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_folder",
+		CEMU_AMIIBO_FOLDER_LABEL_NO,
+		NULL,
+		CEMU_AMIIBO_FOLDER_INFO_0_NO,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the folders found.
+			{ NULL, NULL },
+		},
+		"."
+	},
+	{
+		"cemu_amiibo_group",
+		CEMU_AMIIBO_GROUP_LABEL_NO,
+		NULL,
+		CEMU_AMIIBO_GROUP_INFO_0_NO,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the letters the folder's amiibo start with.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_file",
+		CATEGORY_AMIIBO_LABEL_NO,
+		NULL,
+		CEMU_AMIIBO_FILE_INFO_0_NO,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the .bin files in Amiibo Folder.
+			{ "none", OPTION_VAL_NONE_NO },
+			{ NULL, NULL },
+		},
+		"none"
+	},
+	{
+		"cemu_amiibo_refresh",
+		CEMU_AMIIBO_REFRESH_LABEL_NO,
+		NULL,
+		CEMU_AMIIBO_REFRESH_INFO_0_NO,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap",
+		CEMU_AMIIBO_TAP_LABEL_NO,
+		NULL,
+		CEMU_AMIIBO_TAP_INFO_0_NO,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_hold_time",
+		CEMU_AMIIBO_HOLD_TIME_LABEL_NO,
+		NULL,
+		CEMU_AMIIBO_HOLD_TIME_INFO_0_NO,
+		NULL,
+		"amiibo",
+		{
+			{ "0.5", OPTION_VAL_0_5_NO },
+			{ "1.5", OPTION_VAL_1_5_NO },
+			{ "3", OPTION_VAL_3_NO },
+			{ "5", OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_NO },
+			{ "10", OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_NO },
+			{ "30", OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_NO },
+			{ "until_removed", OPTION_VAL_UNTIL_REMOVED_NO },
+			{ NULL, NULL },
+		},
+		"1.5"
+	},
+	{
+		"cemu_amiibo_owner",
+		CEMU_AMIIBO_OWNER_LABEL_NO,
+		NULL,
+		CEMU_AMIIBO_OWNER_INFO_0_NO,
+		NULL,
+		"amiibo",
+		{
+			{ "account", OPTION_VAL_ACCOUNT_NO },
+			{ "disabled", OPTION_VAL_DISABLED_NO },
+			{ NULL, NULL },
+		},
+		"account"
+	},
+	{
+		"cemu_amiibo_remove",
+		CEMU_AMIIBO_REMOVE_LABEL_NO,
+		NULL,
+		CEMU_AMIIBO_REMOVE_INFO_0_NO,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap_button",
+		CEMU_AMIIBO_TAP_BUTTON_LABEL_NO,
+		NULL,
+		CEMU_AMIIBO_TAP_BUTTON_INFO_0_NO,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "Select + L", OPTION_VAL_SELECT_L_NO },
+			{ "Select + R", OPTION_VAL_SELECT_R_NO },
+			{ "Select + L2", OPTION_VAL_SELECT_L2_NO },
+			{ "Select + R2", OPTION_VAL_SELECT_R2_NO },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
 		"cemu_emulate_skylander_portal",
 		CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_NO,
 		NULL,
@@ -27601,6 +32850,8 @@ struct retro_core_options_v2 options_no = {
 #define CATEGORY_CORE_INFO_0_OR NULL
 #define CATEGORY_LOGGING_LABEL_OR NULL
 #define CATEGORY_LOGGING_INFO_0_OR NULL
+#define CATEGORY_AMIIBO_LABEL_OR NULL
+#define CATEGORY_AMIIBO_INFO_0_OR NULL
 #define CATEGORY_GRAPHIC_PACKS_LABEL_OR NULL
 #define CATEGORY_GRAPHIC_PACKS_INFO_0_OR NULL
 #define CATEGORY_CHEATS_LABEL_OR NULL
@@ -27739,6 +32990,39 @@ struct retro_core_options_v2 options_no = {
 #define CEMU_LOG_THREAD_TIME_INFO_0_OR NULL
 #define CEMU_DUMP_SHADERS_LABEL_OR NULL
 #define CEMU_DUMP_SHADERS_INFO_0_OR NULL
+#define CEMU_AMIIBO_LOCATION_LABEL_OR NULL
+#define CEMU_AMIIBO_LOCATION_INFO_0_OR NULL
+#define CEMU_AMIIBO_FOLDER_LABEL_OR NULL
+#define CEMU_AMIIBO_FOLDER_INFO_0_OR NULL
+#define CEMU_AMIIBO_GROUP_LABEL_OR NULL
+#define CEMU_AMIIBO_GROUP_INFO_0_OR NULL
+#define CEMU_AMIIBO_FILE_INFO_0_OR NULL
+#define OPTION_VAL_NONE_OR NULL
+#define CEMU_AMIIBO_REFRESH_LABEL_OR NULL
+#define CEMU_AMIIBO_REFRESH_INFO_0_OR NULL
+#define CEMU_AMIIBO_TAP_LABEL_OR NULL
+#define CEMU_AMIIBO_TAP_INFO_0_OR NULL
+#define CEMU_AMIIBO_HOLD_TIME_LABEL_OR NULL
+#define CEMU_AMIIBO_HOLD_TIME_INFO_0_OR NULL
+#define OPTION_VAL_0_5_OR NULL
+#define OPTION_VAL_1_5_OR NULL
+#define OPTION_VAL_3_OR NULL
+#define OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_OR NULL
+#define OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_OR NULL
+#define OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_OR NULL
+#define OPTION_VAL_UNTIL_REMOVED_OR NULL
+#define CEMU_AMIIBO_OWNER_LABEL_OR NULL
+#define CEMU_AMIIBO_OWNER_INFO_0_OR NULL
+#define OPTION_VAL_ACCOUNT_OR NULL
+#define OPTION_VAL_DISABLED_OR NULL
+#define CEMU_AMIIBO_REMOVE_LABEL_OR NULL
+#define CEMU_AMIIBO_REMOVE_INFO_0_OR NULL
+#define CEMU_AMIIBO_TAP_BUTTON_LABEL_OR NULL
+#define CEMU_AMIIBO_TAP_BUTTON_INFO_0_OR NULL
+#define OPTION_VAL_SELECT_L_OR NULL
+#define OPTION_VAL_SELECT_R_OR NULL
+#define OPTION_VAL_SELECT_L2_OR NULL
+#define OPTION_VAL_SELECT_R2_OR NULL
 #define CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_OR NULL
 #define CEMU_EMULATE_INFINITY_BASE_LABEL_OR NULL
 #define CEMU_EMULATE_DIMENSIONS_TOYPAD_LABEL_OR NULL
@@ -27754,6 +33038,7 @@ struct retro_core_option_v2_category option_cats_or[] = {
 	{ "title_manager", CATEGORY_TITLE_MANAGER_LABEL_OR, CATEGORY_TITLE_MANAGER_INFO_0_OR },
 	{ "core", CATEGORY_CORE_LABEL_OR, CATEGORY_CORE_INFO_0_OR },
 	{ "logging", CATEGORY_LOGGING_LABEL_OR, CATEGORY_LOGGING_INFO_0_OR },
+	{ "amiibo", CATEGORY_AMIIBO_LABEL_OR, CATEGORY_AMIIBO_INFO_0_OR },
 	{ "graphic_packs", CATEGORY_GRAPHIC_PACKS_LABEL_OR, CATEGORY_GRAPHIC_PACKS_INFO_0_OR },
 	{ "cheats", CATEGORY_CHEATS_LABEL_OR, CATEGORY_CHEATS_INFO_0_OR },
 	{ NULL, NULL, NULL },
@@ -28489,6 +33774,151 @@ struct retro_core_option_v2_definition option_defs_or[] = {
 		"disabled"
 	},
 	{
+		"cemu_amiibo_location",
+		CEMU_AMIIBO_LOCATION_LABEL_OR,
+		NULL,
+		CEMU_AMIIBO_LOCATION_INFO_0_OR,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the locations found.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_folder",
+		CEMU_AMIIBO_FOLDER_LABEL_OR,
+		NULL,
+		CEMU_AMIIBO_FOLDER_INFO_0_OR,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the folders found.
+			{ NULL, NULL },
+		},
+		"."
+	},
+	{
+		"cemu_amiibo_group",
+		CEMU_AMIIBO_GROUP_LABEL_OR,
+		NULL,
+		CEMU_AMIIBO_GROUP_INFO_0_OR,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the letters the folder's amiibo start with.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_file",
+		CATEGORY_AMIIBO_LABEL_OR,
+		NULL,
+		CEMU_AMIIBO_FILE_INFO_0_OR,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the .bin files in Amiibo Folder.
+			{ "none", OPTION_VAL_NONE_OR },
+			{ NULL, NULL },
+		},
+		"none"
+	},
+	{
+		"cemu_amiibo_refresh",
+		CEMU_AMIIBO_REFRESH_LABEL_OR,
+		NULL,
+		CEMU_AMIIBO_REFRESH_INFO_0_OR,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap",
+		CEMU_AMIIBO_TAP_LABEL_OR,
+		NULL,
+		CEMU_AMIIBO_TAP_INFO_0_OR,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_hold_time",
+		CEMU_AMIIBO_HOLD_TIME_LABEL_OR,
+		NULL,
+		CEMU_AMIIBO_HOLD_TIME_INFO_0_OR,
+		NULL,
+		"amiibo",
+		{
+			{ "0.5", OPTION_VAL_0_5_OR },
+			{ "1.5", OPTION_VAL_1_5_OR },
+			{ "3", OPTION_VAL_3_OR },
+			{ "5", OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_OR },
+			{ "10", OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_OR },
+			{ "30", OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_OR },
+			{ "until_removed", OPTION_VAL_UNTIL_REMOVED_OR },
+			{ NULL, NULL },
+		},
+		"1.5"
+	},
+	{
+		"cemu_amiibo_owner",
+		CEMU_AMIIBO_OWNER_LABEL_OR,
+		NULL,
+		CEMU_AMIIBO_OWNER_INFO_0_OR,
+		NULL,
+		"amiibo",
+		{
+			{ "account", OPTION_VAL_ACCOUNT_OR },
+			{ "disabled", OPTION_VAL_DISABLED_OR },
+			{ NULL, NULL },
+		},
+		"account"
+	},
+	{
+		"cemu_amiibo_remove",
+		CEMU_AMIIBO_REMOVE_LABEL_OR,
+		NULL,
+		CEMU_AMIIBO_REMOVE_INFO_0_OR,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap_button",
+		CEMU_AMIIBO_TAP_BUTTON_LABEL_OR,
+		NULL,
+		CEMU_AMIIBO_TAP_BUTTON_INFO_0_OR,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "Select + L", OPTION_VAL_SELECT_L_OR },
+			{ "Select + R", OPTION_VAL_SELECT_R_OR },
+			{ "Select + L2", OPTION_VAL_SELECT_L2_OR },
+			{ "Select + R2", OPTION_VAL_SELECT_R2_OR },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
 		"cemu_emulate_skylander_portal",
 		CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_OR,
 		NULL,
@@ -28551,6 +33981,8 @@ struct retro_core_options_v2 options_or = {
 #define CATEGORY_CORE_INFO_0_PL NULL
 #define CATEGORY_LOGGING_LABEL_PL "Logowanie"
 #define CATEGORY_LOGGING_INFO_0_PL NULL
+#define CATEGORY_AMIIBO_LABEL_PL NULL
+#define CATEGORY_AMIIBO_INFO_0_PL NULL
 #define CATEGORY_GRAPHIC_PACKS_LABEL_PL NULL
 #define CATEGORY_GRAPHIC_PACKS_INFO_0_PL NULL
 #define CATEGORY_CHEATS_LABEL_PL NULL
@@ -28689,6 +34121,39 @@ struct retro_core_options_v2 options_or = {
 #define CEMU_LOG_THREAD_TIME_INFO_0_PL NULL
 #define CEMU_DUMP_SHADERS_LABEL_PL NULL
 #define CEMU_DUMP_SHADERS_INFO_0_PL NULL
+#define CEMU_AMIIBO_LOCATION_LABEL_PL NULL
+#define CEMU_AMIIBO_LOCATION_INFO_0_PL NULL
+#define CEMU_AMIIBO_FOLDER_LABEL_PL NULL
+#define CEMU_AMIIBO_FOLDER_INFO_0_PL NULL
+#define CEMU_AMIIBO_GROUP_LABEL_PL NULL
+#define CEMU_AMIIBO_GROUP_INFO_0_PL NULL
+#define CEMU_AMIIBO_FILE_INFO_0_PL NULL
+#define OPTION_VAL_NONE_PL "Brak"
+#define CEMU_AMIIBO_REFRESH_LABEL_PL NULL
+#define CEMU_AMIIBO_REFRESH_INFO_0_PL NULL
+#define CEMU_AMIIBO_TAP_LABEL_PL NULL
+#define CEMU_AMIIBO_TAP_INFO_0_PL NULL
+#define CEMU_AMIIBO_HOLD_TIME_LABEL_PL NULL
+#define CEMU_AMIIBO_HOLD_TIME_INFO_0_PL NULL
+#define OPTION_VAL_0_5_PL NULL
+#define OPTION_VAL_1_5_PL NULL
+#define OPTION_VAL_3_PL NULL
+#define OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_PL NULL
+#define OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_PL NULL
+#define OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_PL NULL
+#define OPTION_VAL_UNTIL_REMOVED_PL NULL
+#define CEMU_AMIIBO_OWNER_LABEL_PL NULL
+#define CEMU_AMIIBO_OWNER_INFO_0_PL NULL
+#define OPTION_VAL_ACCOUNT_PL NULL
+#define OPTION_VAL_DISABLED_PL NULL
+#define CEMU_AMIIBO_REMOVE_LABEL_PL NULL
+#define CEMU_AMIIBO_REMOVE_INFO_0_PL NULL
+#define CEMU_AMIIBO_TAP_BUTTON_LABEL_PL NULL
+#define CEMU_AMIIBO_TAP_BUTTON_INFO_0_PL NULL
+#define OPTION_VAL_SELECT_L_PL NULL
+#define OPTION_VAL_SELECT_R_PL NULL
+#define OPTION_VAL_SELECT_L2_PL NULL
+#define OPTION_VAL_SELECT_R2_PL NULL
 #define CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_PL NULL
 #define CEMU_EMULATE_INFINITY_BASE_LABEL_PL NULL
 #define CEMU_EMULATE_DIMENSIONS_TOYPAD_LABEL_PL NULL
@@ -28704,6 +34169,7 @@ struct retro_core_option_v2_category option_cats_pl[] = {
 	{ "title_manager", CATEGORY_TITLE_MANAGER_LABEL_PL, CATEGORY_TITLE_MANAGER_INFO_0_PL },
 	{ "core", CATEGORY_CORE_LABEL_PL, CATEGORY_CORE_INFO_0_PL },
 	{ "logging", CATEGORY_LOGGING_LABEL_PL, CATEGORY_LOGGING_INFO_0_PL },
+	{ "amiibo", CATEGORY_AMIIBO_LABEL_PL, CATEGORY_AMIIBO_INFO_0_PL },
 	{ "graphic_packs", CATEGORY_GRAPHIC_PACKS_LABEL_PL, CATEGORY_GRAPHIC_PACKS_INFO_0_PL },
 	{ "cheats", CATEGORY_CHEATS_LABEL_PL, CATEGORY_CHEATS_INFO_0_PL },
 	{ NULL, NULL, NULL },
@@ -29439,6 +34905,151 @@ struct retro_core_option_v2_definition option_defs_pl[] = {
 		"disabled"
 	},
 	{
+		"cemu_amiibo_location",
+		CEMU_AMIIBO_LOCATION_LABEL_PL,
+		NULL,
+		CEMU_AMIIBO_LOCATION_INFO_0_PL,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the locations found.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_folder",
+		CEMU_AMIIBO_FOLDER_LABEL_PL,
+		NULL,
+		CEMU_AMIIBO_FOLDER_INFO_0_PL,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the folders found.
+			{ NULL, NULL },
+		},
+		"."
+	},
+	{
+		"cemu_amiibo_group",
+		CEMU_AMIIBO_GROUP_LABEL_PL,
+		NULL,
+		CEMU_AMIIBO_GROUP_INFO_0_PL,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the letters the folder's amiibo start with.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_file",
+		CATEGORY_AMIIBO_LABEL_PL,
+		NULL,
+		CEMU_AMIIBO_FILE_INFO_0_PL,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the .bin files in Amiibo Folder.
+			{ "none", OPTION_VAL_NONE_PL },
+			{ NULL, NULL },
+		},
+		"none"
+	},
+	{
+		"cemu_amiibo_refresh",
+		CEMU_AMIIBO_REFRESH_LABEL_PL,
+		NULL,
+		CEMU_AMIIBO_REFRESH_INFO_0_PL,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap",
+		CEMU_AMIIBO_TAP_LABEL_PL,
+		NULL,
+		CEMU_AMIIBO_TAP_INFO_0_PL,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_hold_time",
+		CEMU_AMIIBO_HOLD_TIME_LABEL_PL,
+		NULL,
+		CEMU_AMIIBO_HOLD_TIME_INFO_0_PL,
+		NULL,
+		"amiibo",
+		{
+			{ "0.5", OPTION_VAL_0_5_PL },
+			{ "1.5", OPTION_VAL_1_5_PL },
+			{ "3", OPTION_VAL_3_PL },
+			{ "5", OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_PL },
+			{ "10", OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_PL },
+			{ "30", OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_PL },
+			{ "until_removed", OPTION_VAL_UNTIL_REMOVED_PL },
+			{ NULL, NULL },
+		},
+		"1.5"
+	},
+	{
+		"cemu_amiibo_owner",
+		CEMU_AMIIBO_OWNER_LABEL_PL,
+		NULL,
+		CEMU_AMIIBO_OWNER_INFO_0_PL,
+		NULL,
+		"amiibo",
+		{
+			{ "account", OPTION_VAL_ACCOUNT_PL },
+			{ "disabled", OPTION_VAL_DISABLED_PL },
+			{ NULL, NULL },
+		},
+		"account"
+	},
+	{
+		"cemu_amiibo_remove",
+		CEMU_AMIIBO_REMOVE_LABEL_PL,
+		NULL,
+		CEMU_AMIIBO_REMOVE_INFO_0_PL,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap_button",
+		CEMU_AMIIBO_TAP_BUTTON_LABEL_PL,
+		NULL,
+		CEMU_AMIIBO_TAP_BUTTON_INFO_0_PL,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "Select + L", OPTION_VAL_SELECT_L_PL },
+			{ "Select + R", OPTION_VAL_SELECT_R_PL },
+			{ "Select + L2", OPTION_VAL_SELECT_L2_PL },
+			{ "Select + R2", OPTION_VAL_SELECT_R2_PL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
 		"cemu_emulate_skylander_portal",
 		CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_PL,
 		NULL,
@@ -29501,6 +35112,8 @@ struct retro_core_options_v2 options_pl = {
 #define CATEGORY_CORE_INFO_0_PT_BR NULL
 #define CATEGORY_LOGGING_LABEL_PT_BR "Registro de eventos"
 #define CATEGORY_LOGGING_INFO_0_PT_BR NULL
+#define CATEGORY_AMIIBO_LABEL_PT_BR NULL
+#define CATEGORY_AMIIBO_INFO_0_PT_BR NULL
 #define CATEGORY_GRAPHIC_PACKS_LABEL_PT_BR NULL
 #define CATEGORY_GRAPHIC_PACKS_INFO_0_PT_BR NULL
 #define CATEGORY_CHEATS_LABEL_PT_BR NULL
@@ -29639,6 +35252,39 @@ struct retro_core_options_v2 options_pl = {
 #define CEMU_LOG_THREAD_TIME_INFO_0_PT_BR NULL
 #define CEMU_DUMP_SHADERS_LABEL_PT_BR NULL
 #define CEMU_DUMP_SHADERS_INFO_0_PT_BR NULL
+#define CEMU_AMIIBO_LOCATION_LABEL_PT_BR NULL
+#define CEMU_AMIIBO_LOCATION_INFO_0_PT_BR NULL
+#define CEMU_AMIIBO_FOLDER_LABEL_PT_BR NULL
+#define CEMU_AMIIBO_FOLDER_INFO_0_PT_BR NULL
+#define CEMU_AMIIBO_GROUP_LABEL_PT_BR NULL
+#define CEMU_AMIIBO_GROUP_INFO_0_PT_BR NULL
+#define CEMU_AMIIBO_FILE_INFO_0_PT_BR NULL
+#define OPTION_VAL_NONE_PT_BR "Nenhum"
+#define CEMU_AMIIBO_REFRESH_LABEL_PT_BR NULL
+#define CEMU_AMIIBO_REFRESH_INFO_0_PT_BR NULL
+#define CEMU_AMIIBO_TAP_LABEL_PT_BR NULL
+#define CEMU_AMIIBO_TAP_INFO_0_PT_BR NULL
+#define CEMU_AMIIBO_HOLD_TIME_LABEL_PT_BR NULL
+#define CEMU_AMIIBO_HOLD_TIME_INFO_0_PT_BR NULL
+#define OPTION_VAL_0_5_PT_BR NULL
+#define OPTION_VAL_1_5_PT_BR NULL
+#define OPTION_VAL_3_PT_BR NULL
+#define OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_PT_BR NULL
+#define OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_PT_BR NULL
+#define OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_PT_BR NULL
+#define OPTION_VAL_UNTIL_REMOVED_PT_BR NULL
+#define CEMU_AMIIBO_OWNER_LABEL_PT_BR NULL
+#define CEMU_AMIIBO_OWNER_INFO_0_PT_BR NULL
+#define OPTION_VAL_ACCOUNT_PT_BR NULL
+#define OPTION_VAL_DISABLED_PT_BR NULL
+#define CEMU_AMIIBO_REMOVE_LABEL_PT_BR NULL
+#define CEMU_AMIIBO_REMOVE_INFO_0_PT_BR NULL
+#define CEMU_AMIIBO_TAP_BUTTON_LABEL_PT_BR NULL
+#define CEMU_AMIIBO_TAP_BUTTON_INFO_0_PT_BR NULL
+#define OPTION_VAL_SELECT_L_PT_BR NULL
+#define OPTION_VAL_SELECT_R_PT_BR NULL
+#define OPTION_VAL_SELECT_L2_PT_BR NULL
+#define OPTION_VAL_SELECT_R2_PT_BR NULL
 #define CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_PT_BR NULL
 #define CEMU_EMULATE_INFINITY_BASE_LABEL_PT_BR NULL
 #define CEMU_EMULATE_DIMENSIONS_TOYPAD_LABEL_PT_BR NULL
@@ -29654,6 +35300,7 @@ struct retro_core_option_v2_category option_cats_pt_br[] = {
 	{ "title_manager", CATEGORY_TITLE_MANAGER_LABEL_PT_BR, CATEGORY_TITLE_MANAGER_INFO_0_PT_BR },
 	{ "core", CATEGORY_CORE_LABEL_PT_BR, CATEGORY_CORE_INFO_0_PT_BR },
 	{ "logging", CATEGORY_LOGGING_LABEL_PT_BR, CATEGORY_LOGGING_INFO_0_PT_BR },
+	{ "amiibo", CATEGORY_AMIIBO_LABEL_PT_BR, CATEGORY_AMIIBO_INFO_0_PT_BR },
 	{ "graphic_packs", CATEGORY_GRAPHIC_PACKS_LABEL_PT_BR, CATEGORY_GRAPHIC_PACKS_INFO_0_PT_BR },
 	{ "cheats", CATEGORY_CHEATS_LABEL_PT_BR, CATEGORY_CHEATS_INFO_0_PT_BR },
 	{ NULL, NULL, NULL },
@@ -30389,6 +36036,151 @@ struct retro_core_option_v2_definition option_defs_pt_br[] = {
 		"disabled"
 	},
 	{
+		"cemu_amiibo_location",
+		CEMU_AMIIBO_LOCATION_LABEL_PT_BR,
+		NULL,
+		CEMU_AMIIBO_LOCATION_INFO_0_PT_BR,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the locations found.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_folder",
+		CEMU_AMIIBO_FOLDER_LABEL_PT_BR,
+		NULL,
+		CEMU_AMIIBO_FOLDER_INFO_0_PT_BR,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the folders found.
+			{ NULL, NULL },
+		},
+		"."
+	},
+	{
+		"cemu_amiibo_group",
+		CEMU_AMIIBO_GROUP_LABEL_PT_BR,
+		NULL,
+		CEMU_AMIIBO_GROUP_INFO_0_PT_BR,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the letters the folder's amiibo start with.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_file",
+		CATEGORY_AMIIBO_LABEL_PT_BR,
+		NULL,
+		CEMU_AMIIBO_FILE_INFO_0_PT_BR,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the .bin files in Amiibo Folder.
+			{ "none", OPTION_VAL_NONE_PT_BR },
+			{ NULL, NULL },
+		},
+		"none"
+	},
+	{
+		"cemu_amiibo_refresh",
+		CEMU_AMIIBO_REFRESH_LABEL_PT_BR,
+		NULL,
+		CEMU_AMIIBO_REFRESH_INFO_0_PT_BR,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap",
+		CEMU_AMIIBO_TAP_LABEL_PT_BR,
+		NULL,
+		CEMU_AMIIBO_TAP_INFO_0_PT_BR,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_hold_time",
+		CEMU_AMIIBO_HOLD_TIME_LABEL_PT_BR,
+		NULL,
+		CEMU_AMIIBO_HOLD_TIME_INFO_0_PT_BR,
+		NULL,
+		"amiibo",
+		{
+			{ "0.5", OPTION_VAL_0_5_PT_BR },
+			{ "1.5", OPTION_VAL_1_5_PT_BR },
+			{ "3", OPTION_VAL_3_PT_BR },
+			{ "5", OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_PT_BR },
+			{ "10", OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_PT_BR },
+			{ "30", OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_PT_BR },
+			{ "until_removed", OPTION_VAL_UNTIL_REMOVED_PT_BR },
+			{ NULL, NULL },
+		},
+		"1.5"
+	},
+	{
+		"cemu_amiibo_owner",
+		CEMU_AMIIBO_OWNER_LABEL_PT_BR,
+		NULL,
+		CEMU_AMIIBO_OWNER_INFO_0_PT_BR,
+		NULL,
+		"amiibo",
+		{
+			{ "account", OPTION_VAL_ACCOUNT_PT_BR },
+			{ "disabled", OPTION_VAL_DISABLED_PT_BR },
+			{ NULL, NULL },
+		},
+		"account"
+	},
+	{
+		"cemu_amiibo_remove",
+		CEMU_AMIIBO_REMOVE_LABEL_PT_BR,
+		NULL,
+		CEMU_AMIIBO_REMOVE_INFO_0_PT_BR,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap_button",
+		CEMU_AMIIBO_TAP_BUTTON_LABEL_PT_BR,
+		NULL,
+		CEMU_AMIIBO_TAP_BUTTON_INFO_0_PT_BR,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "Select + L", OPTION_VAL_SELECT_L_PT_BR },
+			{ "Select + R", OPTION_VAL_SELECT_R_PT_BR },
+			{ "Select + L2", OPTION_VAL_SELECT_L2_PT_BR },
+			{ "Select + R2", OPTION_VAL_SELECT_R2_PT_BR },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
 		"cemu_emulate_skylander_portal",
 		CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_PT_BR,
 		NULL,
@@ -30451,6 +36243,8 @@ struct retro_core_options_v2 options_pt_br = {
 #define CATEGORY_CORE_INFO_0_PT_PT NULL
 #define CATEGORY_LOGGING_LABEL_PT_PT "Registo"
 #define CATEGORY_LOGGING_INFO_0_PT_PT NULL
+#define CATEGORY_AMIIBO_LABEL_PT_PT NULL
+#define CATEGORY_AMIIBO_INFO_0_PT_PT NULL
 #define CATEGORY_GRAPHIC_PACKS_LABEL_PT_PT NULL
 #define CATEGORY_GRAPHIC_PACKS_INFO_0_PT_PT NULL
 #define CATEGORY_CHEATS_LABEL_PT_PT NULL
@@ -30589,6 +36383,39 @@ struct retro_core_options_v2 options_pt_br = {
 #define CEMU_LOG_THREAD_TIME_INFO_0_PT_PT NULL
 #define CEMU_DUMP_SHADERS_LABEL_PT_PT NULL
 #define CEMU_DUMP_SHADERS_INFO_0_PT_PT NULL
+#define CEMU_AMIIBO_LOCATION_LABEL_PT_PT NULL
+#define CEMU_AMIIBO_LOCATION_INFO_0_PT_PT NULL
+#define CEMU_AMIIBO_FOLDER_LABEL_PT_PT NULL
+#define CEMU_AMIIBO_FOLDER_INFO_0_PT_PT NULL
+#define CEMU_AMIIBO_GROUP_LABEL_PT_PT NULL
+#define CEMU_AMIIBO_GROUP_INFO_0_PT_PT NULL
+#define CEMU_AMIIBO_FILE_INFO_0_PT_PT NULL
+#define OPTION_VAL_NONE_PT_PT "Não partilhar"
+#define CEMU_AMIIBO_REFRESH_LABEL_PT_PT NULL
+#define CEMU_AMIIBO_REFRESH_INFO_0_PT_PT NULL
+#define CEMU_AMIIBO_TAP_LABEL_PT_PT NULL
+#define CEMU_AMIIBO_TAP_INFO_0_PT_PT NULL
+#define CEMU_AMIIBO_HOLD_TIME_LABEL_PT_PT NULL
+#define CEMU_AMIIBO_HOLD_TIME_INFO_0_PT_PT NULL
+#define OPTION_VAL_0_5_PT_PT NULL
+#define OPTION_VAL_1_5_PT_PT NULL
+#define OPTION_VAL_3_PT_PT NULL
+#define OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_PT_PT NULL
+#define OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_PT_PT NULL
+#define OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_PT_PT NULL
+#define OPTION_VAL_UNTIL_REMOVED_PT_PT NULL
+#define CEMU_AMIIBO_OWNER_LABEL_PT_PT NULL
+#define CEMU_AMIIBO_OWNER_INFO_0_PT_PT NULL
+#define OPTION_VAL_ACCOUNT_PT_PT NULL
+#define OPTION_VAL_DISABLED_PT_PT NULL
+#define CEMU_AMIIBO_REMOVE_LABEL_PT_PT NULL
+#define CEMU_AMIIBO_REMOVE_INFO_0_PT_PT NULL
+#define CEMU_AMIIBO_TAP_BUTTON_LABEL_PT_PT NULL
+#define CEMU_AMIIBO_TAP_BUTTON_INFO_0_PT_PT NULL
+#define OPTION_VAL_SELECT_L_PT_PT NULL
+#define OPTION_VAL_SELECT_R_PT_PT NULL
+#define OPTION_VAL_SELECT_L2_PT_PT NULL
+#define OPTION_VAL_SELECT_R2_PT_PT NULL
 #define CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_PT_PT NULL
 #define CEMU_EMULATE_INFINITY_BASE_LABEL_PT_PT NULL
 #define CEMU_EMULATE_DIMENSIONS_TOYPAD_LABEL_PT_PT NULL
@@ -30604,6 +36431,7 @@ struct retro_core_option_v2_category option_cats_pt_pt[] = {
 	{ "title_manager", CATEGORY_TITLE_MANAGER_LABEL_PT_PT, CATEGORY_TITLE_MANAGER_INFO_0_PT_PT },
 	{ "core", CATEGORY_CORE_LABEL_PT_PT, CATEGORY_CORE_INFO_0_PT_PT },
 	{ "logging", CATEGORY_LOGGING_LABEL_PT_PT, CATEGORY_LOGGING_INFO_0_PT_PT },
+	{ "amiibo", CATEGORY_AMIIBO_LABEL_PT_PT, CATEGORY_AMIIBO_INFO_0_PT_PT },
 	{ "graphic_packs", CATEGORY_GRAPHIC_PACKS_LABEL_PT_PT, CATEGORY_GRAPHIC_PACKS_INFO_0_PT_PT },
 	{ "cheats", CATEGORY_CHEATS_LABEL_PT_PT, CATEGORY_CHEATS_INFO_0_PT_PT },
 	{ NULL, NULL, NULL },
@@ -31339,6 +37167,151 @@ struct retro_core_option_v2_definition option_defs_pt_pt[] = {
 		"disabled"
 	},
 	{
+		"cemu_amiibo_location",
+		CEMU_AMIIBO_LOCATION_LABEL_PT_PT,
+		NULL,
+		CEMU_AMIIBO_LOCATION_INFO_0_PT_PT,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the locations found.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_folder",
+		CEMU_AMIIBO_FOLDER_LABEL_PT_PT,
+		NULL,
+		CEMU_AMIIBO_FOLDER_INFO_0_PT_PT,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the folders found.
+			{ NULL, NULL },
+		},
+		"."
+	},
+	{
+		"cemu_amiibo_group",
+		CEMU_AMIIBO_GROUP_LABEL_PT_PT,
+		NULL,
+		CEMU_AMIIBO_GROUP_INFO_0_PT_PT,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the letters the folder's amiibo start with.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_file",
+		CATEGORY_AMIIBO_LABEL_PT_PT,
+		NULL,
+		CEMU_AMIIBO_FILE_INFO_0_PT_PT,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the .bin files in Amiibo Folder.
+			{ "none", OPTION_VAL_NONE_PT_PT },
+			{ NULL, NULL },
+		},
+		"none"
+	},
+	{
+		"cemu_amiibo_refresh",
+		CEMU_AMIIBO_REFRESH_LABEL_PT_PT,
+		NULL,
+		CEMU_AMIIBO_REFRESH_INFO_0_PT_PT,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap",
+		CEMU_AMIIBO_TAP_LABEL_PT_PT,
+		NULL,
+		CEMU_AMIIBO_TAP_INFO_0_PT_PT,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_hold_time",
+		CEMU_AMIIBO_HOLD_TIME_LABEL_PT_PT,
+		NULL,
+		CEMU_AMIIBO_HOLD_TIME_INFO_0_PT_PT,
+		NULL,
+		"amiibo",
+		{
+			{ "0.5", OPTION_VAL_0_5_PT_PT },
+			{ "1.5", OPTION_VAL_1_5_PT_PT },
+			{ "3", OPTION_VAL_3_PT_PT },
+			{ "5", OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_PT_PT },
+			{ "10", OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_PT_PT },
+			{ "30", OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_PT_PT },
+			{ "until_removed", OPTION_VAL_UNTIL_REMOVED_PT_PT },
+			{ NULL, NULL },
+		},
+		"1.5"
+	},
+	{
+		"cemu_amiibo_owner",
+		CEMU_AMIIBO_OWNER_LABEL_PT_PT,
+		NULL,
+		CEMU_AMIIBO_OWNER_INFO_0_PT_PT,
+		NULL,
+		"amiibo",
+		{
+			{ "account", OPTION_VAL_ACCOUNT_PT_PT },
+			{ "disabled", OPTION_VAL_DISABLED_PT_PT },
+			{ NULL, NULL },
+		},
+		"account"
+	},
+	{
+		"cemu_amiibo_remove",
+		CEMU_AMIIBO_REMOVE_LABEL_PT_PT,
+		NULL,
+		CEMU_AMIIBO_REMOVE_INFO_0_PT_PT,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap_button",
+		CEMU_AMIIBO_TAP_BUTTON_LABEL_PT_PT,
+		NULL,
+		CEMU_AMIIBO_TAP_BUTTON_INFO_0_PT_PT,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "Select + L", OPTION_VAL_SELECT_L_PT_PT },
+			{ "Select + R", OPTION_VAL_SELECT_R_PT_PT },
+			{ "Select + L2", OPTION_VAL_SELECT_L2_PT_PT },
+			{ "Select + R2", OPTION_VAL_SELECT_R2_PT_PT },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
 		"cemu_emulate_skylander_portal",
 		CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_PT_PT,
 		NULL,
@@ -31401,6 +37374,8 @@ struct retro_core_options_v2 options_pt_pt = {
 #define CATEGORY_CORE_INFO_0_RU NULL
 #define CATEGORY_LOGGING_LABEL_RU "Логирование"
 #define CATEGORY_LOGGING_INFO_0_RU NULL
+#define CATEGORY_AMIIBO_LABEL_RU NULL
+#define CATEGORY_AMIIBO_INFO_0_RU NULL
 #define CATEGORY_GRAPHIC_PACKS_LABEL_RU NULL
 #define CATEGORY_GRAPHIC_PACKS_INFO_0_RU NULL
 #define CATEGORY_CHEATS_LABEL_RU NULL
@@ -31539,6 +37514,39 @@ struct retro_core_options_v2 options_pt_pt = {
 #define CEMU_LOG_THREAD_TIME_INFO_0_RU NULL
 #define CEMU_DUMP_SHADERS_LABEL_RU NULL
 #define CEMU_DUMP_SHADERS_INFO_0_RU NULL
+#define CEMU_AMIIBO_LOCATION_LABEL_RU NULL
+#define CEMU_AMIIBO_LOCATION_INFO_0_RU NULL
+#define CEMU_AMIIBO_FOLDER_LABEL_RU NULL
+#define CEMU_AMIIBO_FOLDER_INFO_0_RU NULL
+#define CEMU_AMIIBO_GROUP_LABEL_RU NULL
+#define CEMU_AMIIBO_GROUP_INFO_0_RU NULL
+#define CEMU_AMIIBO_FILE_INFO_0_RU NULL
+#define OPTION_VAL_NONE_RU "Нет"
+#define CEMU_AMIIBO_REFRESH_LABEL_RU NULL
+#define CEMU_AMIIBO_REFRESH_INFO_0_RU NULL
+#define CEMU_AMIIBO_TAP_LABEL_RU NULL
+#define CEMU_AMIIBO_TAP_INFO_0_RU NULL
+#define CEMU_AMIIBO_HOLD_TIME_LABEL_RU NULL
+#define CEMU_AMIIBO_HOLD_TIME_INFO_0_RU NULL
+#define OPTION_VAL_0_5_RU NULL
+#define OPTION_VAL_1_5_RU NULL
+#define OPTION_VAL_3_RU NULL
+#define OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_RU NULL
+#define OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_RU NULL
+#define OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_RU NULL
+#define OPTION_VAL_UNTIL_REMOVED_RU NULL
+#define CEMU_AMIIBO_OWNER_LABEL_RU NULL
+#define CEMU_AMIIBO_OWNER_INFO_0_RU NULL
+#define OPTION_VAL_ACCOUNT_RU NULL
+#define OPTION_VAL_DISABLED_RU NULL
+#define CEMU_AMIIBO_REMOVE_LABEL_RU NULL
+#define CEMU_AMIIBO_REMOVE_INFO_0_RU NULL
+#define CEMU_AMIIBO_TAP_BUTTON_LABEL_RU NULL
+#define CEMU_AMIIBO_TAP_BUTTON_INFO_0_RU NULL
+#define OPTION_VAL_SELECT_L_RU NULL
+#define OPTION_VAL_SELECT_R_RU NULL
+#define OPTION_VAL_SELECT_L2_RU NULL
+#define OPTION_VAL_SELECT_R2_RU NULL
 #define CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_RU NULL
 #define CEMU_EMULATE_INFINITY_BASE_LABEL_RU NULL
 #define CEMU_EMULATE_DIMENSIONS_TOYPAD_LABEL_RU NULL
@@ -31554,6 +37562,7 @@ struct retro_core_option_v2_category option_cats_ru[] = {
 	{ "title_manager", CATEGORY_TITLE_MANAGER_LABEL_RU, CATEGORY_TITLE_MANAGER_INFO_0_RU },
 	{ "core", CATEGORY_CORE_LABEL_RU, CATEGORY_CORE_INFO_0_RU },
 	{ "logging", CATEGORY_LOGGING_LABEL_RU, CATEGORY_LOGGING_INFO_0_RU },
+	{ "amiibo", CATEGORY_AMIIBO_LABEL_RU, CATEGORY_AMIIBO_INFO_0_RU },
 	{ "graphic_packs", CATEGORY_GRAPHIC_PACKS_LABEL_RU, CATEGORY_GRAPHIC_PACKS_INFO_0_RU },
 	{ "cheats", CATEGORY_CHEATS_LABEL_RU, CATEGORY_CHEATS_INFO_0_RU },
 	{ NULL, NULL, NULL },
@@ -32289,6 +38298,151 @@ struct retro_core_option_v2_definition option_defs_ru[] = {
 		"disabled"
 	},
 	{
+		"cemu_amiibo_location",
+		CEMU_AMIIBO_LOCATION_LABEL_RU,
+		NULL,
+		CEMU_AMIIBO_LOCATION_INFO_0_RU,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the locations found.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_folder",
+		CEMU_AMIIBO_FOLDER_LABEL_RU,
+		NULL,
+		CEMU_AMIIBO_FOLDER_INFO_0_RU,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the folders found.
+			{ NULL, NULL },
+		},
+		"."
+	},
+	{
+		"cemu_amiibo_group",
+		CEMU_AMIIBO_GROUP_LABEL_RU,
+		NULL,
+		CEMU_AMIIBO_GROUP_INFO_0_RU,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the letters the folder's amiibo start with.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_file",
+		CATEGORY_AMIIBO_LABEL_RU,
+		NULL,
+		CEMU_AMIIBO_FILE_INFO_0_RU,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the .bin files in Amiibo Folder.
+			{ "none", OPTION_VAL_NONE_RU },
+			{ NULL, NULL },
+		},
+		"none"
+	},
+	{
+		"cemu_amiibo_refresh",
+		CEMU_AMIIBO_REFRESH_LABEL_RU,
+		NULL,
+		CEMU_AMIIBO_REFRESH_INFO_0_RU,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap",
+		CEMU_AMIIBO_TAP_LABEL_RU,
+		NULL,
+		CEMU_AMIIBO_TAP_INFO_0_RU,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_hold_time",
+		CEMU_AMIIBO_HOLD_TIME_LABEL_RU,
+		NULL,
+		CEMU_AMIIBO_HOLD_TIME_INFO_0_RU,
+		NULL,
+		"amiibo",
+		{
+			{ "0.5", OPTION_VAL_0_5_RU },
+			{ "1.5", OPTION_VAL_1_5_RU },
+			{ "3", OPTION_VAL_3_RU },
+			{ "5", OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_RU },
+			{ "10", OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_RU },
+			{ "30", OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_RU },
+			{ "until_removed", OPTION_VAL_UNTIL_REMOVED_RU },
+			{ NULL, NULL },
+		},
+		"1.5"
+	},
+	{
+		"cemu_amiibo_owner",
+		CEMU_AMIIBO_OWNER_LABEL_RU,
+		NULL,
+		CEMU_AMIIBO_OWNER_INFO_0_RU,
+		NULL,
+		"amiibo",
+		{
+			{ "account", OPTION_VAL_ACCOUNT_RU },
+			{ "disabled", OPTION_VAL_DISABLED_RU },
+			{ NULL, NULL },
+		},
+		"account"
+	},
+	{
+		"cemu_amiibo_remove",
+		CEMU_AMIIBO_REMOVE_LABEL_RU,
+		NULL,
+		CEMU_AMIIBO_REMOVE_INFO_0_RU,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap_button",
+		CEMU_AMIIBO_TAP_BUTTON_LABEL_RU,
+		NULL,
+		CEMU_AMIIBO_TAP_BUTTON_INFO_0_RU,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "Select + L", OPTION_VAL_SELECT_L_RU },
+			{ "Select + R", OPTION_VAL_SELECT_R_RU },
+			{ "Select + L2", OPTION_VAL_SELECT_L2_RU },
+			{ "Select + R2", OPTION_VAL_SELECT_R2_RU },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
 		"cemu_emulate_skylander_portal",
 		CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_RU,
 		NULL,
@@ -32351,6 +38505,8 @@ struct retro_core_options_v2 options_ru = {
 #define CATEGORY_CORE_INFO_0_SK "Voľby tohto jadra, ktoré samostatný Cemu nemá."
 #define CATEGORY_LOGGING_LABEL_SK "Záznam"
 #define CATEGORY_LOGGING_INFO_0_SK "Dodatočný výstup do záznamu na diagnostiku problémov."
+#define CATEGORY_AMIIBO_LABEL_SK NULL
+#define CATEGORY_AMIIBO_INFO_0_SK "Amiibo pre čítačku NFC ovládača GamePad: výpisy .bin z priečinka system/Cemu/amiibo, karty SD alebo interného úložiska. Tu ich vyberiete a priložíte."
 #define CATEGORY_GRAPHIC_PACKS_LABEL_SK "Grafické balíčky (reštart)"
 #define CATEGORY_GRAPHIC_PACKS_INFO_0_SK "Grafické balíčky načítanej hry a ich predvoľby. Vlastné balíčky alebo upravené kópie vstavaných patria do system/Cemu/customGraphicPacks."
 #define CATEGORY_CHEATS_LABEL_SK "Cheaty (reštart)"
@@ -32489,6 +38645,39 @@ struct retro_core_options_v2 options_ru = {
 #define CEMU_LOG_THREAD_TIME_INFO_0_SK "Raz za sekundu: ako vyťažené bolo vlákno každého emulovaného jadra PowerPC, vlákno GPU a vlákno frontendu, ako podiel jedného jadra hostiteľa. Vlákno blízko 100 % je to, na ktoré pomalá hra čaká."
 #define CEMU_DUMP_SHADERS_LABEL_SK "Ukladať shadery (ladenie)"
 #define CEMU_DUMP_SHADERS_INFO_0_SK "Zapíše zdrojový kód každého shadera, ktorý hra používa, do system/Cemu/dump/shaders, pomenovaný podľa jeho hashov tak, ako sa objavujú v log.txt. Na nahlásenie shadera, ktorý na konkrétnom GPU zlyhá alebo kreslí nesprávne. Spomaľuje kompiláciu shaderov a priečinok rýchlo zapĺňa, preto ho potom znova vypnite."
+#define CEMU_AMIIBO_LOCATION_LABEL_SK "Umiestnenie amiibo"
+#define CEMU_AMIIBO_LOCATION_INFO_0_SK "Zdroj amiibo: priečinok vybraný v Nastavenia > Adresár > Prehliadač súborov (pomocou <Použiť tento adresár>), system/Cemu/amiibo, priečinok s názvom amiibo v koreňovom priečinku interného úložiska alebo karty SD (alebo o úroveň nižšie, napríklad ROMs/amiibo), priečinok vedľa načítanej hry alebo priečinok uvedený v system/Cemu/amiibo_paths.txt."
+#define CEMU_AMIIBO_FOLDER_LABEL_SK "Priečinok amiibo"
+#define CEMU_AMIIBO_FOLDER_INFO_0_SK "Priečinok v umiestnení amiibo alebo jeho koreňový priečinok. Každý podpriečinok, ktorý obsahuje amiibo, sa zobrazuje s celou jeho cestou bez ohľadu na hĺbku (Animal Crossing/Cards/Series 1)."
+#define CEMU_AMIIBO_GROUP_LABEL_SK "Písmeno amiibo"
+#define CEMU_AMIIBO_GROUP_INFO_0_SK "Zobrazí sa, keď priečinok obsahuje viac amiibo, než RetroArch dokáže zobraziť naraz: amiibo sa potom zobrazia podľa začiatočného písmena."
+#define CEMU_AMIIBO_FILE_INFO_0_SK "Amiibo (.bin, 540-bajtový výpis NTAG215), ktoré sa priloží k ovládaču GamePad. Ak ho vyberiete počas hrania, priloží sa okamžite. Hra zapíše svoje údaje späť do súboru tak, ako by ich zapísala do figúrky."
+#define OPTION_VAL_NONE_SK "Žiadne"
+#define CEMU_AMIIBO_REFRESH_LABEL_SK "Obnoviť zoznam amiibo"
+#define CEMU_AMIIBO_REFRESH_INFO_0_SK "Opätovne načíta umiestnenia, priečinky a amiibo pre súbory pridané alebo kartu SD vloženú od načítania hry. Voľba sa sama vypne."
+#define CEMU_AMIIBO_TAP_LABEL_SK "Priložiť amiibo"
+#define CEMU_AMIIBO_TAP_INFO_0_SK "Opätovne priloží vybrané amiibo k ovládaču GamePad, keď si to hra vyžiada. Voľba sa sama vypne."
+#define CEMU_AMIIBO_HOLD_TIME_LABEL_SK "Doba priloženia amiibo"
+#define CEMU_AMIIBO_HOLD_TIME_INFO_0_SK "Určuje, ako dlho zostane priložené amiibo na ovládači GamePad. Samostatné Cemu používa 1,5 sekundy. Niektoré hry vyžadujú krátke priloženie a čakajú na odobratie amiibo (Animal Crossing amiibo Festival: 0,5 sekundy); iné vyžadujú dlhšie priloženie počas čítania a ukladania údajov. Až do odobratia ho ponechá priložené až do použitia možnosti Odobrať amiibo alebo nasledujúceho priloženia."
+#define OPTION_VAL_0_5_SK "0,5 sekundy"
+#define OPTION_VAL_1_5_SK "1,5 sekundy (samostatné Cemu)"
+#define OPTION_VAL_3_SK "3 sekundy"
+#define OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_SK "5 sekúnd"
+#define OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_SK "10 sekúnd"
+#define OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_SK "30 sekúnd"
+#define OPTION_VAL_UNTIL_REMOVED_SK "Až do odobratia"
+#define CEMU_AMIIBO_OWNER_LABEL_SK "Vlastník amiibo bez vlastníka"
+#define CEMU_AMIIBO_OWNER_INFO_0_SK "Výpis amiibo, ktoré nikdy nebolo nastavené, nemá vlastníka. Ak sa ako vlastník vykáže Mii účtu, funguje v hrách, ktoré vytvárajú hráča na základe vlastníka (Animal Crossing amiibo Festival bez neho zostalo na úvodnej obrazovke). Pri vypnutí sa vykáže bez vlastníka, ako v samostatnom Cemu. Do amiibo sa nič nezapíše."
+#define OPTION_VAL_ACCOUNT_SK "Mii účtu"
+#define OPTION_VAL_DISABLED_SK "Žiadny (ako samostatné Cemu)"
+#define CEMU_AMIIBO_REMOVE_LABEL_SK "Odobrať amiibo"
+#define CEMU_AMIIBO_REMOVE_INFO_0_SK "Odoberie amiibo z ovládača GamePad, ako keby ste zdvihli figúrku, v hrách čakajúcich na jeho odobratie. Voľba sa sama vypne."
+#define CEMU_AMIIBO_TAP_BUTTON_LABEL_SK "Tlačidlo na priloženie amiibo"
+#define CEMU_AMIIBO_TAP_BUTTON_INFO_0_SK "Kombinácia tlačidiel na porte 1 na priloženie zvoleného amiibo. Kým ju držíte, hra nezaznamenáva žiadny vstup. Predvolene je vypnutá, pretože samostatné Cemu takú skratku nemá."
+#define OPTION_VAL_SELECT_L_SK NULL
+#define OPTION_VAL_SELECT_R_SK NULL
+#define OPTION_VAL_SELECT_L2_SK NULL
+#define OPTION_VAL_SELECT_R2_SK NULL
 #define CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_SK "Emulovať Skylanders Portal of Power (reštart)"
 #define CEMU_EMULATE_INFINITY_BASE_LABEL_SK "Emulovať Infinity Base (reštart)"
 #define CEMU_EMULATE_DIMENSIONS_TOYPAD_LABEL_SK "Emulovať Dimensions Toy Pad (reštart)"
@@ -32504,6 +38693,7 @@ struct retro_core_option_v2_category option_cats_sk[] = {
 	{ "title_manager", CATEGORY_TITLE_MANAGER_LABEL_SK, CATEGORY_TITLE_MANAGER_INFO_0_SK },
 	{ "core", CATEGORY_CORE_LABEL_SK, CATEGORY_CORE_INFO_0_SK },
 	{ "logging", CATEGORY_LOGGING_LABEL_SK, CATEGORY_LOGGING_INFO_0_SK },
+	{ "amiibo", CATEGORY_AMIIBO_LABEL_SK, CATEGORY_AMIIBO_INFO_0_SK },
 	{ "graphic_packs", CATEGORY_GRAPHIC_PACKS_LABEL_SK, CATEGORY_GRAPHIC_PACKS_INFO_0_SK },
 	{ "cheats", CATEGORY_CHEATS_LABEL_SK, CATEGORY_CHEATS_INFO_0_SK },
 	{ NULL, NULL, NULL },
@@ -33239,6 +39429,151 @@ struct retro_core_option_v2_definition option_defs_sk[] = {
 		"disabled"
 	},
 	{
+		"cemu_amiibo_location",
+		CEMU_AMIIBO_LOCATION_LABEL_SK,
+		NULL,
+		CEMU_AMIIBO_LOCATION_INFO_0_SK,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the locations found.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_folder",
+		CEMU_AMIIBO_FOLDER_LABEL_SK,
+		NULL,
+		CEMU_AMIIBO_FOLDER_INFO_0_SK,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the folders found.
+			{ NULL, NULL },
+		},
+		"."
+	},
+	{
+		"cemu_amiibo_group",
+		CEMU_AMIIBO_GROUP_LABEL_SK,
+		NULL,
+		CEMU_AMIIBO_GROUP_INFO_0_SK,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the letters the folder's amiibo start with.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_file",
+		CATEGORY_AMIIBO_LABEL_SK,
+		NULL,
+		CEMU_AMIIBO_FILE_INFO_0_SK,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the .bin files in Amiibo Folder.
+			{ "none", OPTION_VAL_NONE_SK },
+			{ NULL, NULL },
+		},
+		"none"
+	},
+	{
+		"cemu_amiibo_refresh",
+		CEMU_AMIIBO_REFRESH_LABEL_SK,
+		NULL,
+		CEMU_AMIIBO_REFRESH_INFO_0_SK,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap",
+		CEMU_AMIIBO_TAP_LABEL_SK,
+		NULL,
+		CEMU_AMIIBO_TAP_INFO_0_SK,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_hold_time",
+		CEMU_AMIIBO_HOLD_TIME_LABEL_SK,
+		NULL,
+		CEMU_AMIIBO_HOLD_TIME_INFO_0_SK,
+		NULL,
+		"amiibo",
+		{
+			{ "0.5", OPTION_VAL_0_5_SK },
+			{ "1.5", OPTION_VAL_1_5_SK },
+			{ "3", OPTION_VAL_3_SK },
+			{ "5", OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_SK },
+			{ "10", OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_SK },
+			{ "30", OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_SK },
+			{ "until_removed", OPTION_VAL_UNTIL_REMOVED_SK },
+			{ NULL, NULL },
+		},
+		"1.5"
+	},
+	{
+		"cemu_amiibo_owner",
+		CEMU_AMIIBO_OWNER_LABEL_SK,
+		NULL,
+		CEMU_AMIIBO_OWNER_INFO_0_SK,
+		NULL,
+		"amiibo",
+		{
+			{ "account", OPTION_VAL_ACCOUNT_SK },
+			{ "disabled", OPTION_VAL_DISABLED_SK },
+			{ NULL, NULL },
+		},
+		"account"
+	},
+	{
+		"cemu_amiibo_remove",
+		CEMU_AMIIBO_REMOVE_LABEL_SK,
+		NULL,
+		CEMU_AMIIBO_REMOVE_INFO_0_SK,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap_button",
+		CEMU_AMIIBO_TAP_BUTTON_LABEL_SK,
+		NULL,
+		CEMU_AMIIBO_TAP_BUTTON_INFO_0_SK,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "Select + L", OPTION_VAL_SELECT_L_SK },
+			{ "Select + R", OPTION_VAL_SELECT_R_SK },
+			{ "Select + L2", OPTION_VAL_SELECT_L2_SK },
+			{ "Select + R2", OPTION_VAL_SELECT_R2_SK },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
 		"cemu_emulate_skylander_portal",
 		CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_SK,
 		NULL,
@@ -33301,6 +39636,8 @@ struct retro_core_options_v2 options_sk = {
 #define CATEGORY_CORE_INFO_0_SR NULL
 #define CATEGORY_LOGGING_LABEL_SR "Beleženje"
 #define CATEGORY_LOGGING_INFO_0_SR NULL
+#define CATEGORY_AMIIBO_LABEL_SR NULL
+#define CATEGORY_AMIIBO_INFO_0_SR NULL
 #define CATEGORY_GRAPHIC_PACKS_LABEL_SR NULL
 #define CATEGORY_GRAPHIC_PACKS_INFO_0_SR NULL
 #define CATEGORY_CHEATS_LABEL_SR NULL
@@ -33439,6 +39776,39 @@ struct retro_core_options_v2 options_sk = {
 #define CEMU_LOG_THREAD_TIME_INFO_0_SR NULL
 #define CEMU_DUMP_SHADERS_LABEL_SR NULL
 #define CEMU_DUMP_SHADERS_INFO_0_SR NULL
+#define CEMU_AMIIBO_LOCATION_LABEL_SR NULL
+#define CEMU_AMIIBO_LOCATION_INFO_0_SR NULL
+#define CEMU_AMIIBO_FOLDER_LABEL_SR NULL
+#define CEMU_AMIIBO_FOLDER_INFO_0_SR NULL
+#define CEMU_AMIIBO_GROUP_LABEL_SR NULL
+#define CEMU_AMIIBO_GROUP_INFO_0_SR NULL
+#define CEMU_AMIIBO_FILE_INFO_0_SR NULL
+#define OPTION_VAL_NONE_SR NULL
+#define CEMU_AMIIBO_REFRESH_LABEL_SR NULL
+#define CEMU_AMIIBO_REFRESH_INFO_0_SR NULL
+#define CEMU_AMIIBO_TAP_LABEL_SR NULL
+#define CEMU_AMIIBO_TAP_INFO_0_SR NULL
+#define CEMU_AMIIBO_HOLD_TIME_LABEL_SR NULL
+#define CEMU_AMIIBO_HOLD_TIME_INFO_0_SR NULL
+#define OPTION_VAL_0_5_SR NULL
+#define OPTION_VAL_1_5_SR NULL
+#define OPTION_VAL_3_SR NULL
+#define OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_SR NULL
+#define OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_SR NULL
+#define OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_SR NULL
+#define OPTION_VAL_UNTIL_REMOVED_SR NULL
+#define CEMU_AMIIBO_OWNER_LABEL_SR NULL
+#define CEMU_AMIIBO_OWNER_INFO_0_SR NULL
+#define OPTION_VAL_ACCOUNT_SR NULL
+#define OPTION_VAL_DISABLED_SR NULL
+#define CEMU_AMIIBO_REMOVE_LABEL_SR NULL
+#define CEMU_AMIIBO_REMOVE_INFO_0_SR NULL
+#define CEMU_AMIIBO_TAP_BUTTON_LABEL_SR NULL
+#define CEMU_AMIIBO_TAP_BUTTON_INFO_0_SR NULL
+#define OPTION_VAL_SELECT_L_SR NULL
+#define OPTION_VAL_SELECT_R_SR NULL
+#define OPTION_VAL_SELECT_L2_SR NULL
+#define OPTION_VAL_SELECT_R2_SR NULL
 #define CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_SR NULL
 #define CEMU_EMULATE_INFINITY_BASE_LABEL_SR NULL
 #define CEMU_EMULATE_DIMENSIONS_TOYPAD_LABEL_SR NULL
@@ -33454,6 +39824,7 @@ struct retro_core_option_v2_category option_cats_sr[] = {
 	{ "title_manager", CATEGORY_TITLE_MANAGER_LABEL_SR, CATEGORY_TITLE_MANAGER_INFO_0_SR },
 	{ "core", CATEGORY_CORE_LABEL_SR, CATEGORY_CORE_INFO_0_SR },
 	{ "logging", CATEGORY_LOGGING_LABEL_SR, CATEGORY_LOGGING_INFO_0_SR },
+	{ "amiibo", CATEGORY_AMIIBO_LABEL_SR, CATEGORY_AMIIBO_INFO_0_SR },
 	{ "graphic_packs", CATEGORY_GRAPHIC_PACKS_LABEL_SR, CATEGORY_GRAPHIC_PACKS_INFO_0_SR },
 	{ "cheats", CATEGORY_CHEATS_LABEL_SR, CATEGORY_CHEATS_INFO_0_SR },
 	{ NULL, NULL, NULL },
@@ -34189,6 +40560,151 @@ struct retro_core_option_v2_definition option_defs_sr[] = {
 		"disabled"
 	},
 	{
+		"cemu_amiibo_location",
+		CEMU_AMIIBO_LOCATION_LABEL_SR,
+		NULL,
+		CEMU_AMIIBO_LOCATION_INFO_0_SR,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the locations found.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_folder",
+		CEMU_AMIIBO_FOLDER_LABEL_SR,
+		NULL,
+		CEMU_AMIIBO_FOLDER_INFO_0_SR,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the folders found.
+			{ NULL, NULL },
+		},
+		"."
+	},
+	{
+		"cemu_amiibo_group",
+		CEMU_AMIIBO_GROUP_LABEL_SR,
+		NULL,
+		CEMU_AMIIBO_GROUP_INFO_0_SR,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the letters the folder's amiibo start with.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_file",
+		CATEGORY_AMIIBO_LABEL_SR,
+		NULL,
+		CEMU_AMIIBO_FILE_INFO_0_SR,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the .bin files in Amiibo Folder.
+			{ "none", OPTION_VAL_NONE_SR },
+			{ NULL, NULL },
+		},
+		"none"
+	},
+	{
+		"cemu_amiibo_refresh",
+		CEMU_AMIIBO_REFRESH_LABEL_SR,
+		NULL,
+		CEMU_AMIIBO_REFRESH_INFO_0_SR,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap",
+		CEMU_AMIIBO_TAP_LABEL_SR,
+		NULL,
+		CEMU_AMIIBO_TAP_INFO_0_SR,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_hold_time",
+		CEMU_AMIIBO_HOLD_TIME_LABEL_SR,
+		NULL,
+		CEMU_AMIIBO_HOLD_TIME_INFO_0_SR,
+		NULL,
+		"amiibo",
+		{
+			{ "0.5", OPTION_VAL_0_5_SR },
+			{ "1.5", OPTION_VAL_1_5_SR },
+			{ "3", OPTION_VAL_3_SR },
+			{ "5", OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_SR },
+			{ "10", OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_SR },
+			{ "30", OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_SR },
+			{ "until_removed", OPTION_VAL_UNTIL_REMOVED_SR },
+			{ NULL, NULL },
+		},
+		"1.5"
+	},
+	{
+		"cemu_amiibo_owner",
+		CEMU_AMIIBO_OWNER_LABEL_SR,
+		NULL,
+		CEMU_AMIIBO_OWNER_INFO_0_SR,
+		NULL,
+		"amiibo",
+		{
+			{ "account", OPTION_VAL_ACCOUNT_SR },
+			{ "disabled", OPTION_VAL_DISABLED_SR },
+			{ NULL, NULL },
+		},
+		"account"
+	},
+	{
+		"cemu_amiibo_remove",
+		CEMU_AMIIBO_REMOVE_LABEL_SR,
+		NULL,
+		CEMU_AMIIBO_REMOVE_INFO_0_SR,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap_button",
+		CEMU_AMIIBO_TAP_BUTTON_LABEL_SR,
+		NULL,
+		CEMU_AMIIBO_TAP_BUTTON_INFO_0_SR,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "Select + L", OPTION_VAL_SELECT_L_SR },
+			{ "Select + R", OPTION_VAL_SELECT_R_SR },
+			{ "Select + L2", OPTION_VAL_SELECT_L2_SR },
+			{ "Select + R2", OPTION_VAL_SELECT_R2_SR },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
 		"cemu_emulate_skylander_portal",
 		CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_SR,
 		NULL,
@@ -34251,6 +40767,8 @@ struct retro_core_options_v2 options_sr = {
 #define CATEGORY_CORE_INFO_0_SV "Alternativ för denna kärna som fristående Cemu saknar."
 #define CATEGORY_LOGGING_LABEL_SV "Loggning"
 #define CATEGORY_LOGGING_INFO_0_SV "Extra loggutdata för att felsöka problem."
+#define CATEGORY_AMIIBO_LABEL_SV NULL
+#define CATEGORY_AMIIBO_INFO_0_SV NULL
 #define CATEGORY_GRAPHIC_PACKS_LABEL_SV "Grafikpaket (starta om)"
 #define CATEGORY_GRAPHIC_PACKS_INFO_0_SV "Det inlästa spelets grafikpaket och deras förinställningar. Egna paket eller ändrade kopior av de inbyggda placeras i system/Cemu/customGraphicPacks."
 #define CATEGORY_CHEATS_LABEL_SV "Fusk (starta om)"
@@ -34389,6 +40907,39 @@ struct retro_core_options_v2 options_sr = {
 #define CEMU_LOG_THREAD_TIME_INFO_0_SV "En gång per sekund: hur upptagen varje emulerad PowerPC-kärnas tråd, GPU-tråden och gränssnittets tråd var, som andel av en värdkärna. En tråd nära 100 % är den som ett långsamt spel väntar på."
 #define CEMU_DUMP_SHADERS_LABEL_SV "Spara shaderprogram (felsökning)"
 #define CEMU_DUMP_SHADERS_INFO_0_SV "Skriver källkoden för varje shaderprogram som spelet använder till system/Cemu/dump/shaders, namngiven efter dess hashar så som de visas i log.txt. Används för att rapportera ett shaderprogram som misslyckas eller ritas fel på en viss GPU. Det gör shaderkompilering långsammare och fyller katalogen snabbt, så stäng av funktionen igen efteråt."
+#define CEMU_AMIIBO_LOCATION_LABEL_SV NULL
+#define CEMU_AMIIBO_LOCATION_INFO_0_SV NULL
+#define CEMU_AMIIBO_FOLDER_LABEL_SV NULL
+#define CEMU_AMIIBO_FOLDER_INFO_0_SV NULL
+#define CEMU_AMIIBO_GROUP_LABEL_SV NULL
+#define CEMU_AMIIBO_GROUP_INFO_0_SV NULL
+#define CEMU_AMIIBO_FILE_INFO_0_SV NULL
+#define OPTION_VAL_NONE_SV "Ingen"
+#define CEMU_AMIIBO_REFRESH_LABEL_SV NULL
+#define CEMU_AMIIBO_REFRESH_INFO_0_SV NULL
+#define CEMU_AMIIBO_TAP_LABEL_SV NULL
+#define CEMU_AMIIBO_TAP_INFO_0_SV NULL
+#define CEMU_AMIIBO_HOLD_TIME_LABEL_SV NULL
+#define CEMU_AMIIBO_HOLD_TIME_INFO_0_SV NULL
+#define OPTION_VAL_0_5_SV NULL
+#define OPTION_VAL_1_5_SV NULL
+#define OPTION_VAL_3_SV NULL
+#define OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_SV "5 sekunder"
+#define OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_SV "10 sekunder"
+#define OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_SV NULL
+#define OPTION_VAL_UNTIL_REMOVED_SV NULL
+#define CEMU_AMIIBO_OWNER_LABEL_SV NULL
+#define CEMU_AMIIBO_OWNER_INFO_0_SV NULL
+#define OPTION_VAL_ACCOUNT_SV NULL
+#define OPTION_VAL_DISABLED_SV NULL
+#define CEMU_AMIIBO_REMOVE_LABEL_SV NULL
+#define CEMU_AMIIBO_REMOVE_INFO_0_SV NULL
+#define CEMU_AMIIBO_TAP_BUTTON_LABEL_SV NULL
+#define CEMU_AMIIBO_TAP_BUTTON_INFO_0_SV NULL
+#define OPTION_VAL_SELECT_L_SV NULL
+#define OPTION_VAL_SELECT_R_SV NULL
+#define OPTION_VAL_SELECT_L2_SV NULL
+#define OPTION_VAL_SELECT_R2_SV NULL
 #define CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_SV "Emulera Skylanders Portal of Power (starta om)"
 #define CEMU_EMULATE_INFINITY_BASE_LABEL_SV "Emulera Infinity Base (starta om)"
 #define CEMU_EMULATE_DIMENSIONS_TOYPAD_LABEL_SV "Emulera Dimensions Toy Pad (starta om)"
@@ -34404,6 +40955,7 @@ struct retro_core_option_v2_category option_cats_sv[] = {
 	{ "title_manager", CATEGORY_TITLE_MANAGER_LABEL_SV, CATEGORY_TITLE_MANAGER_INFO_0_SV },
 	{ "core", CATEGORY_CORE_LABEL_SV, CATEGORY_CORE_INFO_0_SV },
 	{ "logging", CATEGORY_LOGGING_LABEL_SV, CATEGORY_LOGGING_INFO_0_SV },
+	{ "amiibo", CATEGORY_AMIIBO_LABEL_SV, CATEGORY_AMIIBO_INFO_0_SV },
 	{ "graphic_packs", CATEGORY_GRAPHIC_PACKS_LABEL_SV, CATEGORY_GRAPHIC_PACKS_INFO_0_SV },
 	{ "cheats", CATEGORY_CHEATS_LABEL_SV, CATEGORY_CHEATS_INFO_0_SV },
 	{ NULL, NULL, NULL },
@@ -35139,6 +41691,151 @@ struct retro_core_option_v2_definition option_defs_sv[] = {
 		"disabled"
 	},
 	{
+		"cemu_amiibo_location",
+		CEMU_AMIIBO_LOCATION_LABEL_SV,
+		NULL,
+		CEMU_AMIIBO_LOCATION_INFO_0_SV,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the locations found.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_folder",
+		CEMU_AMIIBO_FOLDER_LABEL_SV,
+		NULL,
+		CEMU_AMIIBO_FOLDER_INFO_0_SV,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the folders found.
+			{ NULL, NULL },
+		},
+		"."
+	},
+	{
+		"cemu_amiibo_group",
+		CEMU_AMIIBO_GROUP_LABEL_SV,
+		NULL,
+		CEMU_AMIIBO_GROUP_INFO_0_SV,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the letters the folder's amiibo start with.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_file",
+		CATEGORY_AMIIBO_LABEL_SV,
+		NULL,
+		CEMU_AMIIBO_FILE_INFO_0_SV,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the .bin files in Amiibo Folder.
+			{ "none", OPTION_VAL_NONE_SV },
+			{ NULL, NULL },
+		},
+		"none"
+	},
+	{
+		"cemu_amiibo_refresh",
+		CEMU_AMIIBO_REFRESH_LABEL_SV,
+		NULL,
+		CEMU_AMIIBO_REFRESH_INFO_0_SV,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap",
+		CEMU_AMIIBO_TAP_LABEL_SV,
+		NULL,
+		CEMU_AMIIBO_TAP_INFO_0_SV,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_hold_time",
+		CEMU_AMIIBO_HOLD_TIME_LABEL_SV,
+		NULL,
+		CEMU_AMIIBO_HOLD_TIME_INFO_0_SV,
+		NULL,
+		"amiibo",
+		{
+			{ "0.5", OPTION_VAL_0_5_SV },
+			{ "1.5", OPTION_VAL_1_5_SV },
+			{ "3", OPTION_VAL_3_SV },
+			{ "5", OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_SV },
+			{ "10", OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_SV },
+			{ "30", OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_SV },
+			{ "until_removed", OPTION_VAL_UNTIL_REMOVED_SV },
+			{ NULL, NULL },
+		},
+		"1.5"
+	},
+	{
+		"cemu_amiibo_owner",
+		CEMU_AMIIBO_OWNER_LABEL_SV,
+		NULL,
+		CEMU_AMIIBO_OWNER_INFO_0_SV,
+		NULL,
+		"amiibo",
+		{
+			{ "account", OPTION_VAL_ACCOUNT_SV },
+			{ "disabled", OPTION_VAL_DISABLED_SV },
+			{ NULL, NULL },
+		},
+		"account"
+	},
+	{
+		"cemu_amiibo_remove",
+		CEMU_AMIIBO_REMOVE_LABEL_SV,
+		NULL,
+		CEMU_AMIIBO_REMOVE_INFO_0_SV,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap_button",
+		CEMU_AMIIBO_TAP_BUTTON_LABEL_SV,
+		NULL,
+		CEMU_AMIIBO_TAP_BUTTON_INFO_0_SV,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "Select + L", OPTION_VAL_SELECT_L_SV },
+			{ "Select + R", OPTION_VAL_SELECT_R_SV },
+			{ "Select + L2", OPTION_VAL_SELECT_L2_SV },
+			{ "Select + R2", OPTION_VAL_SELECT_R2_SV },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
 		"cemu_emulate_skylander_portal",
 		CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_SV,
 		NULL,
@@ -35201,6 +41898,8 @@ struct retro_core_options_v2 options_sv = {
 #define CATEGORY_CORE_INFO_0_TH NULL
 #define CATEGORY_LOGGING_LABEL_TH "การบันทึกข้อมูล"
 #define CATEGORY_LOGGING_INFO_0_TH NULL
+#define CATEGORY_AMIIBO_LABEL_TH NULL
+#define CATEGORY_AMIIBO_INFO_0_TH NULL
 #define CATEGORY_GRAPHIC_PACKS_LABEL_TH NULL
 #define CATEGORY_GRAPHIC_PACKS_INFO_0_TH NULL
 #define CATEGORY_CHEATS_LABEL_TH NULL
@@ -35339,6 +42038,39 @@ struct retro_core_options_v2 options_sv = {
 #define CEMU_LOG_THREAD_TIME_INFO_0_TH NULL
 #define CEMU_DUMP_SHADERS_LABEL_TH NULL
 #define CEMU_DUMP_SHADERS_INFO_0_TH NULL
+#define CEMU_AMIIBO_LOCATION_LABEL_TH NULL
+#define CEMU_AMIIBO_LOCATION_INFO_0_TH NULL
+#define CEMU_AMIIBO_FOLDER_LABEL_TH NULL
+#define CEMU_AMIIBO_FOLDER_INFO_0_TH NULL
+#define CEMU_AMIIBO_GROUP_LABEL_TH NULL
+#define CEMU_AMIIBO_GROUP_INFO_0_TH NULL
+#define CEMU_AMIIBO_FILE_INFO_0_TH NULL
+#define OPTION_VAL_NONE_TH "ไม่แชร์อินพุต"
+#define CEMU_AMIIBO_REFRESH_LABEL_TH NULL
+#define CEMU_AMIIBO_REFRESH_INFO_0_TH NULL
+#define CEMU_AMIIBO_TAP_LABEL_TH NULL
+#define CEMU_AMIIBO_TAP_INFO_0_TH NULL
+#define CEMU_AMIIBO_HOLD_TIME_LABEL_TH NULL
+#define CEMU_AMIIBO_HOLD_TIME_INFO_0_TH NULL
+#define OPTION_VAL_0_5_TH NULL
+#define OPTION_VAL_1_5_TH NULL
+#define OPTION_VAL_3_TH NULL
+#define OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_TH NULL
+#define OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_TH NULL
+#define OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_TH NULL
+#define OPTION_VAL_UNTIL_REMOVED_TH NULL
+#define CEMU_AMIIBO_OWNER_LABEL_TH NULL
+#define CEMU_AMIIBO_OWNER_INFO_0_TH NULL
+#define OPTION_VAL_ACCOUNT_TH NULL
+#define OPTION_VAL_DISABLED_TH NULL
+#define CEMU_AMIIBO_REMOVE_LABEL_TH NULL
+#define CEMU_AMIIBO_REMOVE_INFO_0_TH NULL
+#define CEMU_AMIIBO_TAP_BUTTON_LABEL_TH NULL
+#define CEMU_AMIIBO_TAP_BUTTON_INFO_0_TH NULL
+#define OPTION_VAL_SELECT_L_TH NULL
+#define OPTION_VAL_SELECT_R_TH NULL
+#define OPTION_VAL_SELECT_L2_TH NULL
+#define OPTION_VAL_SELECT_R2_TH NULL
 #define CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_TH NULL
 #define CEMU_EMULATE_INFINITY_BASE_LABEL_TH NULL
 #define CEMU_EMULATE_DIMENSIONS_TOYPAD_LABEL_TH NULL
@@ -35354,6 +42086,7 @@ struct retro_core_option_v2_category option_cats_th[] = {
 	{ "title_manager", CATEGORY_TITLE_MANAGER_LABEL_TH, CATEGORY_TITLE_MANAGER_INFO_0_TH },
 	{ "core", CATEGORY_CORE_LABEL_TH, CATEGORY_CORE_INFO_0_TH },
 	{ "logging", CATEGORY_LOGGING_LABEL_TH, CATEGORY_LOGGING_INFO_0_TH },
+	{ "amiibo", CATEGORY_AMIIBO_LABEL_TH, CATEGORY_AMIIBO_INFO_0_TH },
 	{ "graphic_packs", CATEGORY_GRAPHIC_PACKS_LABEL_TH, CATEGORY_GRAPHIC_PACKS_INFO_0_TH },
 	{ "cheats", CATEGORY_CHEATS_LABEL_TH, CATEGORY_CHEATS_INFO_0_TH },
 	{ NULL, NULL, NULL },
@@ -36089,6 +42822,151 @@ struct retro_core_option_v2_definition option_defs_th[] = {
 		"disabled"
 	},
 	{
+		"cemu_amiibo_location",
+		CEMU_AMIIBO_LOCATION_LABEL_TH,
+		NULL,
+		CEMU_AMIIBO_LOCATION_INFO_0_TH,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the locations found.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_folder",
+		CEMU_AMIIBO_FOLDER_LABEL_TH,
+		NULL,
+		CEMU_AMIIBO_FOLDER_INFO_0_TH,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the folders found.
+			{ NULL, NULL },
+		},
+		"."
+	},
+	{
+		"cemu_amiibo_group",
+		CEMU_AMIIBO_GROUP_LABEL_TH,
+		NULL,
+		CEMU_AMIIBO_GROUP_INFO_0_TH,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the letters the folder's amiibo start with.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_file",
+		CATEGORY_AMIIBO_LABEL_TH,
+		NULL,
+		CEMU_AMIIBO_FILE_INFO_0_TH,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the .bin files in Amiibo Folder.
+			{ "none", OPTION_VAL_NONE_TH },
+			{ NULL, NULL },
+		},
+		"none"
+	},
+	{
+		"cemu_amiibo_refresh",
+		CEMU_AMIIBO_REFRESH_LABEL_TH,
+		NULL,
+		CEMU_AMIIBO_REFRESH_INFO_0_TH,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap",
+		CEMU_AMIIBO_TAP_LABEL_TH,
+		NULL,
+		CEMU_AMIIBO_TAP_INFO_0_TH,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_hold_time",
+		CEMU_AMIIBO_HOLD_TIME_LABEL_TH,
+		NULL,
+		CEMU_AMIIBO_HOLD_TIME_INFO_0_TH,
+		NULL,
+		"amiibo",
+		{
+			{ "0.5", OPTION_VAL_0_5_TH },
+			{ "1.5", OPTION_VAL_1_5_TH },
+			{ "3", OPTION_VAL_3_TH },
+			{ "5", OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_TH },
+			{ "10", OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_TH },
+			{ "30", OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_TH },
+			{ "until_removed", OPTION_VAL_UNTIL_REMOVED_TH },
+			{ NULL, NULL },
+		},
+		"1.5"
+	},
+	{
+		"cemu_amiibo_owner",
+		CEMU_AMIIBO_OWNER_LABEL_TH,
+		NULL,
+		CEMU_AMIIBO_OWNER_INFO_0_TH,
+		NULL,
+		"amiibo",
+		{
+			{ "account", OPTION_VAL_ACCOUNT_TH },
+			{ "disabled", OPTION_VAL_DISABLED_TH },
+			{ NULL, NULL },
+		},
+		"account"
+	},
+	{
+		"cemu_amiibo_remove",
+		CEMU_AMIIBO_REMOVE_LABEL_TH,
+		NULL,
+		CEMU_AMIIBO_REMOVE_INFO_0_TH,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap_button",
+		CEMU_AMIIBO_TAP_BUTTON_LABEL_TH,
+		NULL,
+		CEMU_AMIIBO_TAP_BUTTON_INFO_0_TH,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "Select + L", OPTION_VAL_SELECT_L_TH },
+			{ "Select + R", OPTION_VAL_SELECT_R_TH },
+			{ "Select + L2", OPTION_VAL_SELECT_L2_TH },
+			{ "Select + R2", OPTION_VAL_SELECT_R2_TH },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
 		"cemu_emulate_skylander_portal",
 		CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_TH,
 		NULL,
@@ -36151,6 +43029,8 @@ struct retro_core_options_v2 options_th = {
 #define CATEGORY_CORE_INFO_0_TR NULL
 #define CATEGORY_LOGGING_LABEL_TR "Günlükler"
 #define CATEGORY_LOGGING_INFO_0_TR NULL
+#define CATEGORY_AMIIBO_LABEL_TR NULL
+#define CATEGORY_AMIIBO_INFO_0_TR NULL
 #define CATEGORY_GRAPHIC_PACKS_LABEL_TR NULL
 #define CATEGORY_GRAPHIC_PACKS_INFO_0_TR NULL
 #define CATEGORY_CHEATS_LABEL_TR NULL
@@ -36289,6 +43169,39 @@ struct retro_core_options_v2 options_th = {
 #define CEMU_LOG_THREAD_TIME_INFO_0_TR NULL
 #define CEMU_DUMP_SHADERS_LABEL_TR NULL
 #define CEMU_DUMP_SHADERS_INFO_0_TR NULL
+#define CEMU_AMIIBO_LOCATION_LABEL_TR NULL
+#define CEMU_AMIIBO_LOCATION_INFO_0_TR NULL
+#define CEMU_AMIIBO_FOLDER_LABEL_TR NULL
+#define CEMU_AMIIBO_FOLDER_INFO_0_TR NULL
+#define CEMU_AMIIBO_GROUP_LABEL_TR NULL
+#define CEMU_AMIIBO_GROUP_INFO_0_TR NULL
+#define CEMU_AMIIBO_FILE_INFO_0_TR NULL
+#define OPTION_VAL_NONE_TR "Yok"
+#define CEMU_AMIIBO_REFRESH_LABEL_TR NULL
+#define CEMU_AMIIBO_REFRESH_INFO_0_TR NULL
+#define CEMU_AMIIBO_TAP_LABEL_TR NULL
+#define CEMU_AMIIBO_TAP_INFO_0_TR NULL
+#define CEMU_AMIIBO_HOLD_TIME_LABEL_TR NULL
+#define CEMU_AMIIBO_HOLD_TIME_INFO_0_TR NULL
+#define OPTION_VAL_0_5_TR NULL
+#define OPTION_VAL_1_5_TR NULL
+#define OPTION_VAL_3_TR NULL
+#define OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_TR NULL
+#define OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_TR NULL
+#define OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_TR NULL
+#define OPTION_VAL_UNTIL_REMOVED_TR NULL
+#define CEMU_AMIIBO_OWNER_LABEL_TR NULL
+#define CEMU_AMIIBO_OWNER_INFO_0_TR NULL
+#define OPTION_VAL_ACCOUNT_TR NULL
+#define OPTION_VAL_DISABLED_TR NULL
+#define CEMU_AMIIBO_REMOVE_LABEL_TR NULL
+#define CEMU_AMIIBO_REMOVE_INFO_0_TR NULL
+#define CEMU_AMIIBO_TAP_BUTTON_LABEL_TR NULL
+#define CEMU_AMIIBO_TAP_BUTTON_INFO_0_TR NULL
+#define OPTION_VAL_SELECT_L_TR NULL
+#define OPTION_VAL_SELECT_R_TR NULL
+#define OPTION_VAL_SELECT_L2_TR NULL
+#define OPTION_VAL_SELECT_R2_TR NULL
 #define CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_TR NULL
 #define CEMU_EMULATE_INFINITY_BASE_LABEL_TR NULL
 #define CEMU_EMULATE_DIMENSIONS_TOYPAD_LABEL_TR NULL
@@ -36304,6 +43217,7 @@ struct retro_core_option_v2_category option_cats_tr[] = {
 	{ "title_manager", CATEGORY_TITLE_MANAGER_LABEL_TR, CATEGORY_TITLE_MANAGER_INFO_0_TR },
 	{ "core", CATEGORY_CORE_LABEL_TR, CATEGORY_CORE_INFO_0_TR },
 	{ "logging", CATEGORY_LOGGING_LABEL_TR, CATEGORY_LOGGING_INFO_0_TR },
+	{ "amiibo", CATEGORY_AMIIBO_LABEL_TR, CATEGORY_AMIIBO_INFO_0_TR },
 	{ "graphic_packs", CATEGORY_GRAPHIC_PACKS_LABEL_TR, CATEGORY_GRAPHIC_PACKS_INFO_0_TR },
 	{ "cheats", CATEGORY_CHEATS_LABEL_TR, CATEGORY_CHEATS_INFO_0_TR },
 	{ NULL, NULL, NULL },
@@ -37039,6 +43953,151 @@ struct retro_core_option_v2_definition option_defs_tr[] = {
 		"disabled"
 	},
 	{
+		"cemu_amiibo_location",
+		CEMU_AMIIBO_LOCATION_LABEL_TR,
+		NULL,
+		CEMU_AMIIBO_LOCATION_INFO_0_TR,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the locations found.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_folder",
+		CEMU_AMIIBO_FOLDER_LABEL_TR,
+		NULL,
+		CEMU_AMIIBO_FOLDER_INFO_0_TR,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the folders found.
+			{ NULL, NULL },
+		},
+		"."
+	},
+	{
+		"cemu_amiibo_group",
+		CEMU_AMIIBO_GROUP_LABEL_TR,
+		NULL,
+		CEMU_AMIIBO_GROUP_INFO_0_TR,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the letters the folder's amiibo start with.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_file",
+		CATEGORY_AMIIBO_LABEL_TR,
+		NULL,
+		CEMU_AMIIBO_FILE_INFO_0_TR,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the .bin files in Amiibo Folder.
+			{ "none", OPTION_VAL_NONE_TR },
+			{ NULL, NULL },
+		},
+		"none"
+	},
+	{
+		"cemu_amiibo_refresh",
+		CEMU_AMIIBO_REFRESH_LABEL_TR,
+		NULL,
+		CEMU_AMIIBO_REFRESH_INFO_0_TR,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap",
+		CEMU_AMIIBO_TAP_LABEL_TR,
+		NULL,
+		CEMU_AMIIBO_TAP_INFO_0_TR,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_hold_time",
+		CEMU_AMIIBO_HOLD_TIME_LABEL_TR,
+		NULL,
+		CEMU_AMIIBO_HOLD_TIME_INFO_0_TR,
+		NULL,
+		"amiibo",
+		{
+			{ "0.5", OPTION_VAL_0_5_TR },
+			{ "1.5", OPTION_VAL_1_5_TR },
+			{ "3", OPTION_VAL_3_TR },
+			{ "5", OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_TR },
+			{ "10", OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_TR },
+			{ "30", OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_TR },
+			{ "until_removed", OPTION_VAL_UNTIL_REMOVED_TR },
+			{ NULL, NULL },
+		},
+		"1.5"
+	},
+	{
+		"cemu_amiibo_owner",
+		CEMU_AMIIBO_OWNER_LABEL_TR,
+		NULL,
+		CEMU_AMIIBO_OWNER_INFO_0_TR,
+		NULL,
+		"amiibo",
+		{
+			{ "account", OPTION_VAL_ACCOUNT_TR },
+			{ "disabled", OPTION_VAL_DISABLED_TR },
+			{ NULL, NULL },
+		},
+		"account"
+	},
+	{
+		"cemu_amiibo_remove",
+		CEMU_AMIIBO_REMOVE_LABEL_TR,
+		NULL,
+		CEMU_AMIIBO_REMOVE_INFO_0_TR,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap_button",
+		CEMU_AMIIBO_TAP_BUTTON_LABEL_TR,
+		NULL,
+		CEMU_AMIIBO_TAP_BUTTON_INFO_0_TR,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "Select + L", OPTION_VAL_SELECT_L_TR },
+			{ "Select + R", OPTION_VAL_SELECT_R_TR },
+			{ "Select + L2", OPTION_VAL_SELECT_L2_TR },
+			{ "Select + R2", OPTION_VAL_SELECT_R2_TR },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
 		"cemu_emulate_skylander_portal",
 		CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_TR,
 		NULL,
@@ -37101,6 +44160,8 @@ struct retro_core_options_v2 options_tr = {
 #define CATEGORY_CORE_INFO_0_TT NULL
 #define CATEGORY_LOGGING_LABEL_TT NULL
 #define CATEGORY_LOGGING_INFO_0_TT NULL
+#define CATEGORY_AMIIBO_LABEL_TT NULL
+#define CATEGORY_AMIIBO_INFO_0_TT NULL
 #define CATEGORY_GRAPHIC_PACKS_LABEL_TT NULL
 #define CATEGORY_GRAPHIC_PACKS_INFO_0_TT NULL
 #define CATEGORY_CHEATS_LABEL_TT NULL
@@ -37239,6 +44300,39 @@ struct retro_core_options_v2 options_tr = {
 #define CEMU_LOG_THREAD_TIME_INFO_0_TT NULL
 #define CEMU_DUMP_SHADERS_LABEL_TT NULL
 #define CEMU_DUMP_SHADERS_INFO_0_TT NULL
+#define CEMU_AMIIBO_LOCATION_LABEL_TT NULL
+#define CEMU_AMIIBO_LOCATION_INFO_0_TT NULL
+#define CEMU_AMIIBO_FOLDER_LABEL_TT NULL
+#define CEMU_AMIIBO_FOLDER_INFO_0_TT NULL
+#define CEMU_AMIIBO_GROUP_LABEL_TT NULL
+#define CEMU_AMIIBO_GROUP_INFO_0_TT NULL
+#define CEMU_AMIIBO_FILE_INFO_0_TT NULL
+#define OPTION_VAL_NONE_TT NULL
+#define CEMU_AMIIBO_REFRESH_LABEL_TT NULL
+#define CEMU_AMIIBO_REFRESH_INFO_0_TT NULL
+#define CEMU_AMIIBO_TAP_LABEL_TT NULL
+#define CEMU_AMIIBO_TAP_INFO_0_TT NULL
+#define CEMU_AMIIBO_HOLD_TIME_LABEL_TT NULL
+#define CEMU_AMIIBO_HOLD_TIME_INFO_0_TT NULL
+#define OPTION_VAL_0_5_TT NULL
+#define OPTION_VAL_1_5_TT NULL
+#define OPTION_VAL_3_TT NULL
+#define OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_TT NULL
+#define OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_TT NULL
+#define OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_TT NULL
+#define OPTION_VAL_UNTIL_REMOVED_TT NULL
+#define CEMU_AMIIBO_OWNER_LABEL_TT NULL
+#define CEMU_AMIIBO_OWNER_INFO_0_TT NULL
+#define OPTION_VAL_ACCOUNT_TT NULL
+#define OPTION_VAL_DISABLED_TT NULL
+#define CEMU_AMIIBO_REMOVE_LABEL_TT NULL
+#define CEMU_AMIIBO_REMOVE_INFO_0_TT NULL
+#define CEMU_AMIIBO_TAP_BUTTON_LABEL_TT NULL
+#define CEMU_AMIIBO_TAP_BUTTON_INFO_0_TT NULL
+#define OPTION_VAL_SELECT_L_TT NULL
+#define OPTION_VAL_SELECT_R_TT NULL
+#define OPTION_VAL_SELECT_L2_TT NULL
+#define OPTION_VAL_SELECT_R2_TT NULL
 #define CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_TT NULL
 #define CEMU_EMULATE_INFINITY_BASE_LABEL_TT NULL
 #define CEMU_EMULATE_DIMENSIONS_TOYPAD_LABEL_TT NULL
@@ -37254,6 +44348,7 @@ struct retro_core_option_v2_category option_cats_tt[] = {
 	{ "title_manager", CATEGORY_TITLE_MANAGER_LABEL_TT, CATEGORY_TITLE_MANAGER_INFO_0_TT },
 	{ "core", CATEGORY_CORE_LABEL_TT, CATEGORY_CORE_INFO_0_TT },
 	{ "logging", CATEGORY_LOGGING_LABEL_TT, CATEGORY_LOGGING_INFO_0_TT },
+	{ "amiibo", CATEGORY_AMIIBO_LABEL_TT, CATEGORY_AMIIBO_INFO_0_TT },
 	{ "graphic_packs", CATEGORY_GRAPHIC_PACKS_LABEL_TT, CATEGORY_GRAPHIC_PACKS_INFO_0_TT },
 	{ "cheats", CATEGORY_CHEATS_LABEL_TT, CATEGORY_CHEATS_INFO_0_TT },
 	{ NULL, NULL, NULL },
@@ -37989,6 +45084,151 @@ struct retro_core_option_v2_definition option_defs_tt[] = {
 		"disabled"
 	},
 	{
+		"cemu_amiibo_location",
+		CEMU_AMIIBO_LOCATION_LABEL_TT,
+		NULL,
+		CEMU_AMIIBO_LOCATION_INFO_0_TT,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the locations found.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_folder",
+		CEMU_AMIIBO_FOLDER_LABEL_TT,
+		NULL,
+		CEMU_AMIIBO_FOLDER_INFO_0_TT,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the folders found.
+			{ NULL, NULL },
+		},
+		"."
+	},
+	{
+		"cemu_amiibo_group",
+		CEMU_AMIIBO_GROUP_LABEL_TT,
+		NULL,
+		CEMU_AMIIBO_GROUP_INFO_0_TT,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the letters the folder's amiibo start with.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_file",
+		CATEGORY_AMIIBO_LABEL_TT,
+		NULL,
+		CEMU_AMIIBO_FILE_INFO_0_TT,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the .bin files in Amiibo Folder.
+			{ "none", OPTION_VAL_NONE_TT },
+			{ NULL, NULL },
+		},
+		"none"
+	},
+	{
+		"cemu_amiibo_refresh",
+		CEMU_AMIIBO_REFRESH_LABEL_TT,
+		NULL,
+		CEMU_AMIIBO_REFRESH_INFO_0_TT,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap",
+		CEMU_AMIIBO_TAP_LABEL_TT,
+		NULL,
+		CEMU_AMIIBO_TAP_INFO_0_TT,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_hold_time",
+		CEMU_AMIIBO_HOLD_TIME_LABEL_TT,
+		NULL,
+		CEMU_AMIIBO_HOLD_TIME_INFO_0_TT,
+		NULL,
+		"amiibo",
+		{
+			{ "0.5", OPTION_VAL_0_5_TT },
+			{ "1.5", OPTION_VAL_1_5_TT },
+			{ "3", OPTION_VAL_3_TT },
+			{ "5", OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_TT },
+			{ "10", OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_TT },
+			{ "30", OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_TT },
+			{ "until_removed", OPTION_VAL_UNTIL_REMOVED_TT },
+			{ NULL, NULL },
+		},
+		"1.5"
+	},
+	{
+		"cemu_amiibo_owner",
+		CEMU_AMIIBO_OWNER_LABEL_TT,
+		NULL,
+		CEMU_AMIIBO_OWNER_INFO_0_TT,
+		NULL,
+		"amiibo",
+		{
+			{ "account", OPTION_VAL_ACCOUNT_TT },
+			{ "disabled", OPTION_VAL_DISABLED_TT },
+			{ NULL, NULL },
+		},
+		"account"
+	},
+	{
+		"cemu_amiibo_remove",
+		CEMU_AMIIBO_REMOVE_LABEL_TT,
+		NULL,
+		CEMU_AMIIBO_REMOVE_INFO_0_TT,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap_button",
+		CEMU_AMIIBO_TAP_BUTTON_LABEL_TT,
+		NULL,
+		CEMU_AMIIBO_TAP_BUTTON_INFO_0_TT,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "Select + L", OPTION_VAL_SELECT_L_TT },
+			{ "Select + R", OPTION_VAL_SELECT_R_TT },
+			{ "Select + L2", OPTION_VAL_SELECT_L2_TT },
+			{ "Select + R2", OPTION_VAL_SELECT_R2_TT },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
 		"cemu_emulate_skylander_portal",
 		CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_TT,
 		NULL,
@@ -38051,6 +45291,8 @@ struct retro_core_options_v2 options_tt = {
 #define CATEGORY_CORE_INFO_0_UK NULL
 #define CATEGORY_LOGGING_LABEL_UK "Журналювання"
 #define CATEGORY_LOGGING_INFO_0_UK NULL
+#define CATEGORY_AMIIBO_LABEL_UK NULL
+#define CATEGORY_AMIIBO_INFO_0_UK NULL
 #define CATEGORY_GRAPHIC_PACKS_LABEL_UK NULL
 #define CATEGORY_GRAPHIC_PACKS_INFO_0_UK NULL
 #define CATEGORY_CHEATS_LABEL_UK NULL
@@ -38189,6 +45431,39 @@ struct retro_core_options_v2 options_tt = {
 #define CEMU_LOG_THREAD_TIME_INFO_0_UK NULL
 #define CEMU_DUMP_SHADERS_LABEL_UK NULL
 #define CEMU_DUMP_SHADERS_INFO_0_UK NULL
+#define CEMU_AMIIBO_LOCATION_LABEL_UK NULL
+#define CEMU_AMIIBO_LOCATION_INFO_0_UK NULL
+#define CEMU_AMIIBO_FOLDER_LABEL_UK NULL
+#define CEMU_AMIIBO_FOLDER_INFO_0_UK NULL
+#define CEMU_AMIIBO_GROUP_LABEL_UK NULL
+#define CEMU_AMIIBO_GROUP_INFO_0_UK NULL
+#define CEMU_AMIIBO_FILE_INFO_0_UK NULL
+#define OPTION_VAL_NONE_UK "Немає"
+#define CEMU_AMIIBO_REFRESH_LABEL_UK NULL
+#define CEMU_AMIIBO_REFRESH_INFO_0_UK NULL
+#define CEMU_AMIIBO_TAP_LABEL_UK NULL
+#define CEMU_AMIIBO_TAP_INFO_0_UK NULL
+#define CEMU_AMIIBO_HOLD_TIME_LABEL_UK NULL
+#define CEMU_AMIIBO_HOLD_TIME_INFO_0_UK NULL
+#define OPTION_VAL_0_5_UK NULL
+#define OPTION_VAL_1_5_UK NULL
+#define OPTION_VAL_3_UK NULL
+#define OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_UK NULL
+#define OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_UK NULL
+#define OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_UK NULL
+#define OPTION_VAL_UNTIL_REMOVED_UK NULL
+#define CEMU_AMIIBO_OWNER_LABEL_UK NULL
+#define CEMU_AMIIBO_OWNER_INFO_0_UK NULL
+#define OPTION_VAL_ACCOUNT_UK NULL
+#define OPTION_VAL_DISABLED_UK NULL
+#define CEMU_AMIIBO_REMOVE_LABEL_UK NULL
+#define CEMU_AMIIBO_REMOVE_INFO_0_UK NULL
+#define CEMU_AMIIBO_TAP_BUTTON_LABEL_UK NULL
+#define CEMU_AMIIBO_TAP_BUTTON_INFO_0_UK NULL
+#define OPTION_VAL_SELECT_L_UK NULL
+#define OPTION_VAL_SELECT_R_UK NULL
+#define OPTION_VAL_SELECT_L2_UK NULL
+#define OPTION_VAL_SELECT_R2_UK NULL
 #define CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_UK NULL
 #define CEMU_EMULATE_INFINITY_BASE_LABEL_UK NULL
 #define CEMU_EMULATE_DIMENSIONS_TOYPAD_LABEL_UK NULL
@@ -38204,6 +45479,7 @@ struct retro_core_option_v2_category option_cats_uk[] = {
 	{ "title_manager", CATEGORY_TITLE_MANAGER_LABEL_UK, CATEGORY_TITLE_MANAGER_INFO_0_UK },
 	{ "core", CATEGORY_CORE_LABEL_UK, CATEGORY_CORE_INFO_0_UK },
 	{ "logging", CATEGORY_LOGGING_LABEL_UK, CATEGORY_LOGGING_INFO_0_UK },
+	{ "amiibo", CATEGORY_AMIIBO_LABEL_UK, CATEGORY_AMIIBO_INFO_0_UK },
 	{ "graphic_packs", CATEGORY_GRAPHIC_PACKS_LABEL_UK, CATEGORY_GRAPHIC_PACKS_INFO_0_UK },
 	{ "cheats", CATEGORY_CHEATS_LABEL_UK, CATEGORY_CHEATS_INFO_0_UK },
 	{ NULL, NULL, NULL },
@@ -38939,6 +46215,151 @@ struct retro_core_option_v2_definition option_defs_uk[] = {
 		"disabled"
 	},
 	{
+		"cemu_amiibo_location",
+		CEMU_AMIIBO_LOCATION_LABEL_UK,
+		NULL,
+		CEMU_AMIIBO_LOCATION_INFO_0_UK,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the locations found.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_folder",
+		CEMU_AMIIBO_FOLDER_LABEL_UK,
+		NULL,
+		CEMU_AMIIBO_FOLDER_INFO_0_UK,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the folders found.
+			{ NULL, NULL },
+		},
+		"."
+	},
+	{
+		"cemu_amiibo_group",
+		CEMU_AMIIBO_GROUP_LABEL_UK,
+		NULL,
+		CEMU_AMIIBO_GROUP_INFO_0_UK,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the letters the folder's amiibo start with.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_file",
+		CATEGORY_AMIIBO_LABEL_UK,
+		NULL,
+		CEMU_AMIIBO_FILE_INFO_0_UK,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the .bin files in Amiibo Folder.
+			{ "none", OPTION_VAL_NONE_UK },
+			{ NULL, NULL },
+		},
+		"none"
+	},
+	{
+		"cemu_amiibo_refresh",
+		CEMU_AMIIBO_REFRESH_LABEL_UK,
+		NULL,
+		CEMU_AMIIBO_REFRESH_INFO_0_UK,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap",
+		CEMU_AMIIBO_TAP_LABEL_UK,
+		NULL,
+		CEMU_AMIIBO_TAP_INFO_0_UK,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_hold_time",
+		CEMU_AMIIBO_HOLD_TIME_LABEL_UK,
+		NULL,
+		CEMU_AMIIBO_HOLD_TIME_INFO_0_UK,
+		NULL,
+		"amiibo",
+		{
+			{ "0.5", OPTION_VAL_0_5_UK },
+			{ "1.5", OPTION_VAL_1_5_UK },
+			{ "3", OPTION_VAL_3_UK },
+			{ "5", OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_UK },
+			{ "10", OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_UK },
+			{ "30", OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_UK },
+			{ "until_removed", OPTION_VAL_UNTIL_REMOVED_UK },
+			{ NULL, NULL },
+		},
+		"1.5"
+	},
+	{
+		"cemu_amiibo_owner",
+		CEMU_AMIIBO_OWNER_LABEL_UK,
+		NULL,
+		CEMU_AMIIBO_OWNER_INFO_0_UK,
+		NULL,
+		"amiibo",
+		{
+			{ "account", OPTION_VAL_ACCOUNT_UK },
+			{ "disabled", OPTION_VAL_DISABLED_UK },
+			{ NULL, NULL },
+		},
+		"account"
+	},
+	{
+		"cemu_amiibo_remove",
+		CEMU_AMIIBO_REMOVE_LABEL_UK,
+		NULL,
+		CEMU_AMIIBO_REMOVE_INFO_0_UK,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap_button",
+		CEMU_AMIIBO_TAP_BUTTON_LABEL_UK,
+		NULL,
+		CEMU_AMIIBO_TAP_BUTTON_INFO_0_UK,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "Select + L", OPTION_VAL_SELECT_L_UK },
+			{ "Select + R", OPTION_VAL_SELECT_R_UK },
+			{ "Select + L2", OPTION_VAL_SELECT_L2_UK },
+			{ "Select + R2", OPTION_VAL_SELECT_R2_UK },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
 		"cemu_emulate_skylander_portal",
 		CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_UK,
 		NULL,
@@ -39001,6 +46422,8 @@ struct retro_core_options_v2 options_uk = {
 #define CATEGORY_CORE_INFO_0_VAL NULL
 #define CATEGORY_LOGGING_LABEL_VAL "Registres"
 #define CATEGORY_LOGGING_INFO_0_VAL NULL
+#define CATEGORY_AMIIBO_LABEL_VAL NULL
+#define CATEGORY_AMIIBO_INFO_0_VAL NULL
 #define CATEGORY_GRAPHIC_PACKS_LABEL_VAL NULL
 #define CATEGORY_GRAPHIC_PACKS_INFO_0_VAL NULL
 #define CATEGORY_CHEATS_LABEL_VAL NULL
@@ -39139,6 +46562,39 @@ struct retro_core_options_v2 options_uk = {
 #define CEMU_LOG_THREAD_TIME_INFO_0_VAL NULL
 #define CEMU_DUMP_SHADERS_LABEL_VAL NULL
 #define CEMU_DUMP_SHADERS_INFO_0_VAL NULL
+#define CEMU_AMIIBO_LOCATION_LABEL_VAL NULL
+#define CEMU_AMIIBO_LOCATION_INFO_0_VAL NULL
+#define CEMU_AMIIBO_FOLDER_LABEL_VAL NULL
+#define CEMU_AMIIBO_FOLDER_INFO_0_VAL NULL
+#define CEMU_AMIIBO_GROUP_LABEL_VAL NULL
+#define CEMU_AMIIBO_GROUP_INFO_0_VAL NULL
+#define CEMU_AMIIBO_FILE_INFO_0_VAL NULL
+#define OPTION_VAL_NONE_VAL "Cap"
+#define CEMU_AMIIBO_REFRESH_LABEL_VAL NULL
+#define CEMU_AMIIBO_REFRESH_INFO_0_VAL NULL
+#define CEMU_AMIIBO_TAP_LABEL_VAL NULL
+#define CEMU_AMIIBO_TAP_INFO_0_VAL NULL
+#define CEMU_AMIIBO_HOLD_TIME_LABEL_VAL NULL
+#define CEMU_AMIIBO_HOLD_TIME_INFO_0_VAL NULL
+#define OPTION_VAL_0_5_VAL NULL
+#define OPTION_VAL_1_5_VAL NULL
+#define OPTION_VAL_3_VAL NULL
+#define OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_VAL NULL
+#define OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_VAL NULL
+#define OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_VAL NULL
+#define OPTION_VAL_UNTIL_REMOVED_VAL NULL
+#define CEMU_AMIIBO_OWNER_LABEL_VAL NULL
+#define CEMU_AMIIBO_OWNER_INFO_0_VAL NULL
+#define OPTION_VAL_ACCOUNT_VAL NULL
+#define OPTION_VAL_DISABLED_VAL NULL
+#define CEMU_AMIIBO_REMOVE_LABEL_VAL NULL
+#define CEMU_AMIIBO_REMOVE_INFO_0_VAL NULL
+#define CEMU_AMIIBO_TAP_BUTTON_LABEL_VAL NULL
+#define CEMU_AMIIBO_TAP_BUTTON_INFO_0_VAL NULL
+#define OPTION_VAL_SELECT_L_VAL NULL
+#define OPTION_VAL_SELECT_R_VAL NULL
+#define OPTION_VAL_SELECT_L2_VAL NULL
+#define OPTION_VAL_SELECT_R2_VAL NULL
 #define CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_VAL NULL
 #define CEMU_EMULATE_INFINITY_BASE_LABEL_VAL NULL
 #define CEMU_EMULATE_DIMENSIONS_TOYPAD_LABEL_VAL NULL
@@ -39154,6 +46610,7 @@ struct retro_core_option_v2_category option_cats_val[] = {
 	{ "title_manager", CATEGORY_TITLE_MANAGER_LABEL_VAL, CATEGORY_TITLE_MANAGER_INFO_0_VAL },
 	{ "core", CATEGORY_CORE_LABEL_VAL, CATEGORY_CORE_INFO_0_VAL },
 	{ "logging", CATEGORY_LOGGING_LABEL_VAL, CATEGORY_LOGGING_INFO_0_VAL },
+	{ "amiibo", CATEGORY_AMIIBO_LABEL_VAL, CATEGORY_AMIIBO_INFO_0_VAL },
 	{ "graphic_packs", CATEGORY_GRAPHIC_PACKS_LABEL_VAL, CATEGORY_GRAPHIC_PACKS_INFO_0_VAL },
 	{ "cheats", CATEGORY_CHEATS_LABEL_VAL, CATEGORY_CHEATS_INFO_0_VAL },
 	{ NULL, NULL, NULL },
@@ -39889,6 +47346,151 @@ struct retro_core_option_v2_definition option_defs_val[] = {
 		"disabled"
 	},
 	{
+		"cemu_amiibo_location",
+		CEMU_AMIIBO_LOCATION_LABEL_VAL,
+		NULL,
+		CEMU_AMIIBO_LOCATION_INFO_0_VAL,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the locations found.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_folder",
+		CEMU_AMIIBO_FOLDER_LABEL_VAL,
+		NULL,
+		CEMU_AMIIBO_FOLDER_INFO_0_VAL,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the folders found.
+			{ NULL, NULL },
+		},
+		"."
+	},
+	{
+		"cemu_amiibo_group",
+		CEMU_AMIIBO_GROUP_LABEL_VAL,
+		NULL,
+		CEMU_AMIIBO_GROUP_INFO_0_VAL,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the letters the folder's amiibo start with.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_file",
+		CATEGORY_AMIIBO_LABEL_VAL,
+		NULL,
+		CEMU_AMIIBO_FILE_INFO_0_VAL,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the .bin files in Amiibo Folder.
+			{ "none", OPTION_VAL_NONE_VAL },
+			{ NULL, NULL },
+		},
+		"none"
+	},
+	{
+		"cemu_amiibo_refresh",
+		CEMU_AMIIBO_REFRESH_LABEL_VAL,
+		NULL,
+		CEMU_AMIIBO_REFRESH_INFO_0_VAL,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap",
+		CEMU_AMIIBO_TAP_LABEL_VAL,
+		NULL,
+		CEMU_AMIIBO_TAP_INFO_0_VAL,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_hold_time",
+		CEMU_AMIIBO_HOLD_TIME_LABEL_VAL,
+		NULL,
+		CEMU_AMIIBO_HOLD_TIME_INFO_0_VAL,
+		NULL,
+		"amiibo",
+		{
+			{ "0.5", OPTION_VAL_0_5_VAL },
+			{ "1.5", OPTION_VAL_1_5_VAL },
+			{ "3", OPTION_VAL_3_VAL },
+			{ "5", OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_VAL },
+			{ "10", OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_VAL },
+			{ "30", OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_VAL },
+			{ "until_removed", OPTION_VAL_UNTIL_REMOVED_VAL },
+			{ NULL, NULL },
+		},
+		"1.5"
+	},
+	{
+		"cemu_amiibo_owner",
+		CEMU_AMIIBO_OWNER_LABEL_VAL,
+		NULL,
+		CEMU_AMIIBO_OWNER_INFO_0_VAL,
+		NULL,
+		"amiibo",
+		{
+			{ "account", OPTION_VAL_ACCOUNT_VAL },
+			{ "disabled", OPTION_VAL_DISABLED_VAL },
+			{ NULL, NULL },
+		},
+		"account"
+	},
+	{
+		"cemu_amiibo_remove",
+		CEMU_AMIIBO_REMOVE_LABEL_VAL,
+		NULL,
+		CEMU_AMIIBO_REMOVE_INFO_0_VAL,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap_button",
+		CEMU_AMIIBO_TAP_BUTTON_LABEL_VAL,
+		NULL,
+		CEMU_AMIIBO_TAP_BUTTON_INFO_0_VAL,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "Select + L", OPTION_VAL_SELECT_L_VAL },
+			{ "Select + R", OPTION_VAL_SELECT_R_VAL },
+			{ "Select + L2", OPTION_VAL_SELECT_L2_VAL },
+			{ "Select + R2", OPTION_VAL_SELECT_R2_VAL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
 		"cemu_emulate_skylander_portal",
 		CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_VAL,
 		NULL,
@@ -39951,6 +47553,8 @@ struct retro_core_options_v2 options_val = {
 #define CATEGORY_CORE_INFO_0_VN "Tùy chọn của trình giả lập này mà phiên bản Cemu độc lập không có."
 #define CATEGORY_LOGGING_LABEL_VN "Ghi nhật ký"
 #define CATEGORY_LOGGING_INFO_0_VN "Thông tin nhật ký bổ sung để chẩn đoán sự cố."
+#define CATEGORY_AMIIBO_LABEL_VN NULL
+#define CATEGORY_AMIIBO_INFO_0_VN "Amiibo dành cho đầu đọc NFC của GamePad: các tệp sao lưu định dạng .bin từ system/Cemu/amiibo, thẻ SD hoặc bộ nhớ trong, được chọn và chạm để sử dụng tại đây."
 #define CATEGORY_GRAPHIC_PACKS_LABEL_VN "Gói đồ họa (Cần khởi động lại)"
 #define CATEGORY_GRAPHIC_PACKS_INFO_0_VN "Các gói đồ họa của trò chơi đang tải và các thiết lập có sẵn của chúng. Các gói tự tạo hoặc bản sao đã chỉnh sửa của những gói tích hợp được đặt trong system/Cemu/customGraphicPacks."
 #define CATEGORY_CHEATS_LABEL_VN "Mã gian lận (Cần khởi động lại)"
@@ -40089,6 +47693,39 @@ struct retro_core_options_v2 options_val = {
 #define CEMU_LOG_THREAD_TIME_INFO_0_VN "Mỗi giây, ghi lại mức độ bận của luồng trên từng trình giả lập PowerPC được mô phỏng, luồng xử lý đồ họa và luồng của giao diện chính, tính theo tỷ lệ phần trăm công suất của một trình giả lập máy thật. Luồng gần mức 100% chính là luồng mà trò chơi chạy chậm đang phải chờ."
 #define CEMU_DUMP_SHADERS_LABEL_VN "Xuất bộ tạo bóng (gỡ lỗi)"
 #define CEMU_DUMP_SHADERS_INFO_0_VN "Ghi mã nguồn của mọi bộ tạo bóng mà game sử dụng vào system/Cemu/dump/shaders, đặt tên theo mã băm của chúng như được hiển thị trong log.txt. Dùng để báo cáo bộ tạo bóng bị lỗi hoặc hiển thị sai trên một GPU cụ thể. Làm chậm quá trình biên dịch bộ tạo bóng và nhanh chóng làm đầy thư mục, vì vậy hãy tắt lại sau khi sử dụng."
+#define CEMU_AMIIBO_LOCATION_LABEL_VN "Vị trí Amiibo"
+#define CEMU_AMIIBO_LOCATION_INFO_0_VN "Nơi đọc các tệp amiibo: thư mục được chọn trong Cài đặt > Thư mục > Trình duyệt tệp (khi bật), system/Cemu/amiibo, thư mục có tên amiibo nằm ở thư mục gốc của bộ nhớ trong hoặc thẻ SD (hoặc nằm trong một thư mục con, chẳng hạn ROMs/amiibo), thư mục nằm cạnh trò chơi đang được tải hoặc thư mục được liệt kê trong system/Cemu/amiibo_paths.txt."
+#define CEMU_AMIIBO_FOLDER_LABEL_VN "Thư mục Amiibo"
+#define CEMU_AMIIBO_FOLDER_INFO_0_VN "Một thư mục bên trong Vị trí Amiibo hoặc chính thư mục gốc của vị trí đó. Mọi thư mục con chứa amiibo ở bất kỳ cấp nào đều được liệt kê theo đường dẫn của chúng (Animal Crossing/Cards/Series 1)."
+#define CEMU_AMIIBO_GROUP_LABEL_VN "Chữ cái Amiibo"
+#define CEMU_AMIIBO_GROUP_INFO_0_VN "Hiển thị khi thư mục chứa nhiều amiibo hơn số lượng RetroArch có thể liệt kê cùng lúc: mục Amiibo sẽ liệt kê những amiibo bắt đầu bằng chữ cái này."
+#define CEMU_AMIIBO_FILE_INFO_0_VN "Tệp amiibo (.bin, bản sao dữ liệu NTAG215 có kích thước 540 byte) sẽ được đưa vào GamePad. Khi chọn một tệp trong lúc trò chơi đang chạy, dữ liệu sẽ được gửi ngay lập tức. Trò chơi có thể ghi dữ liệu trở lại tệp, giống như cách trò chơi ghi dữ liệu vào mô hình amiibo thật."
+#define OPTION_VAL_NONE_VN "Không"
+#define CEMU_AMIIBO_REFRESH_LABEL_VN "Làm mới danh sách Amiibo"
+#define CEMU_AMIIBO_REFRESH_INFO_0_VN "Đọc lại các vị trí, thư mục và tệp amiibo để cập nhật những tệp mới được thêm vào hoặc thẻ SD vừa được cắm vào sau khi trò chơi đã tải. Tự động tắt sau khi hoàn tất."
+#define CEMU_AMIIBO_TAP_LABEL_VN "Chạm Amiibo"
+#define CEMU_AMIIBO_TAP_INFO_0_VN "Đưa amiibo đã chọn vào GamePad một lần nữa khi trò chơi yêu cầu. Tự động tắt sau khi hoàn tất."
+#define CEMU_AMIIBO_HOLD_TIME_LABEL_VN "Thời gian giữ Amiibo"
+#define CEMU_AMIIBO_HOLD_TIME_INFO_0_VN "Khoảng thời gian amiibo đã được chạm sẽ tiếp tục hiện diện trên GamePad. Thời gian mặc định của Cemu độc lập là 1.5 giây. Một số trò chơi yêu cầu chạm nhanh rồi chờ amiibo được lấy ra (Animal Crossing amiibo Festival: 0.5 giây); những trò chơi khác cần giữ amiibo lâu hơn trong khi đọc và lưu dữ liệu. Chọn Đến khi được lấy ra để giữ amiibo cho đến khi chọn Xóa Amiibo hoặc thực hiện lần chạm tiếp theo."
+#define OPTION_VAL_0_5_VN "0.5 giây"
+#define OPTION_VAL_1_5_VN "1.5 giây (bản độc lập)"
+#define OPTION_VAL_3_VN "3 giây"
+#define OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_VN "5 giây"
+#define OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_VN "10 giây"
+#define OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_VN "30 giây"
+#define OPTION_VAL_UNTIL_REMOVED_VN "Đến khi được gỡ bỏ"
+#define CEMU_AMIIBO_OWNER_LABEL_VN "Chủ sở hữu cho Amiibo chưa có thông tin chủ sở hữu"
+#define CEMU_AMIIBO_OWNER_INFO_0_VN "Bản sao dữ liệu amiibo chưa từng được thiết lập sẽ không có chủ sở hữu. Chọn Báo cáo là thuộc sở hữu của Mii trong tài khoản sẽ giúp amiibo hoạt động trong các trò chơi xác định người chơi dựa trên thông tin chủ sở hữu (Animal Crossing amiibo Festival sẽ bị dừng ở màn hình chào mừng nếu không có thông tin này). Chọn Tắt để báo cáo amiibo không có chủ sở hữu, giống như Cemu bản độc lập. Không có dữ liệu nào được ghi vào amiibo."
+#define OPTION_VAL_ACCOUNT_VN "Mii của tài khoản"
+#define OPTION_VAL_DISABLED_VN "Không có (như bản độc lập)"
+#define CEMU_AMIIBO_REMOVE_LABEL_VN "Xóa Amiibo"
+#define CEMU_AMIIBO_REMOVE_INFO_0_VN "Gỡ amiibo khỏi GamePad ngay lập tức, giống như khi nhấc mô hình amiibo thật ra, dành cho các trò chơi chờ amiibo được lấy ra. Tự động tắt sau khi hoàn tất."
+#define CEMU_AMIIBO_TAP_BUTTON_LABEL_VN "Tổ hợp nút chạm Amiibo"
+#define CEMU_AMIIBO_TAP_BUTTON_INFO_0_VN "Tổ hợp nút bấm trên cổng điều khiển 1 dùng để chạm amiibo đã chọn. Trò chơi sẽ không nhận bất kỳ thao tác điều khiển nào trong khi giữ tổ hợp nút này. Mặc định là Tắt, vì Cemu bản độc lập không có phím tắt này."
+#define OPTION_VAL_SELECT_L_VN NULL
+#define OPTION_VAL_SELECT_R_VN NULL
+#define OPTION_VAL_SELECT_L2_VN NULL
+#define OPTION_VAL_SELECT_R2_VN NULL
 #define CEMU_EMULATE_SKYLANDER_PORTAL_LABEL_VN "Mô phỏng cổng sức mạnh Skylanders (Cần khởi động lại)"
 #define CEMU_EMULATE_INFINITY_BASE_LABEL_VN "Mô phỏng đế Infinity (Cần khởi động lại)"
 #define CEMU_EMULATE_DIMENSIONS_TOYPAD_LABEL_VN "Mô phỏng bàn chơi Dimensions (Cần khởi động lại)"
@@ -40104,6 +47741,7 @@ struct retro_core_option_v2_category option_cats_vn[] = {
 	{ "title_manager", CATEGORY_TITLE_MANAGER_LABEL_VN, CATEGORY_TITLE_MANAGER_INFO_0_VN },
 	{ "core", CATEGORY_CORE_LABEL_VN, CATEGORY_CORE_INFO_0_VN },
 	{ "logging", CATEGORY_LOGGING_LABEL_VN, CATEGORY_LOGGING_INFO_0_VN },
+	{ "amiibo", CATEGORY_AMIIBO_LABEL_VN, CATEGORY_AMIIBO_INFO_0_VN },
 	{ "graphic_packs", CATEGORY_GRAPHIC_PACKS_LABEL_VN, CATEGORY_GRAPHIC_PACKS_INFO_0_VN },
 	{ "cheats", CATEGORY_CHEATS_LABEL_VN, CATEGORY_CHEATS_INFO_0_VN },
 	{ NULL, NULL, NULL },
@@ -40834,6 +48472,151 @@ struct retro_core_option_v2_definition option_defs_vn[] = {
 		{
 			{ "disabled", NULL },
 			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_location",
+		CEMU_AMIIBO_LOCATION_LABEL_VN,
+		NULL,
+		CEMU_AMIIBO_LOCATION_INFO_0_VN,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the locations found.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_folder",
+		CEMU_AMIIBO_FOLDER_LABEL_VN,
+		NULL,
+		CEMU_AMIIBO_FOLDER_INFO_0_VN,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the folders found.
+			{ NULL, NULL },
+		},
+		"."
+	},
+	{
+		"cemu_amiibo_group",
+		CEMU_AMIIBO_GROUP_LABEL_VN,
+		NULL,
+		CEMU_AMIIBO_GROUP_INFO_0_VN,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the letters the folder's amiibo start with.
+			{ NULL, NULL },
+		},
+		NULL
+	},
+	{
+		"cemu_amiibo_file",
+		CATEGORY_AMIIBO_LABEL_VN,
+		NULL,
+		CEMU_AMIIBO_FILE_INFO_0_VN,
+		NULL,
+		"amiibo",
+		{
+			// Filled in at run time with the .bin files in Amiibo Folder.
+			{ "none", OPTION_VAL_NONE_VN },
+			{ NULL, NULL },
+		},
+		"none"
+	},
+	{
+		"cemu_amiibo_refresh",
+		CEMU_AMIIBO_REFRESH_LABEL_VN,
+		NULL,
+		CEMU_AMIIBO_REFRESH_INFO_0_VN,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap",
+		CEMU_AMIIBO_TAP_LABEL_VN,
+		NULL,
+		CEMU_AMIIBO_TAP_INFO_0_VN,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_hold_time",
+		CEMU_AMIIBO_HOLD_TIME_LABEL_VN,
+		NULL,
+		CEMU_AMIIBO_HOLD_TIME_INFO_0_VN,
+		NULL,
+		"amiibo",
+		{
+			{ "0.5", OPTION_VAL_0_5_VN },
+			{ "1.5", OPTION_VAL_1_5_VN },
+			{ "3", OPTION_VAL_3_VN },
+			{ "5", OPTION_VAL_5_CEMU_AMIIBO_HOLD_TIME_VN },
+			{ "10", OPTION_VAL_10_CEMU_AMIIBO_HOLD_TIME_VN },
+			{ "30", OPTION_VAL_30_CEMU_AMIIBO_HOLD_TIME_VN },
+			{ "until_removed", OPTION_VAL_UNTIL_REMOVED_VN },
+			{ NULL, NULL },
+		},
+		"1.5"
+	},
+	{
+		"cemu_amiibo_owner",
+		CEMU_AMIIBO_OWNER_LABEL_VN,
+		NULL,
+		CEMU_AMIIBO_OWNER_INFO_0_VN,
+		NULL,
+		"amiibo",
+		{
+			{ "account", OPTION_VAL_ACCOUNT_VN },
+			{ "disabled", OPTION_VAL_DISABLED_VN },
+			{ NULL, NULL },
+		},
+		"account"
+	},
+	{
+		"cemu_amiibo_remove",
+		CEMU_AMIIBO_REMOVE_LABEL_VN,
+		NULL,
+		CEMU_AMIIBO_REMOVE_INFO_0_VN,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "enabled", NULL },
+			{ NULL, NULL },
+		},
+		"disabled"
+	},
+	{
+		"cemu_amiibo_tap_button",
+		CEMU_AMIIBO_TAP_BUTTON_LABEL_VN,
+		NULL,
+		CEMU_AMIIBO_TAP_BUTTON_INFO_0_VN,
+		NULL,
+		"amiibo",
+		{
+			{ "disabled", NULL },
+			{ "Select + L", OPTION_VAL_SELECT_L_VN },
+			{ "Select + R", OPTION_VAL_SELECT_R_VN },
+			{ "Select + L2", OPTION_VAL_SELECT_L2_VN },
+			{ "Select + R2", OPTION_VAL_SELECT_R2_VN },
 			{ NULL, NULL },
 		},
 		"disabled"
