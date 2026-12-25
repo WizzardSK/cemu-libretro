@@ -217,6 +217,12 @@ void VulkanRenderer::DetermineVendor()
 		break;
 	}
 
+	// TEST (sco8487, Mali): the pipeline cache froze at boot while its
+	// pipelines were compiled on several threads at once; compile them one
+	// at a time on ARM's driver to see whether that is the cause.
+	if (properties.properties.vendorID == 0x13B5)
+		m_featureControl.disableMultithreadedCompilation = true;
+
 	VkDriverId driverId = driverProperties.driverID;
 
 	if(driverId == VK_DRIVER_ID_MESA_RADV || driverId == VK_DRIVER_ID_INTEL_OPEN_SOURCE_MESA)

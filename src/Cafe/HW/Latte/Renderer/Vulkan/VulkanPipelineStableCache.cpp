@@ -50,6 +50,7 @@ uint32 VulkanPipelineStableCache::BeginLoading(uint64 cacheTitleId)
 	m_numCompilationThreads = std::clamp(cpuCoreCount, 1u, 8u);
 	if (VulkanRenderer::GetInstance()->GetDisableMultithreadedCompilation())
 		m_numCompilationThreads = 1;
+	cemuLog_log(LogType::Force, "Pipeline cache: {} compiler threads", m_numCompilationThreads);
 
 	for (uint32 i = 0; i < m_numCompilationThreads; i++)
 	{
@@ -500,7 +501,12 @@ int VulkanPipelineStableCache::CompilerThread()
 		std::vector<uint8> pipelineData = m_compilationQueue.pop();
 		if(pipelineData.empty())
 			continue;
+		// TEST: which cached pipeline the boot stops on (sco8487)
+		static std::atomic<uint32> s_testEntry{0};
+		const uint32 entry = s_testEntry++;
+		cemuLog_log(LogType::Force, "Pipeline cache: entry {} ({} bytes) compiling", entry, pipelineData.size());
 		LoadPipelineFromCache(pipelineData);
+		cemuLog_log(LogType::Force, "Pipeline cache: entry {} done", entry);
 		++g_vkCacheState.pipelinesLoaded;
 	}
 	return 0;
