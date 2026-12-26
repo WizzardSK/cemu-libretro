@@ -243,9 +243,6 @@ bool cemuLog_log(LogType type, std::string_view text)
 		std::cout << text << std::endl;
 
 	cemuLog_writeLineToLog(text);
-#ifdef __SWITCH2__
-	cemu_switch2_step(std::string(text).c_str());
-#endif
 
 	const auto it = std::find_if(g_logging_window_mapping.cbegin(), g_logging_window_mapping.cend(),
 		[type](const auto& entry) { return entry.first == type; });

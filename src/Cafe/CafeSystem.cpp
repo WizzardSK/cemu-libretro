@@ -642,13 +642,6 @@ namespace CafeSystem
 		iosu::boss::GetModule()
 	};
 
-	// Switch 2 diagnostics: the last line of cemu-steps.txt says what died
-	#ifdef __SWITCH2__
-	#define SWITCH2_INIT_STEP(name) cemu_switch2_step(std::string("init: ").append(name).c_str())
-	#else
-	#define SWITCH2_INIT_STEP(name) (void)0
-	#endif
-
 	// initialize all subsystems which are persistent and don't depend on a game running
 	void Initialize()
 	{
@@ -674,39 +667,23 @@ namespace CafeSystem
 		// init IOSU modules
 		cemuLog_log(LogType::Force, "Init: IOSU modules");
 		for(auto& module : s_iosuModules)
-		{
-			SWITCH2_INIT_STEP(fmt::format("IOSU module {}", &module - s_iosuModules.data()));
 			module->SystemLaunch();
-		}
 		// init IOSU (deprecated manual init)
 		cemuLog_log(LogType::Force, "Init: iosuCrypto");
-		SWITCH2_INIT_STEP("iosuCrypto_init");
 		iosuCrypto_init();
 		cemuLog_log(LogType::Force, "Init: IOSU services");
-		SWITCH2_INIT_STEP("iosu::fsa::Initialize");
 		iosu::fsa::Initialize();
-		SWITCH2_INIT_STEP("iosuIoctl_init");
 		iosuIoctl_init();
-		SWITCH2_INIT_STEP("iosuAct_init_depr");
 		iosuAct_init_depr();
-		SWITCH2_INIT_STEP("iosu::act::Initialize");
 		iosu::act::Initialize();
-		SWITCH2_INIT_STEP("iosu::iosuMcp_init");
 		iosu::iosuMcp_init();
-		SWITCH2_INIT_STEP("iosu::mcp::Init");
 		iosu::mcp::Init();
-		SWITCH2_INIT_STEP("iosu::iosuAcp_init");
 		iosu::iosuAcp_init();
-		SWITCH2_INIT_STEP("iosu::nim::Initialize");
 		iosu::nim::Initialize();
-		SWITCH2_INIT_STEP("iosu::odm::Initialize");
 		iosu::odm::Initialize();
 		// init hardware register interfaces
 		cemuLog_log(LogType::Force, "Init: HW_SI");
 		HW_SI::Initialize();
-		#ifdef __SWITCH2__
-		cemu_switch2_test_exceptions();
-		#endif
 		cemuLog_log(LogType::Force, "Init: done");
 	}
 

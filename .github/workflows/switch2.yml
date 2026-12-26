@@ -1,11 +1,9 @@
-# Switch 2 (libounce) probe: the dependencies through vcpkg with the
-# arm64-libounce triplet and the core's configure, in the buildbot's public
-# libounce image. Compiling the core comes later.
+# Switch 2 (libounce) test build in the buildbot's public libounce image, the
+# same steps as the libretro-build-libounce-aarch64 job in .gitlab-ci.yml, with
+# a list of what fails and of symbols libounce does not have. By hand only.
 name: switch 2
 
 on:
-  push:
-    branches: [switch2]
   workflow_dispatch:
 
 jobs:

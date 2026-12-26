@@ -65,6 +65,10 @@ include:
   # webOS. aarch64 only - see the job at the end for why.
   - project: 'libretro-infrastructure/ci-templates'
     file: '/webos-cmake.yml'
+  ################################### CONSOLES ###############################
+  # Nintendo Switch 2 (libounce)
+  - project: 'libretro-infrastructure/ci-templates'
+    file: '/libounce-cmake.yml'
 
 # Stages for building
 stages:
@@ -593,3 +597,46 @@ libretro-build-tvos-arm64:
       -DENABLE_WXWIDGETS=OFF
       -DCMAKE_MACOSX_BUNDLE=OFF
       -DVCPKG_TARGET_TRIPLET=arm64-tvos
+
+# Nintendo Switch 2 (libounce), Vulkan through the frontend. The dependencies
+# are built first with vcpkg and the arm64-libounce triplet (overlay ports in
+# dependencies/vcpkg_overlay_ports_libounce: curl without network, empty dbus),
+# then the core is configured against them with vcpkg off, as in
+# .github/workflows/switch2.yml. allow_failure while it is new.
+libretro-build-libounce-aarch64:
+  allow_failure: true
+  extends:
+    - .libretro-libounce-cmake-aarch64
+    - .core-defs
+  timeout: 3h
+  variables:
+    CORE_ARGS: >-
+      -G Ninja
+      -DENABLE_LIBRETRO=ON
+      -DENABLE_VCPKG=OFF
+      -DCMAKE_PREFIX_PATH=$CI_PROJECT_DIR/vcpkg_installed/arm64-libounce
+      -DCMAKE_FIND_ROOT_PATH=$CI_PROJECT_DIR/vcpkg_installed/arm64-libounce
+      -DENABLE_BLUEZ=OFF
+      -DENABLE_FERAL_GAMEMODE=OFF
+      -DENABLE_WAYLAND=OFF
+      -DENABLE_OPENGL=OFF
+      -DENABLE_VULKAN=ON
+      -DENABLE_DISCORD_RPC=OFF
+      -DENABLE_WXWIDGETS=OFF
+      -DENABLE_CUBEB=OFF
+      -DENABLE_LIBUSB=OFF
+  before_script:
+    - !reference [.libretro-libounce-cmake, before_script]
+    - |
+      (apt-get update -qq && apt-get install -y -qq zip unzip pkg-config autoconf automake libtool nasm >/dev/null) || true
+      (
+        source $DEVKITPRO/switch2vars.sh
+        unset CPPFLAGS LIBS CC CXX
+        [ "$(git -C dependencies/vcpkg rev-parse --is-shallow-repository)" = true ] && git -C dependencies/vcpkg fetch -q --unshallow
+        dependencies/vcpkg/bootstrap-vcpkg.sh -disableMetrics
+        dependencies/vcpkg/vcpkg install --x-manifest-root=. --x-install-root=vcpkg_installed \
+          --triplet=arm64-libounce --host-triplet=x64-linux \
+          --overlay-triplets=dependencies/vcpkg_triplets \
+          --overlay-ports=dependencies/vcpkg_overlay_ports_libounce --overlay-ports=dependencies/vcpkg_overlay_ports
+      )
+    - unset CC CXX

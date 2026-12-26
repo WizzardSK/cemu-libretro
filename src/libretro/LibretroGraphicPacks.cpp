@@ -51,18 +51,12 @@ void LibretroGraphicPacks_InstallBundled()
 		return;
 	}
 
-#ifdef __SWITCH2__
-	cemu_switch2_step("packs: emptying the folder");
-#endif
 	std::error_code ec;
 	for (auto& entry : fs::directory_iterator(target, ec))
 		fs::remove_all(entry.path(), ec);
 	fs::create_directories(target, ec);
 
 	const sint64 numEntries = zip_get_num_entries(za, 0);
-#ifdef __SWITCH2__
-	cemu_switch2_step(fmt::format("packs: unpacking {} entries", numEntries).c_str());
-#endif
 	std::vector<uint8> buffer;
 	uint32 written = 0;
 	for (sint64 i = 0; i < numEntries; i++)
@@ -75,10 +69,6 @@ void LibretroGraphicPacks_InstallBundled()
 		const size_t nameLen = std::strlen(sb.name);
 		if (nameLen == 0 || std::strcmp(sb.name, "./") == 0)
 			continue;
-#ifdef __SWITCH2__
-		if (i < 5 || i % 100 == 0)
-			cemu_switch2_step(fmt::format("packs: {} {}", i, sb.name).c_str());
-#endif
 		const fs::path path = target / _utf8ToPath(sb.name);
 		if (sb.name[nameLen - 1] == '/')
 		{
@@ -87,33 +77,19 @@ void LibretroGraphicPacks_InstallBundled()
 		}
 		if (sb.size == 0)
 			continue; // directories without the trailing slash, and empty files
-#ifdef __SWITCH2__
-		const auto step = [i](const char* what) {
-			if (i < 5)
-				cemu_switch2_step(what);
-		};
-		step("packs: zip_fopen_index");
-#else
-		const auto step = [](const char*) {};
-#endif
 		zip_file_t* zipFile = zip_fopen_index(za, i, 0);
 		if (!zipFile)
 			continue;
 		buffer.resize(sb.size);
-		step("packs: zip_fread");
 		if (zip_fread(zipFile, buffer.data(), sb.size) == (zip_int64_t)sb.size)
 		{
-			step("packs: create_directories");
 			fs::create_directories(path.parent_path(), ec);
 #ifdef __SWITCH2__
-			// FileStream::createFile2 died here (Craig, 22.12.): plain stdio
-			step("packs: fopen");
+			// FileStream::createFile2 dies here on Switch 2: plain stdio
 			if (FILE* out = fopen(_pathToUtf8(path).c_str(), "wb"))
 			{
-				step("packs: fwrite");
 				if (fwrite(buffer.data(), 1, buffer.size(), out) == buffer.size())
 					written++;
-				step("packs: fclose");
 				fclose(out);
 			}
 #else
@@ -125,7 +101,6 @@ void LibretroGraphicPacks_InstallBundled()
 			}
 #endif
 		}
-		step("packs: zip_fclose");
 		zip_fclose(zipFile);
 	}
 	zip_discard(za);

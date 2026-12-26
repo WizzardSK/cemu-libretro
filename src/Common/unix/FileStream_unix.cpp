@@ -1,7 +1,5 @@
 #include "Common/unix/FileStream_unix.h"
 #include <cstdarg>
-#include <cerrno>
-#include <cstring>
 
 fs::path findPathCI(const fs::path& path)
 {
@@ -221,18 +219,6 @@ FileStream::~FileStream()
 
 FileStream::FileStream(const fs::path& path, bool isOpen, bool isWriteable)
 {
-#ifdef __SWITCH2__
-	// The first files made: which step of it the process dies in
-	static std::atomic<int> s_created{0};
-	const bool steps = !isOpen && s_created++ < 4;
-	const auto step = [steps](const std::string& what) {
-		if (steps)
-			cemu_switch2_step(what.c_str());
-	};
-	step("createFile: looking for " + _pathToUtf8(path));
-#else
-	const auto step = [](const char*) {};
-#endif
 	fs::path CIPath = findPathCI(path);
 #ifdef __SWITCH2__
 	// Asked before it is open: Horizon refuses to look at a file that is open
@@ -241,12 +227,9 @@ FileStream::FileStream(const fs::path& path, bool isOpen, bool isWriteable)
 	if (fs::is_directory(CIPath, dirErr))
 	{
 		m_isValid = false;
-		step("createFile: it is a directory");
 		return;
 	}
-	errno = 0;
 #endif
-	step("createFile: opening it");
 	if (isOpen)
 	{
 		m_fileStream.open(CIPath, isWriteable ? (std::ios_base::in | std::ios_base::out | std::ios_base::binary) : (std::ios_base::in | std::ios_base::binary));
@@ -257,18 +240,13 @@ FileStream::FileStream(const fs::path& path, bool isOpen, bool isWriteable)
 		m_fileStream.open(CIPath, std::ios_base::in | std::ios_base::out | std::ios_base::binary | std::ios_base::trunc);
 		m_isValid = m_fileStream.is_open();
 	}
-#ifdef __SWITCH2__
-	if (!m_isValid)
-		step(std::string("createFile: not opened: ") + strerror(errno));
-#else
-	step("createFile: opened, is it a directory");
+#ifndef __SWITCH2__
 	if(m_isValid && fs::is_directory(path))
 	{
 		m_isValid = false;
 		m_fileStream.close();
 	}
 #endif
-	step("createFile: done");
 }
 
 void FileStream::SyncReadWriteSeek(bool nextOpIsWrite)

@@ -1,39 +1,22 @@
-// Switch 2 (libounce) diagnostics: RetroArch's log and Cemu's lose their last
-// lines when the process dies, so what the core logs goes to
-// sdmc:/retroarch/cemu-steps.txt too, closed after every line. A new file for
-// every start of RetroArch; the one before it is kept as cemu-steps-prev.txt.
+// Switch 2 (libounce): an exception nobody catches ends the process without a
+// word, and RetroArch's log loses its last lines when the process dies, so the
+// exception's text goes to sdmc:/retroarch/cemu-crash.txt.
 #include <cstdio>
 #include <cstdlib>
 #include <cxxabi.h>
-#include <cstring>
 #include <exception>
-#include <mutex>
 #include <stdexcept>
 #include <typeinfo>
 
-extern "C" void cemu_switch2_step(const char* what)
+static void cemu_switch2_step(const char* what)
 {
-	// one line per key in keys.txt: thousands of writes to the SD card
-	if (strncmp(what, "[KeyCache] Invalid", 18) == 0 || strncmp(what, "[KeyCache] Read line", 20) == 0)
-		return;
-	static std::mutex s_mutex;
-	static bool s_started = false;
-	std::lock_guard lock(s_mutex);
-	if (!s_started)
+	if (FILE* f = fopen("sdmc:/retroarch/cemu-crash.txt", "a"))
 	{
-		remove("sdmc:/retroarch/cemu-steps-prev.txt");
-		rename("sdmc:/retroarch/cemu-steps.txt", "sdmc:/retroarch/cemu-steps-prev.txt");
+		fprintf(f, "%s\n", what);
+		fclose(f);
 	}
-	FILE* f = fopen("sdmc:/retroarch/cemu-steps.txt", s_started ? "a" : "w");
-	if (!f)
-		return;
-	s_started = true;
-	fprintf(f, "%s\n", what);
-	fclose(f);
 }
 
-// An exception nobody catches ends the process without a word; its text goes
-// to the steps file first.
 static std::terminate_handler s_previous_terminate = nullptr;
 
 static void switch2_terminate()
@@ -87,19 +70,5 @@ extern "C" void cemu_switch2_watch_terminate(int on)
 	{
 		std::set_terminate(s_previous_terminate);
 		s_previous_terminate = nullptr;
-	}
-}
-
-// Whether a throw reaches its catch in the core at all
-extern "C" void cemu_switch2_test_exceptions(void)
-{
-	cemu_switch2_step("exceptions: throwing one");
-	try
-	{
-		throw std::runtime_error("a test");
-	}
-	catch (const std::exception&)
-	{
-		cemu_switch2_step("exceptions: caught, they work");
 	}
 }
