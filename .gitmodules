@@ -1,8 +1,8 @@
 [submodule "dependencies/ZArchive"]
 	path = dependencies/ZArchive
-	url = https://github.com/WizzardSK/ZArchive
+	url = https://github.com/Exzap/ZArchive
 	shallow = true
-	branch = vfs-file-access
+	branch = master
 [submodule "dependencies/vcpkg"]
 	path = dependencies/vcpkg
 	url = https://github.com/microsoft/vcpkg
